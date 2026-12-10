@@ -73,6 +73,8 @@ final class SettingsSearch {
             {R.string.mobile_settings_country, R.string.mobile_settings_search_kw_country},
             {R.string.mobile_settings_start_screen, R.string.mobile_settings_search_kw_start_screen},
             {R.string.mobile_settings_interface_size, R.string.mobile_settings_search_kw_interface_size},
+            {R.string.mobile_settings_scroll_away_bars, R.string.mobile_settings_search_kw_scroll_away_bars},
+            {R.string.mobile_settings_hide_scrollbar, R.string.mobile_settings_search_kw_hide_scrollbar},
             {R.string.mobile_settings_tabs, R.string.mobile_settings_search_kw_tabs},
             {R.string.mobile_settings_bottom_bar_labels, R.string.mobile_settings_search_kw_bottom_bar_labels},
             {R.string.mobile_settings_hidden, R.string.mobile_settings_search_kw_hidden},

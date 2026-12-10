@@ -128,6 +128,8 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
     private boolean mIsUnlocalizedTitlesEnabled;
     private long mUiTweaks;
     private int mBottomNavLabels;
+    private boolean mIsScrollAwayBarsEnabled;
+    private boolean mIsScrollbarHidden;
 
     private MainUIData(Context context) {
         mContext = context;
@@ -425,6 +427,24 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
         persistState();
     }
 
+    public boolean isScrollAwayBarsEnabled() {
+        return mIsScrollAwayBarsEnabled;
+    }
+
+    public void setScrollAwayBarsEnabled(boolean enabled) {
+        mIsScrollAwayBarsEnabled = enabled;
+        persistState();
+    }
+
+    public boolean isScrollbarHidden() {
+        return mIsScrollbarHidden;
+    }
+
+    public void setScrollbarHidden(boolean hidden) {
+        mIsScrollbarHidden = hidden;
+        persistState();
+    }
+
     private void initColorSchemes() {
         mColorSchemes.add(new ColorScheme(
                 R.string.color_scheme_teal,
@@ -506,6 +526,8 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
         mIsUnlocalizedTitlesEnabled = Helpers.parseBoolean(split, 22, false);
         mUiTweaks = Helpers.parseLong(split, 23, UI_TWEAK_DEFAULT);
         mBottomNavLabels = Helpers.parseInt(split, 24, BOTTOM_NAV_LABELS_ALL);
+        mIsScrollAwayBarsEnabled = Helpers.parseBoolean(split, 25, false);
+        mIsScrollbarHidden = Helpers.parseBoolean(split, 26, false);
 
         int idx = -1;
         for (Long menuItem : MENU_ITEM_DEFAULT_ORDER) {
@@ -553,7 +575,8 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
                 mIsUploadsOldLookEnabled, mIsUploadsAutoLoadEnabled, mCardTextScrollSpeed, mMenuItems, mTopButtons,
                 null, mThumbQuality, mIsCardMultilineSubtitleEnabled, Helpers.mergeList(mMenuItemsOrdered),
                 mIsChannelsFilterEnabled, mIsChannelSearchBarEnabled, mIsPinnedChannelRowsEnabled, mCardPreviewType,
-                mIsUnlocalizedTitlesEnabled, mUiTweaks, mBottomNavLabels));
+                mIsUnlocalizedTitlesEnabled, mUiTweaks, mBottomNavLabels, mIsScrollAwayBarsEnabled,
+                mIsScrollbarHidden));
     }
 
     public static class ColorScheme {

@@ -169,6 +169,7 @@ public class MobileBrowseActivity extends MobileActivity
     /** True when the current grid section was opened from a You-panel row (back returns to You). */
     private boolean mSectionFromYou;
     private BrowseTopBar mTopBar;
+    private ScrollAwayBars mScrollAwayBars;
     private View mErrorContainer;
     private ImageView mErrorIcon;
     private TextView mErrorMessage;
@@ -324,11 +325,17 @@ public class MobileBrowseActivity extends MobileActivity
         setupMiniPlayerBar();
         // NEWTUBE(mini-inset): the last card can scroll clear of the docked mini-player.
         com.newtube.mobile.ui.playback.MiniPlayerListInset.attach(mMiniPlayerBar, mContentGrid);
+        mScrollAwayBars = new ScrollAwayBars(mContentGrid, mBottomNav, new View[] {mMiniPlayerBar},
+                findViewById(R.id.mobile_top_bar_background), findViewById(R.id.mobile_title_back),
+                findViewById(R.id.mobile_title_bar), mCastButton, mSearchButton);
     }
 
     private void setupSwipeRefresh() {
         mContentSwipe.setColorSchemeColors(getColorInt(R.color.mobile_color_on_surface));
         mContentSwipe.setProgressBackgroundColorSchemeColor(com.newtube.mobile.ui.common.ThemeMode.color(this, R.attr.newtubeColorSurface));
+        int topBarHeight = getResources().getDimensionPixelSize(R.dimen.mobile_title_bar_height);
+        mContentSwipe.setProgressViewOffset(false, mContentSwipe.getProgressViewStartOffset() + topBarHeight,
+                mContentSwipe.getProgressViewEndOffset() + topBarHeight);
         mContentSwipe.setOnRefreshListener(() -> {
             if (mPresenter != null) {
                 mPresenter.refresh(false);
@@ -539,6 +546,7 @@ public class MobileBrowseActivity extends MobileActivity
         if (isFinishing() || isDestroyed()) {
             return false;
         }
+        mScrollAwayBars.show(false);
         syncMiniPlayer();
         if (mMiniPlayerBar.getVisibility() != View.VISIBLE) {
             return false;
@@ -973,7 +981,15 @@ public class MobileBrowseActivity extends MobileActivity
         }
     }
 
+    private void applyBarSettings() {
+        MainUIData mainUIData = MainUIData.instance(this);
+        mScrollAwayBars.setEnabled(mainUIData.isScrollAwayBarsEnabled());
+        mScrollAwayBars.show(false);
+        mContentGrid.setVerticalScrollBarEnabled(!mainUIData.isScrollbarHidden());
+    }
+
     private void onNavItemChosen(int itemId) {
+        mScrollAwayBars.show(true);
         if (itemId == YOU_ITEM_ID) {
             showYouPanel();
         } else {
@@ -1016,6 +1032,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     /** Show the You panel over the content area (the panel is opaque; the grid stays put). */
     private void showYouPanel() {
+        mScrollAwayBars.show(true);
         mYouShowing = true;
         mSectionFromYou = false;
         rebuildYouRows();
@@ -1875,6 +1892,7 @@ public class MobileBrowseActivity extends MobileActivity
 
         updateAccountRow();
         applyBottomNavLabels();
+        applyBarSettings();
         getWindow().getDecorView().postDelayed(mUpdateCheckIfDue, UPDATE_CHECK_DELAY_MS);
         // Cheap re-sync; listener callbacks already cover changes while resumed.
         updateCastIconTint();

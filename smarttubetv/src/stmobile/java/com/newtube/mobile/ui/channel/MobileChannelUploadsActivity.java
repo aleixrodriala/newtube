@@ -22,6 +22,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.data.VideoGroup;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.QueuePlaybackMode;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.ChannelUploadsPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.ChannelUploadsView;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.utils.LoadFailure;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.browse.VideoCardAdapter;
@@ -489,6 +490,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
     @Override
     protected void onResume() {
         super.onResume();
+        mGrid.setVerticalScrollBarEnabled(!MainUIData.instance(this).isScrollbarHidden());
 
         if (mPresenter != null) {
             mPresenter.onViewResumed();

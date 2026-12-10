@@ -21,6 +21,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.VideoGroup;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.ChannelPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.ChannelView;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.utils.LoadFailure;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.browse.VideoCardAdapter;
@@ -446,6 +447,7 @@ public class MobileChannelActivity extends MobileActivity
     @Override
     protected void onResume() {
         super.onResume();
+        mGrid.setVerticalScrollBarEnabled(!MainUIData.instance(this).isScrollbarHidden());
 
         // REORDER_TO_FRONT may reuse an existing channel Activity, bypassing onCreate entirely.
         // Complete a watch-page channel handoff here as well so that path still becomes mini mode.

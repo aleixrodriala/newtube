@@ -56,6 +56,10 @@
     <string name="mobile_settings_country">Ubicación</string>
     <string name="mobile_settings_start_screen">Pantalla de inicio</string>
     <string name="mobile_settings_interface_size">Tamaño de la interfaz</string>
+    <string name="mobile_settings_scroll_away_bars">Ocultar las barras al desplazarte</string>
+    <string name="mobile_settings_scroll_away_bars_summary">Las barras superior e inferior se ocultan al desplazarte hacia abajo</string>
+    <string name="mobile_settings_hide_scrollbar">Ocultar la barra de desplazamiento</string>
+    <string name="mobile_settings_hide_scrollbar_summary">Sin indicador de desplazamiento en el borde del feed, la búsqueda, los canales y la página del vídeo</string>
     <string name="mobile_settings_voice_search">Buscar por voz al instante</string>
     <string name="mobile_settings_voice_search_summary">Al abrir Buscar empieza a escuchar</string>
     <string name="mobile_settings_24_hour">Usar formato de 24 horas</string>

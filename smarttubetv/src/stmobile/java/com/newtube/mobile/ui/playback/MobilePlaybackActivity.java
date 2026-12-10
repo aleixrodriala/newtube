@@ -1450,6 +1450,9 @@ public class MobilePlaybackActivity extends MobileActivity
     @Override
     protected void onResume() {
         super.onResume();
+        if (mWatchScroll != null) {
+            mWatchScroll.setVerticalScrollBarEnabled(!MainUIData.instance(this).isScrollbarHidden());
+        }
 
         PlayerTransitionBridge.LaunchSnapshot launch = PlayerTransitionBridge.take();
 

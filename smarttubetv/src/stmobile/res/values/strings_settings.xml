@@ -58,6 +58,10 @@
     <string name="mobile_settings_country">Location</string>
     <string name="mobile_settings_start_screen">Start screen</string>
     <string name="mobile_settings_interface_size">Interface size</string>
+    <string name="mobile_settings_scroll_away_bars">Hide bars when scrolling</string>
+    <string name="mobile_settings_scroll_away_bars_summary">The top and bottom bars slide away as you scroll down</string>
+    <string name="mobile_settings_hide_scrollbar">Hide scrollbar</string>
+    <string name="mobile_settings_hide_scrollbar_summary">No scroll indicator at the edge of feeds, search, channels and the watch page</string>
     <string name="mobile_settings_voice_search">Search by voice right away</string>
     <string name="mobile_settings_voice_search_summary">Opening Search starts listening</string>
     <string name="mobile_settings_24_hour">Use 24-hour time</string>
