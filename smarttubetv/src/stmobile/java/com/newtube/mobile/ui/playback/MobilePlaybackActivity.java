@@ -6451,6 +6451,14 @@ public class MobilePlaybackActivity extends MobileActivity
                             }
                         }
                     }
+                    // #129: a sync carries objects changed in place (DeArrow): the identity diff
+                    // of the rebuild below cannot see that, so repaint their bound rows here.
+                    if (mRelatedAdapter != null) {
+                        mRelatedAdapter.refreshItems(incoming);
+                    }
+                    if (mQueueAdapter != null) {
+                        mQueueAdapter.refreshItems(incoming);
+                    }
                     break;
                 }
                 case VideoGroup.ACTION_APPEND:
