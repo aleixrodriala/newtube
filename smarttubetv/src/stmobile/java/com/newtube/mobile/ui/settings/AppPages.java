@@ -75,6 +75,14 @@ final class AppPages {
 
         rows.add(interfaceSize(context, mainUIData));
 
+        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_scroll_away_bars),
+                context.getString(R.string.mobile_settings_scroll_away_bars_summary),
+                mainUIData::isScrollAwayBarsEnabled, mainUIData::setScrollAwayBarsEnabled));
+
+        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_hide_scrollbar),
+                context.getString(R.string.mobile_settings_hide_scrollbar_summary),
+                mainUIData::isScrollbarHidden, mainUIData::setScrollbarHidden));
+
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_voice_search),
                 context.getString(R.string.mobile_settings_voice_search_summary),
                 searchData::isInstantVoiceSearchEnabled, searchData::setInstantVoiceSearchEnabled));
@@ -218,6 +226,12 @@ final class AppPages {
 
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_tabs_bottom_bar)));
         addSectionToggles(context, rows, sections, bottomBar, true);
+        MainUIData mainUIData = MainUIData.instance(context);
+        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_bottom_bar_labels))
+                .option(context.getString(R.string.mobile_settings_bottom_bar_labels_all), MainUIData.BOTTOM_NAV_LABELS_ALL)
+                .option(context.getString(R.string.mobile_settings_bottom_bar_labels_selected), MainUIData.BOTTOM_NAV_LABELS_SELECTED)
+                .option(context.getString(R.string.mobile_settings_bottom_bar_labels_none), MainUIData.BOTTOM_NAV_LABELS_NONE)
+                .bind(mainUIData::getBottomNavLabels, mainUIData::setBottomNavLabels));
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_tabs_you)));
         addSectionToggles(context, rows, sections, you, true);
         rows.add(SettingsRow.header(context.getString(R.string.mobile_you_explore)));

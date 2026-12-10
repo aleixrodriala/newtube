@@ -56,6 +56,10 @@
     <string name="mobile_settings_country">Ubicación</string>
     <string name="mobile_settings_start_screen">Pantalla de inicio</string>
     <string name="mobile_settings_interface_size">Tamaño de la interfaz</string>
+    <string name="mobile_settings_scroll_away_bars">Ocultar las barras al desplazarte</string>
+    <string name="mobile_settings_scroll_away_bars_summary">Las barras superior e inferior se ocultan al desplazarte hacia abajo</string>
+    <string name="mobile_settings_hide_scrollbar">Ocultar la barra de desplazamiento</string>
+    <string name="mobile_settings_hide_scrollbar_summary">Sin indicador de desplazamiento en el borde del feed, la búsqueda, los canales y la página del vídeo</string>
     <string name="mobile_settings_voice_search">Buscar por voz al instante</string>
     <string name="mobile_settings_voice_search_summary">Al abrir Buscar empieza a escuchar</string>
     <string name="mobile_settings_24_hour">Usar formato de 24 horas</string>
@@ -65,6 +69,10 @@
     <string name="mobile_settings_tabs">Pestañas</string>
     <string name="mobile_settings_tabs_summary">Elige qué aparece en la barra inferior y en Tú</string>
     <string name="mobile_settings_tabs_bottom_bar">Barra inferior</string>
+    <string name="mobile_settings_bottom_bar_labels">Nombres de las pestañas</string>
+    <string name="mobile_settings_bottom_bar_labels_all">Mostrar siempre</string>
+    <string name="mobile_settings_bottom_bar_labels_selected">Solo en la pestaña actual</string>
+    <string name="mobile_settings_bottom_bar_labels_none">Solo iconos</string>
     <string name="mobile_settings_tabs_you">Tú</string>
     <string name="mobile_settings_tabs_note">También puedes mantener pulsada una pestaña o una fila de Tú para moverla, renombrarla u ocultarla.</string>
     <string name="mobile_settings_hidden">Vídeos ocultos</string>

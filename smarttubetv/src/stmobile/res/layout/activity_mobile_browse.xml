@@ -15,6 +15,40 @@
     the system windows (solid app-colored status/nav bars), so this layout never renders
     under the bars regardless of what the player did to the display in between. -->
 
+    <!-- Pull-to-refresh drives BrowsePresenter.refresh() - also the natural retry
+         gesture when a section shows the error placeholder (the error overlay doesn't
+         consume touches, so the pull still reaches this layout). -->
+    <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
+        android:id="@+id/mobile_content_swipe"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/mobile_content_grid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/mobile_card_spacing"
+            android:paddingTop="@dimen/mobile_title_bar_height"
+            android:paddingBottom="@dimen/mobile_card_spacing"
+            android:scrollbars="vertical"
+            tools:listitem="@layout/item_video_card" />
+
+    </com.newtube.mobile.ui.common.HapticSwipeRefreshLayout>
+
+    <View
+        android:id="@+id/mobile_top_bar_background"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/mobile_title_bar_height"
+        android:background="?attr/newtubeColorBackground"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
     <!-- NEWTUBE(you-subscreen): back arrow shown (with the section's name in the title bar) only
          while a section opened from a You row is on screen - BrowseTopBar. GONE otherwise, and a
          GONE view collapses to a point at the start, so the wordmark keeps its 16dp inset. -->
@@ -23,7 +57,7 @@
         android:layout_width="48dp"
         android:layout_height="@dimen/mobile_title_bar_height"
         android:layout_marginStart="4dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/bg_top_bar_button"
         android:contentDescription="@string/mobile_dialog_back"
         android:padding="12dp"
         android:src="@drawable/ic_mobile_back_arrow"
@@ -35,7 +69,6 @@
         android:id="@+id/mobile_title_bar"
         android:layout_width="0dp"
         android:layout_height="@dimen/mobile_title_bar_height"
-        android:background="?attr/newtubeColorBackground"
         android:ellipsize="end"
         android:gravity="center_vertical|start"
         android:maxLines="1"
@@ -54,7 +87,7 @@
         android:id="@+id/mobile_cast_button"
         android:layout_width="48dp"
         android:layout_height="@dimen/mobile_title_bar_height"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/bg_top_bar_button"
         android:contentDescription="@string/mobile_cast_button"
         android:padding="12dp"
         android:src="@drawable/ic_mobile_cast"
@@ -66,36 +99,12 @@
         android:layout_width="48dp"
         android:layout_height="@dimen/mobile_title_bar_height"
         android:layout_marginEnd="4dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="@drawable/bg_top_bar_button"
         android:contentDescription="@string/mobile_search_button"
         android:padding="12dp"
         android:src="@drawable/ic_mobile_search"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/mobile_title_bar" />
-
-    <!-- Pull-to-refresh drives BrowsePresenter.refresh() - also the natural retry
-         gesture when a section shows the error placeholder (the error overlay doesn't
-         consume touches, so the pull still reaches this layout). -->
-    <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
-        android:id="@+id/mobile_content_swipe"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@id/mobile_bottom_nav"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/mobile_title_bar">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/mobile_content_grid"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:paddingHorizontal="@dimen/mobile_card_spacing"
-            android:paddingBottom="@dimen/mobile_card_spacing"
-            android:scrollbars="vertical"
-            tools:listitem="@layout/item_video_card" />
-
-    </com.newtube.mobile.ui.common.HapticSwipeRefreshLayout>
 
     <include
         layout="@layout/mobile_feed_skeleton"

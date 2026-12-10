@@ -36,6 +36,7 @@ import androidx.media3.exoplayer.ExoPlayer;
 import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.navigation.NavigationBarView;
 import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup;
 import com.liskovsoft.mediaserviceinterfaces.oauth.Account;
 import com.liskovsoft.sharedutils.helpers.Helpers;
@@ -51,6 +52,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.presenters.YTSignInPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.AccountSettingsPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.BrowseView;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.common.misc.VideoDownloads;
@@ -167,6 +169,7 @@ public class MobileBrowseActivity extends MobileActivity
     /** True when the current grid section was opened from a You-panel row (back returns to You). */
     private boolean mSectionFromYou;
     private BrowseTopBar mTopBar;
+    private ScrollAwayBars mScrollAwayBars;
     private View mErrorContainer;
     private ImageView mErrorIcon;
     private TextView mErrorMessage;
@@ -322,11 +325,17 @@ public class MobileBrowseActivity extends MobileActivity
         setupMiniPlayerBar();
         // NEWTUBE(mini-inset): the last card can scroll clear of the docked mini-player.
         com.newtube.mobile.ui.playback.MiniPlayerListInset.attach(mMiniPlayerBar, mContentGrid);
+        mScrollAwayBars = new ScrollAwayBars(mContentGrid, mBottomNav, new View[] {mMiniPlayerBar},
+                findViewById(R.id.mobile_top_bar_background), findViewById(R.id.mobile_title_back),
+                findViewById(R.id.mobile_title_bar), mCastButton, mSearchButton);
     }
 
     private void setupSwipeRefresh() {
         mContentSwipe.setColorSchemeColors(getColorInt(R.color.mobile_color_on_surface));
         mContentSwipe.setProgressBackgroundColorSchemeColor(com.newtube.mobile.ui.common.ThemeMode.color(this, R.attr.newtubeColorSurface));
+        int topBarHeight = getResources().getDimensionPixelSize(R.dimen.mobile_title_bar_height);
+        mContentSwipe.setProgressViewOffset(false, mContentSwipe.getProgressViewStartOffset() + topBarHeight,
+                mContentSwipe.getProgressViewEndOffset() + topBarHeight);
         mContentSwipe.setOnRefreshListener(() -> {
             if (mPresenter != null) {
                 mPresenter.refresh(false);
@@ -537,6 +546,7 @@ public class MobileBrowseActivity extends MobileActivity
         if (isFinishing() || isDestroyed()) {
             return false;
         }
+        mScrollAwayBars.show(false);
         syncMiniPlayer();
         if (mMiniPlayerBar.getVisibility() != View.VISIBLE) {
             return false;
@@ -953,7 +963,33 @@ public class MobileBrowseActivity extends MobileActivity
         });
     }
 
+    private void applyBottomNavLabels() {
+        int mode;
+        switch (MainUIData.instance(this).getBottomNavLabels()) {
+            case MainUIData.BOTTOM_NAV_LABELS_SELECTED:
+                mode = NavigationBarView.LABEL_VISIBILITY_SELECTED;
+                break;
+            case MainUIData.BOTTOM_NAV_LABELS_NONE:
+                mode = NavigationBarView.LABEL_VISIBILITY_UNLABELED;
+                break;
+            default:
+                mode = NavigationBarView.LABEL_VISIBILITY_LABELED;
+                break;
+        }
+        if (mBottomNav.getLabelVisibilityMode() != mode) {
+            mBottomNav.setLabelVisibilityMode(mode);
+        }
+    }
+
+    private void applyBarSettings() {
+        MainUIData mainUIData = MainUIData.instance(this);
+        mScrollAwayBars.setEnabled(mainUIData.isScrollAwayBarsEnabled());
+        mScrollAwayBars.show(false);
+        mContentGrid.setVerticalScrollBarEnabled(!mainUIData.isScrollbarHidden());
+    }
+
     private void onNavItemChosen(int itemId) {
+        mScrollAwayBars.show(true);
         if (itemId == YOU_ITEM_ID) {
             showYouPanel();
         } else {
@@ -996,6 +1032,7 @@ public class MobileBrowseActivity extends MobileActivity
 
     /** Show the You panel over the content area (the panel is opaque; the grid stays put). */
     private void showYouPanel() {
+        mScrollAwayBars.show(true);
         mYouShowing = true;
         mSectionFromYou = false;
         rebuildYouRows();
@@ -1854,6 +1891,8 @@ public class MobileBrowseActivity extends MobileActivity
         }
 
         updateAccountRow();
+        applyBottomNavLabels();
+        applyBarSettings();
         getWindow().getDecorView().postDelayed(mUpdateCheckIfDue, UPDATE_CHECK_DELAY_MS);
         // Cheap re-sync; listener callbacks already cover changes while resumed.
         updateCastIconTint();

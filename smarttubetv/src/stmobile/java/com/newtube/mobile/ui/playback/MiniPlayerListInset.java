@@ -22,14 +22,12 @@ public final class MiniPlayerListInset implements ViewTreeObserver.OnGlobalLayou
 
     private final View mCard;
     private final RecyclerView mList;
-    private final int mBasePaddingBottom;
     private final int mGapPx;
     private int mAppliedExtra;
 
     private MiniPlayerListInset(View card, RecyclerView list) {
         mCard = card;
         mList = list;
-        mBasePaddingBottom = list.getPaddingBottom();
         mGapPx = Math.round(GAP_DP * list.getResources().getDisplayMetrics().density);
     }
 
@@ -46,9 +44,9 @@ public final class MiniPlayerListInset implements ViewTreeObserver.OnGlobalLayou
     public void onGlobalLayout() {
         int extra = requiredExtra();
         if (extra != mAppliedExtra) {
-            mAppliedExtra = extra;
             mList.setPadding(mList.getPaddingLeft(), mList.getPaddingTop(),
-                    mList.getPaddingRight(), mBasePaddingBottom + extra);
+                    mList.getPaddingRight(), mList.getPaddingBottom() - mAppliedExtra + extra);
+            mAppliedExtra = extra;
         }
     }
 
