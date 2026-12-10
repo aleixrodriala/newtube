@@ -7654,6 +7654,16 @@ public class MobilePlaybackActivity extends MobileActivity
         }
 
         @Override
+        public void onCommentAuthor(String channelId) {
+            // #190: the same route as the watch page's channel row (openCurrentChannel); the
+            // "@handle" id resolves like a youtube.com/@handle link.
+            Video channel = new Video();
+            channel.channelId = channelId;
+            MiniPlayerBridge.prepareNavigation(MobilePlaybackActivity.this);
+            MediaServiceManager.chooseChannelPresenter(MobilePlaybackActivity.this, channel);
+        }
+
+        @Override
         public void onCommentsPanelShown(boolean shown) {
             // The page under the panel is covered: keep TalkBack off it (the video stays reachable).
             if (mWatchScroll != null) {
