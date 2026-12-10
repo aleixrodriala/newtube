@@ -77,6 +77,9 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         void onDeleteClicked(Entry entry);
         /** The signed-in person wrote it: it gets the ⋮ with Delete. */
         boolean isOwnComment(Entry entry);
+
+        /** The author's avatar: open their channel ({@code channelId} = "@handle", see {@link #authorChannelId}). */
+        void onAuthorClicked(String channelId);
     }
 
     /** One comment and what the person did to it here (their like, whether it is unfolded). */
@@ -592,6 +595,13 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 }
                 return false;
             });
+            // #190: the avatar opens the author's channel, as in YouTube's app.
+            mAvatar.setOnClickListener(v -> {
+                String channelId = mEntry != null ? authorChannelId(mEntry.item) : null;
+                if (channelId != null) {
+                    mListener.onAuthorClicked(channelId);
+                }
+            });
             // TalkBack reads a comment as one item and offers its actions there; the like and
             // replies buttons stay reachable on their own too.
             ViewCompat.setScreenReaderFocusable(itemView, true);
@@ -629,6 +639,7 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             mMore.setVisibility(mListener.isOwnComment(entry) ? View.VISIBLE : View.GONE);
 
             loadAvatar(mAvatar, avatarUrl(item.getAuthorPhoto()), mAvatarPx);
+            mAvatar.setClickable(authorChannelId(item) != null);
         }
 
         /** Like state; {@code animate} = the person just tapped it (pop the thumb, roll the count). */
@@ -818,6 +829,10 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                             context.getString(mMessage.isExpanded()
                                     ? R.string.mobile_comments_show_less : R.string.mobile_comments_read_more)));
                 }
+                if (authorChannelId(entry.item) != null) {
+                    info.addAction(new AccessibilityNodeInfoCompat.AccessibilityActionCompat(R.id.comment_avatar,
+                            context.getString(R.string.open_channel)));
+                }
                 info.addAction(new AccessibilityNodeInfoCompat.AccessibilityActionCompat(R.id.comment_root,
                         context.getString(R.string.mobile_comments_copy)));
             }
@@ -846,11 +861,41 @@ final class CommentsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                     } else if (action == R.id.comment_root) {
                         mListener.onCopy(entry);
                         return true;
+                    } else if (action == R.id.comment_avatar) {
+                        String channelId = authorChannelId(entry.item);
+                        if (channelId != null) {
+                            mListener.onAuthorClicked(channelId);
+                            return true;
+                        }
                     }
                 }
                 return super.performAccessibilityAction(host, action, args);
             }
         }
+    }
+
+    /**
+     * #190: the channel to open for a comment's author, as the "@handle" form the channel page
+     * resolves like a youtube.com/@handle link (UtilsService.canonicalChannelId). The TV comment
+     * renderer carries no channel id or endpoint for its author, only the handle as authorText.
+     * Null when the name is not a handle (a display name cannot be resolved to one channel).
+     */
+    @Nullable
+    static String authorChannelId(@Nullable CommentItem item) {
+        String name = item != null ? item.getAuthorName() : null;
+        if (name == null) {
+            return null;
+        }
+        name = name.trim();
+        if (name.length() < 2 || name.charAt(0) != '@') {
+            return null;
+        }
+        for (int i = 1; i < name.length(); i++) {
+            if (Character.isWhitespace(name.charAt(i)) || name.charAt(i) == '/') {
+                return null;
+            }
+        }
+        return name;
     }
 
     /** The comment text with YouTube's bold stretches and links (timestamps included) in place. */

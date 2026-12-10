@@ -87,6 +87,9 @@ final class CommentsPanel implements CommentsAdapter.Listener, CommentsPanelLayo
         /** A link in a comment to another video. */
         void onCommentVideoLink(String videoId);
 
+        /** #190: a comment author's avatar: open that channel ("@handle"). */
+        void onCommentAuthor(String channelId);
+
         /** The panel now covers (true) or uncovers the watch page. */
         void onCommentsPanelShown(boolean shown);
     }
@@ -1483,6 +1486,11 @@ final class CommentsPanel implements CommentsAdapter.Listener, CommentsPanelLayo
                 // Nothing on the device opens it.
             }
         }
+    }
+
+    @Override
+    public void onAuthorClicked(String channelId) {
+        mHost.onCommentAuthor(channelId);
     }
 
     @Override
