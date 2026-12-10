@@ -13,6 +13,7 @@
     <string name="mobile_settings_search_kw_start_screen">launch startup opens on default tab home page</string>
     <string name="mobile_settings_search_kw_interface_size">ui scale zoom font text size density bigger smaller</string>
     <string name="mobile_settings_search_kw_tabs">bottom bar sections navigation explore</string>
+    <string name="mobile_settings_search_kw_bottom_bar_labels">labels text titles hide icons bottom bar navigation bar</string>
     <string name="mobile_settings_search_kw_hidden">hide watched filter upcoming premieres live</string>
     <string name="mobile_settings_search_kw_video_menu">context menu three dots long press options</string>
     <string name="mobile_settings_search_kw_channels_order">subscriptions sort channels</string>

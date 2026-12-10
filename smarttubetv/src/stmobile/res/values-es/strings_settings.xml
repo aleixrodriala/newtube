@@ -65,6 +65,10 @@
     <string name="mobile_settings_tabs">Pestañas</string>
     <string name="mobile_settings_tabs_summary">Elige qué aparece en la barra inferior y en Tú</string>
     <string name="mobile_settings_tabs_bottom_bar">Barra inferior</string>
+    <string name="mobile_settings_bottom_bar_labels">Nombres de las pestañas</string>
+    <string name="mobile_settings_bottom_bar_labels_all">Mostrar siempre</string>
+    <string name="mobile_settings_bottom_bar_labels_selected">Solo en la pestaña actual</string>
+    <string name="mobile_settings_bottom_bar_labels_none">Solo iconos</string>
     <string name="mobile_settings_tabs_you">Tú</string>
     <string name="mobile_settings_tabs_note">También puedes mantener pulsada una pestaña o una fila de Tú para moverla, renombrarla u ocultarla.</string>
     <string name="mobile_settings_hidden">Vídeos ocultos</string>

@@ -67,6 +67,10 @@
     <string name="mobile_settings_tabs">Tabs</string>
     <string name="mobile_settings_tabs_summary">Choose what shows in the bottom bar and in You</string>
     <string name="mobile_settings_tabs_bottom_bar">Bottom bar</string>
+    <string name="mobile_settings_bottom_bar_labels">Tab names</string>
+    <string name="mobile_settings_bottom_bar_labels_all">Always show</string>
+    <string name="mobile_settings_bottom_bar_labels_selected">Only on the current tab</string>
+    <string name="mobile_settings_bottom_bar_labels_none">Icons only</string>
     <string name="mobile_settings_tabs_you">You</string>
     <string name="mobile_settings_tabs_note">You can also hold a tab or a row in You to move, rename or hide it.</string>
     <string name="mobile_settings_hidden">Hidden videos</string>

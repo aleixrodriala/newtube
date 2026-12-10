@@ -36,6 +36,7 @@ import androidx.media3.exoplayer.ExoPlayer;
 import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.navigation.NavigationBarView;
 import com.liskovsoft.mediaserviceinterfaces.data.MediaGroup;
 import com.liskovsoft.mediaserviceinterfaces.oauth.Account;
 import com.liskovsoft.sharedutils.helpers.Helpers;
@@ -51,6 +52,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.presenters.YTSignInPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.AccountSettingsPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.BrowseView;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.common.misc.VideoDownloads;
@@ -951,6 +953,24 @@ public class MobileBrowseActivity extends MobileActivity
                 onNavItemChosen(item.getItemId());
             }
         });
+    }
+
+    private void applyBottomNavLabels() {
+        int mode;
+        switch (MainUIData.instance(this).getBottomNavLabels()) {
+            case MainUIData.BOTTOM_NAV_LABELS_SELECTED:
+                mode = NavigationBarView.LABEL_VISIBILITY_SELECTED;
+                break;
+            case MainUIData.BOTTOM_NAV_LABELS_NONE:
+                mode = NavigationBarView.LABEL_VISIBILITY_UNLABELED;
+                break;
+            default:
+                mode = NavigationBarView.LABEL_VISIBILITY_LABELED;
+                break;
+        }
+        if (mBottomNav.getLabelVisibilityMode() != mode) {
+            mBottomNav.setLabelVisibilityMode(mode);
+        }
     }
 
     private void onNavItemChosen(int itemId) {
@@ -1854,6 +1874,7 @@ public class MobileBrowseActivity extends MobileActivity
         }
 
         updateAccountRow();
+        applyBottomNavLabels();
         getWindow().getDecorView().postDelayed(mUpdateCheckIfDue, UPDATE_CHECK_DELAY_MS);
         // Cheap re-sync; listener callbacks already cover changes while resumed.
         updateCastIconTint();

@@ -10,6 +10,7 @@
     <string name="mobile_settings_search_kw_start_screen">al abrir arranque pestaña por defecto inicio</string>
     <string name="mobile_settings_search_kw_interface_size">escala zoom letra tamaño del texto densidad más grande más pequeño</string>
     <string name="mobile_settings_search_kw_tabs">barra inferior secciones navegación explorar</string>
+    <string name="mobile_settings_search_kw_bottom_bar_labels">etiquetas texto títulos ocultar iconos barra inferior barra de navegación</string>
     <string name="mobile_settings_search_kw_hidden">ocultar vistos filtrar estrenos en directo</string>
     <string name="mobile_settings_search_kw_video_menu">menú contextual tres puntos mantener pulsado opciones</string>
     <string name="mobile_settings_search_kw_channels_order">suscripciones ordenar canales</string>
