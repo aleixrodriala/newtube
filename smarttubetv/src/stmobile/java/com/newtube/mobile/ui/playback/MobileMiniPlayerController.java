@@ -355,12 +355,16 @@ public final class MobileMiniPlayerController {
             final TextureView texture = new TextureView(mActivity);
             texture.setOpaque(false); // NEWTUBE(texture-opaque): see MobilePlaybackActivity
             texture.setSurfaceTextureListener(new TextureView.SurfaceTextureListener() {
+                /** #123: the session texture this view adopted; the playback activity owns it. */
+                private SurfaceTexture mAdopted;
+
                 @Override
                 public void onSurfaceTextureAvailable(SurfaceTexture created, int width, int height) {
                     SurfaceTexture session = MiniPlayerBridge.getSessionTexture();
                     if (session != null && created != session) {
                         texture.setSurfaceTexture(session);
                         created.release();
+                        mAdopted = session;
                     }
                 }
 
@@ -372,7 +376,8 @@ public final class MobileMiniPlayerController {
                 public boolean onSurfaceTextureDestroyed(SurfaceTexture texture) {
                     // The playback Activity owns the session texture. Release only a temporary
                     // TextureView-created surface that was never replaced by that session.
-                    return texture != MiniPlayerBridge.getSessionTexture();
+                    // #123: also once the bridge has let go of the session (see MobileBrowseActivity).
+                    return texture != mAdopted && texture != MiniPlayerBridge.getSessionTexture();
                 }
 
                 @Override
