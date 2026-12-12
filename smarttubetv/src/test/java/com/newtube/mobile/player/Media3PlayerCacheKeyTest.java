@@ -46,6 +46,23 @@ public class Media3PlayerCacheKeyTest {
     }
 
     @Test
+    public void apexAndCaseVariantsKeepExistingGooglevideoKeys() {
+        String url = media("video", "248", "17", "");
+        for (String host : new String[] {"googlevideo.com", "R2.GoogleVideo.COM", "r3.googlevideo.com."}) {
+            assertEquals("yt.video.248.17.", keys.buildCacheKey(spec(url.replace("r1.googlevideo.com", host))));
+        }
+    }
+
+    @Test
+    public void matchingQueryFieldsOnOtherHostsKeepTheirOwnKeys() {
+        for (String host : new String[] {"media.invalid", "notgooglevideo.com", "googlevideo.com.invalid"}) {
+            String url = media("video", "248", "17", "").replace("r1.googlevideo.com", host);
+            assertEquals(url, keys.buildCacheKey(spec(url)));
+            assertEquals("custom", keys.buildCacheKey(new DataSpec.Builder().setUri(url).setKey("custom").build()));
+        }
+    }
+
+    @Test
     public void uploadRevisionFormatAndAudioVariantRemainSeparate() {
         String base = keys.buildCacheKey(spec(media("video", "251", "17", "&xtags=en%20original")));
         assertEquals("yt.video.251.17.en original", base);

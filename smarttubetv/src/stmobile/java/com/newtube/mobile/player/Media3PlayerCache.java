@@ -16,6 +16,7 @@ import com.liskovsoft.sharedutils.mylogger.Log;
 
 import java.io.File;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Process-wide on-disk media cache for the Media3 touch player: one bounded LRU
@@ -87,6 +88,20 @@ public final class Media3PlayerCache {
 
     @Nullable
     private static String buildStableKey(Uri uri) {
+        // Only googlevideo shards share this resource identity. Another origin can use the
+        // same query names for unrelated bytes or supply its own DataSpec key.
+        String host = uri.getHost();
+        if (host == null) {
+            return null;
+        }
+        host = host.toLowerCase(Locale.ROOT);
+        if (host.endsWith(".")) {
+            host = host.substring(0, host.length() - 1);
+        }
+        if (!host.equals("googlevideo.com") && !host.endsWith(".googlevideo.com")) {
+            return null;
+        }
+
         String id = uri.getQueryParameter("id");
         String itag = uri.getQueryParameter("itag");
 
