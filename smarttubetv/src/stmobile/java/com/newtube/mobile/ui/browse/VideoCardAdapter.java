@@ -509,7 +509,11 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
          * either; a mix's menu names no channel), nor has a channel row.
          */
         static boolean hasChannelAvatar(Video video) {
-            return video.videoId != null && !video.hasPlaylist();
+            // #146: music videos come with a hidden radio playlist (playlistId "RD..."), so
+            // "has a playlist" left every music video without its avatar. Only a mix or playlist
+            // card (badge text such as "Mix" / "50 videos" and no duration) names no channel.
+            return video.videoId != null
+                    && (!video.hasPlaylist() || (!video.isMix() && !video.isPlaylistCard()));
         }
 
         public void unbind() {
