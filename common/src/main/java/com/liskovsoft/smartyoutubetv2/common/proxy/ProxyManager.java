@@ -18,6 +18,7 @@ import java.lang.reflect.Method;
 import java.net.Authenticator;
 import java.net.PasswordAuthentication;
 import java.net.URISyntaxException;
+import java.util.Locale;
 
 import com.liskovsoft.smartyoutubetv2.common.BuildConfig;
 
@@ -62,7 +63,7 @@ public class ProxyManager {
             if (proxyAddr.getUsername() != null && proxyAddr.getPassword() != null) {
                 usernameAndPasswd = proxyAddr.getUsername() + ":" + proxyAddr.getPassword() + "@";
             }
-            return mProxy.type().name().toLowerCase() + "://" + usernameAndPasswd + proxyAddr.getHostString()
+            return mProxy.type().name().toLowerCase(Locale.ROOT) + "://" + usernameAndPasswd + proxyAddr.getHostString()
                     + ":" + proxyAddr.getPort();
         }
     }
@@ -133,20 +134,22 @@ public class ProxyManager {
         try {
             String proxyUriString = mPrefs.getWebProxyUri();
 
-            Log.d(TAG, "Web Proxy URI from preferences: \""
-                    + proxyUriString + "\"; " + mEnabled);
             if (proxyUriString.isEmpty() || proxyUriString.equalsIgnoreCase(Proxy.Type.DIRECT.name())) {
                 mProxy = Proxy.NO_PROXY;
             }
             else {
                 PasswdURI proxyURI = new PasswdURI(proxyUriString);
-                mProxy = new Proxy(Proxy.Type.valueOf(proxyURI.getScheme().toUpperCase()),
+                if (proxyURI.getScheme() == null || proxyURI.getHost() == null) {
+                    throw new IllegalArgumentException("Invalid proxy address");
+                }
+                mProxy = new Proxy(Proxy.Type.valueOf(proxyURI.getScheme().toUpperCase(Locale.ROOT)),
                         PasswdInetSocketAddress.createUnresolved(proxyURI.getHost(), proxyURI.getPort(), proxyURI.getUsername(), proxyURI.getPassword()));
             }
 
             mEnabled = mPrefs.isWebProxyEnabled();
         } catch (URISyntaxException | IllegalArgumentException e) {
-            Log.e(TAG, e);
+            // URI parse errors may contain the full address, including credentials.
+            Log.e(TAG, "Invalid saved proxy configuration");
             mProxy = Proxy.NO_PROXY;
             mEnabled = false; // invalid settings found. disable proxy.
         }
@@ -169,9 +172,6 @@ public class ProxyManager {
         
         mPrefs.setWebProxyUri(proxyUriString);
         mPrefs.setWebProxyEnabled(mEnabled);
-        
-        Log.d(TAG, "Saved Web Proxy URI to preferences: "
-                + proxyUriString + "; Enabled: " + mEnabled);
     }
 
     /**
@@ -316,7 +316,7 @@ public class ProxyManager {
                 }
             }
         }
-        Log.d(TAG, "Web Proxy set to: " + getProxyUriString());
+        Log.d(TAG, "Web Proxy type: " + proxy.type());
         return true;
     }
 

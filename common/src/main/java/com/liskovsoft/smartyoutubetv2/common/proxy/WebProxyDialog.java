@@ -14,7 +14,6 @@ import androidx.appcompat.app.AlertDialog;
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.sharedutils.helpers.KeyHelpers;
 import com.liskovsoft.sharedutils.mylogger.Log;
-import com.liskovsoft.sharedutils.okhttp.OkHttpManager;
 import com.liskovsoft.smartyoutubetv2.common.R;
 import okhttp3.Call;
 import okhttp3.Callback;
@@ -23,7 +22,9 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 import java.io.IOException;
+import java.net.InetSocketAddress;
 import java.util.ArrayList;
+import java.util.concurrent.TimeUnit;
 
 public class WebProxyDialog {
     public static final String TAG = WebProxyDialog.class.getSimpleName();
@@ -124,7 +125,7 @@ public class WebProxyDialog {
         mProxyManager.configureSystemProxy();
 
         String[] testUrls = mContext.getString(R.string.proxy_test_urls).split("\n");
-        OkHttpClient okHttpClient = OkHttpManager.instance().getClient();
+        OkHttpClient okHttpClient = testClient(proxy);
 
         for (String urlString: testUrls) {
             int serialNo = ++ mNumTests;
@@ -142,15 +143,29 @@ public class WebProxyDialog {
 
                 @Override
                 public void onResponse(Call call, Response response) {
-                    String protocol = response.protocol().toString().toUpperCase();
-                    int code = response.code();
-                    String status = response.message();
-                    mProxyTestHandler.post(() -> appendStatusMessage(R.string.proxy_test_status,
-                            serialNo, protocol, code, status.isEmpty() ? "OK" : status));
+                    try (Response result = response) {
+                        String protocol = result.protocol().toString().toUpperCase(java.util.Locale.ROOT);
+                        int code = result.code();
+                        String status = result.message();
+                        mProxyTestHandler.post(() -> appendStatusMessage(R.string.proxy_test_status,
+                                serialNo, protocol, code, status.isEmpty() ? "OK" : status));
+                    }
                 }
             });
             mUrlTests.add(call);
         }
+    }
+
+    // The shared client can already be pinned to the previous route. Building it here can
+    // also resolve a proxy hostname on the UI thread. Let enqueue() do DNS for this test.
+    static OkHttpClient testClient(Proxy proxy) {
+        PasswdInetSocketAddress address = (PasswdInetSocketAddress) proxy.address();
+        java.net.Proxy.Type type = java.net.Proxy.Type.valueOf(proxy.type().name());
+        InetSocketAddress endpoint = InetSocketAddress.createUnresolved(address.getHostString(), address.getPort());
+        return new OkHttpClient.Builder()
+                .proxy(new java.net.Proxy(type, endpoint))
+                .callTimeout(45, TimeUnit.SECONDS)
+                .build();
     }
 
     @RequiresApi(api = Build.VERSION_CODES.KITKAT)
