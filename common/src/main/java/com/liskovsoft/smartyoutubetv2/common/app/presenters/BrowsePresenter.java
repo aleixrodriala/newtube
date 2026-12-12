@@ -44,6 +44,7 @@ import com.liskovsoft.smartyoutubetv2.common.misc.BrowseProcessorManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager.AccountChangeListener;
 import com.liskovsoft.smartyoutubetv2.common.misc.NetPath;
+import com.liskovsoft.smartyoutubetv2.common.misc.PhoneUi;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AccountsData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.BlockedChannelData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
@@ -553,7 +554,11 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             return;
         }
 
-        if (belongsToChannelUploadsMultiGrid(item)) {
+        // NEWTUBE(#181): the TV's Channels page has a second column that follows the focused
+        // channel. The phone has one grid and selects a card right before its click, so this load
+        // replaced the channel list with the tapped channel's uploads (while the click opened the
+        // channel page), and back came to those uploads with no way to the list.
+        if (belongsToChannelUploadsMultiGrid(item) && !PhoneUi.isEnabled()) {
             if (getMainUIData().isUploadsAutoLoadEnabled()) {
                 updateChannelUploadsMultiGrid(item);
             } else {
