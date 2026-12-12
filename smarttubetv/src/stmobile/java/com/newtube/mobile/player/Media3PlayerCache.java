@@ -129,7 +129,22 @@ public final class Media3PlayerCache {
             }
         }
 
-        return sq != null ? key + ".sq" + sq : key;
+        if (sq != null) {
+            key += ".sq" + sq;
+        }
+
+        // A manifest can address a byte slice in the URL itself. Such slices can ALL start at
+        // DataSpec.position == 0. Keep them distinct without splitting ordinary HTTP Range reads
+        // of a single resource or changing the keys of existing whole-stream cache entries.
+        String range = uri.getQueryParameter("range");
+        if (range == null) {
+            List<String> path = uri.getPathSegments();
+            int index = path.indexOf("range");
+            if (index >= 0 && index + 1 < path.size()) {
+                range = path.get(index + 1);
+            }
+        }
+        return range == null ? key : key + ".range" + range;
     }
 
     private Media3PlayerCache() {

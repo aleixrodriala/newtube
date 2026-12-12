@@ -37,6 +37,20 @@ public class Media3PlayerCacheKeyTest {
     }
 
     @Test
+    public void rangesInsideUrlsStartAtZeroAndMustNotShareCachedBytes() {
+        String base = media("video", "248", "17", "");
+        String whole = keys.buildCacheKey(spec(base));
+        String first = keys.buildCacheKey(spec(base + "&range=0-9"));
+        String later = keys.buildCacheKey(spec(base + "&range=10-19"));
+        String path = keys.buildCacheKey(spec(base.replace("/videoplayback?", "/videoplayback/range/10-19/?")));
+
+        assertNotEquals(whole, first);
+        assertNotEquals(first, later);
+        assertNotEquals(first, path);
+        assertNotEquals(whole, path);
+    }
+
+    @Test
     public void refreshedSignatureAndHostStillReachExistingMediaBytes() {
         String first = keys.buildCacheKey(spec(media("video", "248", "17", "&expire=100&sig=old")));
         String refresh = keys.buildCacheKey(spec(media("video", "248", "17", "&expire=200&sig=new")
