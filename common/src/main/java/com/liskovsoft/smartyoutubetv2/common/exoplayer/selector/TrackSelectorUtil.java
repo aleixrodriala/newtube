@@ -91,7 +91,9 @@ public class TrackSelectorUtil {
      * Try to amplify resolution of aspect ratios that differ from 16:9
      */
     private static String buildResolutionShortString(TrackFormat format) {
-        return getResolutionLabel(format);
+        // An HLS variant can arrive before its dimensions are known.
+        String label = getResolutionLabel(format);
+        return label != null ? label : "";
     }
 
     private static String buildAudioPropertyString(TrackFormat format) {
