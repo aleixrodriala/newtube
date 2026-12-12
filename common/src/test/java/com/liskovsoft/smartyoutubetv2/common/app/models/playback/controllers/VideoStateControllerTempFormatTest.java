@@ -61,6 +61,18 @@ public class VideoStateControllerTempFormatTest {
     }
 
     @Test
+    public void delayedReloadWithoutAVideoPreservesSessionFormats() {
+        FormatItem audio = ExoFormatItem.fromVideoSpec("1280,720,30,avc", false);
+        playerData.setTempAudioFormat(audio);
+        playerData.setTempVideoFormat(pinned720p);
+
+        controller.onNewVideo(null);
+
+        assertSame(audio, playerData.getTempAudioFormat());
+        assertSame(pinned720p, playerData.getTempVideoFormat());
+    }
+
+    @Test
     public void sameVideoReloadKeepsSessionQualityOverride() {
         Video video = video("same-video");
         currentVideo = video;
