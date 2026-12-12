@@ -2,6 +2,38 @@
 
 All notable user-facing changes to NewTube, the phone app built on SmartTube.
 
+## 1.17.2 — 2026-12-12 — Tricicle Edition
+
+A quiet nod to Tricicle for a player that can pick up where it left off.
+
+### Fixed
+
+- **The mini-player keeps your place on Android 10 and earlier.** Expanding
+  it could start the same video again. Returning to the app also avoids a
+  crash when the old video surface is gone.
+- **Your quality choice survives a retry on the same video.** NewTube also
+  handles HLS streams that reuse a format ID for different resolutions and
+  keeps Wi-Fi and mobile bandwidth estimates separate.
+- **Live playback ignores out-of-date DVR updates.** A late update could
+  make the player add the same segment twice. Resuming a download now checks
+  that the server sent the requested bytes before appending them.
+- **Watch history handles quick transitions between videos.** Autoplay
+  waits for the previous history update to finish. A fully watched video
+  stays complete when the phone has an older position.
+- **Search results stay visible on Android 7 and 8.** Submitting from the
+  keyboard or choosing a suggestion could bring the suggestions back over
+  the results. Returning from a channel also restores the list in You → Channels.
+- **Hidden controls no longer open Chapters by accident.** Music videos on
+  Home show channel avatars again, and Up next refreshes late DeArrow titles
+  and thumbnails when the feature is enabled.
+- **The proxy test uses the address you just entered.** Looking up a proxy
+  hostname no longer blocks the settings screen during the test.
+
+### Translations
+
+- Updated Brazilian Portuguese, Estonian, Indonesian, Polish, Romanian and
+  Russian. Thanks to the [Weblate contributors](https://hosted.weblate.org/projects/newtube/).
+
 ## 1.17.1 — 2026-10-22 — Pepe Viyuela Edition
 
 "Something trips over a chair, gets back up, and your quality is still where

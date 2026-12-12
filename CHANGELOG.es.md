@@ -3,6 +3,40 @@
 Cambios visibles para el usuario, en español. El historial completo de
 versiones anteriores está en [CHANGELOG.md](CHANGELOG.md) (en inglés).
 
+## 1.17.2 — 12-12-2026 — Edición Tricicle
+
+Un guiño en silencio a Tricicle para un reproductor que sigue donde lo dejaste.
+
+### Corregido
+
+- **El minirreproductor conserva la posición en Android 10 y anteriores.**
+  Al ampliarlo, el vídeo podía volver a empezar. También se evita un cierre
+  al volver a la aplicación si ya se había liberado la superficie de vídeo.
+- **El vídeo mantiene la calidad elegida al reintentar la conexión.**
+  NewTube distingue las resoluciones de los vídeos HLS que comparten un
+  identificador y calcula por separado la velocidad del wifi y los datos móviles.
+- **Los directos descartan las actualizaciones que llegan tarde.** Así se
+  evita repetir un fragmento al retroceder en un directo. Al reanudar una
+  descarga, se comprueba que los datos recibidos correspondan al tramo pedido.
+- **El historial conserva el progreso al pasar de un vídeo a otro.** La
+  reproducción automática espera a que se guarde el progreso anterior. Si ya
+  has visto un vídeo entero, una posición antigua del móvil no lo deja a medias.
+- **Los resultados de búsqueda siguen visibles en Android 7 y 8.** Al
+  buscar desde el teclado o elegir una sugerencia, la lista de sugerencias
+  podía tapar los resultados. Al salir de un canal también se recupera la
+  lista de Tú → Canales.
+- **Los controles ocultos ya no abren los capítulos por accidente.**
+  Vuelven los avatares de los canales de música en Inicio. Si usas DeArrow,
+  los títulos y las miniaturas de los siguientes vídeos se actualizan al llegar.
+- **La prueba del proxy usa la dirección que acabas de introducir.**
+  La resolución del nombre del servidor ya no bloquea la pantalla de ajustes
+  durante la prueba.
+
+### Traducciones
+
+- Se han actualizado las traducciones al portugués de Brasil, estonio,
+  indonesio, polaco, rumano y ruso. Gracias a quienes colaboran en
+  [Weblate](https://hosted.weblate.org/projects/newtube/).
 
 ## 1.17.1 — 22-10-2026 — Edición Pepe Viyuela
 
