@@ -72,11 +72,6 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
     }
 
     /**
-     * Marks one row as the playing one. Rebinds every row rather than diffing: the flag lives
-     * outside the {@link Video} objects, so {@link #DIFF_CALLBACK} (identity-based by design)
-     * cannot see it change, and both the OLD and the NEW current row need repainting.
-     */
-    /**
      * #129: repaint the rows of videos that were changed in place (DeArrow title/thumbnail, set
      * on the same {@link Video} objects this list holds). {@link #DIFF_CALLBACK} treats the same
      * instance as unchanged, so a resubmitted list never rebound them: Up next kept YouTube's
@@ -100,6 +95,10 @@ public class RelatedVideoAdapter extends ListAdapter<Video, RelatedVideoAdapter.
         return false;
     }
 
+    /**
+     * The current ID lives outside the {@link Video} objects, so {@link #DIFF_CALLBACK}
+     * misses the change. Rebind to repaint both the previous and current rows.
+     */
     public void setCurrentVideoId(String videoId) {
         if (android.text.TextUtils.equals(mCurrentVideoId, videoId)) {
             return;
