@@ -7,11 +7,15 @@ import androidx.annotation.Nullable;
 import com.liskovsoft.sharedutils.okhttp.OkHttpManager;
 import com.newtube.mobile.player.MediaHttpClient;
 
+import java.io.EOFException;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.RandomAccessFile;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -35,13 +39,15 @@ final class StreamFetcher {
     private static final String TAG = StreamFetcher.class.getSimpleName();
     static final long CHUNK_BYTES = 10L * 1024 * 1024;
     private static final int MAX_ATTEMPTS = 8;
+    private static final Pattern CONTENT_RANGE =
+            Pattern.compile("bytes (\\d+)-(\\d+)/(\\d+|\\*)", Pattern.CASE_INSENSITIVE);
 
     interface Progress {
         /** @return false to abort the transfer. */
         boolean onBytes(long fileBytes, long totalBytes);
     }
 
-    /** Thrown when the server refuses the URL (403/410): the link expired or the network changed. */
+    /** Thrown when the server refuses the URL (403/404/410): the link expired or the network changed. */
     static final class UrlRefusedException extends IOException {
         UrlRefusedException(int code) {
             super("stream refused: HTTP " + code);
@@ -54,12 +60,29 @@ final class StreamFetcher {
         }
     }
 
+    /** An inconsistent response must not be appended or retried as a broken connection. */
+    private static final class InvalidRangeException extends IOException {
+        InvalidRangeException() {
+            super("inconsistent stream range");
+        }
+    }
+
+    interface Sleeper {
+        void sleep(long delayMs) throws InterruptedException;
+    }
+
     private final OkHttpClient mClient;
     private final String mUserAgent;
+    private final Sleeper mSleeper;
 
     StreamFetcher(String userAgent) {
-        mClient = MediaHttpClient.create(OkHttpManager.instance().getClient());
+        this(userAgent, MediaHttpClient.create(OkHttpManager.instance().getClient()), Thread::sleep);
+    }
+
+    StreamFetcher(String userAgent, OkHttpClient client, Sleeper sleeper) {
+        mClient = client;
         mUserAgent = userAgent;
+        mSleeper = sleeper;
     }
 
     /**
@@ -69,15 +92,17 @@ final class StreamFetcher {
      * @return the final file length
      */
     long fetch(String url, File target, long expectedLength, Progress progress) throws IOException {
-        long total = expectedLength;
-        long position = target.exists() ? target.length() : 0;
+        long total = expectedLength > 0 ? expectedLength : -1;
         int attempt = 0;
 
-        if (total > 0 && position >= total) {
-            return position;
-        }
-
         while (true) {
+            long position = target.length(); // also resumes a transfer interrupted during the last read
+            if (total > 0 && position == total) {
+                return position;
+            }
+            if (total > 0 && position > total) {
+                position = 0; // a larger file cannot be a prefix of this stream
+            }
             if (!progress.onBytes(position, total)) {
                 throw new CancelledException();
             }
@@ -86,6 +111,7 @@ final class StreamFetcher {
             Request request = new Request.Builder()
                     .url(url)
                     .header("User-Agent", mUserAgent)
+                    .header("Accept-Encoding", "identity")
                     .header("Range", "bytes=" + position + "-" + end)
                     .build();
 
@@ -95,43 +121,65 @@ final class StreamFetcher {
                     throw new UrlRefusedException(code);
                 }
                 if (code == 416) {
-                    // Past the end: the file already holds everything (length was unknown).
-                    return position;
+                    // A refusal only proves EOF when the server confirms the exact size on disk.
+                    if (total <= 0 && position > 0 && response.headers("Content-Range").size() == 1
+                            && ("bytes */" + position).equalsIgnoreCase(response.header("Content-Range"))) {
+                        return position;
+                    }
+                    throw new InvalidRangeException();
                 }
                 if (code != 206 && code != 200) {
                     throw new IOException("stream HTTP " + code);
                 }
-                if (code == 200 && position > 0) {
-                    // Server ignored the range: restart from zero rather than corrupt the file.
-                    Log.w(TAG, "range ignored, restarting " + target.getName());
-                    if (!target.delete()) {
-                        throw new IOException("cannot reset part file");
-                    }
-                    position = 0;
-                }
-
-                long announcedTotal = totalFromContentRange(response.header("Content-Range"));
-                if (announcedTotal > 0) {
-                    total = announcedTotal;
-                } else if (code == 200 && response.body() != null && response.body().contentLength() > 0) {
-                    total = response.body().contentLength();
-                }
 
                 ResponseBody body = response.body();
-                if (body == null) {
-                    throw new IOException("empty body");
+                if (body == null || body.contentLength() == 0) {
+                    throw new EOFException("empty stream body");
                 }
 
-                long chunkBytes = 0;
+                long expectedBytes;
+                if (code == 206) {
+                    Range range = new Range(response, position, end, total);
+                    total = range.total;
+                    expectedBytes = range.length;
+                } else {
+                    // Server ignored the range. Only a full response can replace the part.
+                    if (response.header("Content-Range") != null) {
+                        throw new InvalidRangeException();
+                    }
+                    position = 0;
+                    if (total <= 0) {
+                        total = body.contentLength();
+                    }
+                    expectedBytes = total;
+                }
+                if (body.contentLength() >= 0 && body.contentLength() != expectedBytes) {
+                    throw new InvalidRangeException();
+                }
+
+                long start = position;
                 try (InputStream in = body.byteStream();
-                     OutputStream out = new FileOutputStream(target, position > 0)) {
+                     RandomAccessFile out = new RandomAccessFile(target, "rw")) {
+                    if (start > 0 && out.length() != start) {
+                        throw new IOException("part changed during request");
+                    }
+                    out.seek(start);
                     byte[] buf = new byte[64 * 1024];
                     int n;
                     long lastReport = System.currentTimeMillis();
                     while ((n = in.read(buf)) > 0) {
+                        if (expectedBytes > 0 && position - start + n > expectedBytes) {
+                            // Chunked responses may have no Content-Length to check up front.
+                            if (position > start) {
+                                out.setLength(start);
+                            }
+                            throw new InvalidRangeException();
+                        }
+                        if (position == 0) {
+                            out.setLength(0);
+                        }
                         out.write(buf, 0, n);
                         position += n;
-                        chunkBytes += n;
                         long now = System.currentTimeMillis();
                         if (now - lastReport >= 250) {
                             lastReport = now;
@@ -142,18 +190,15 @@ final class StreamFetcher {
                     }
                 }
 
-                attempt = 0; // a chunk landed: the link is alive, reset the failure budget
-
-                if (total > 0 && position >= total) {
+                if (position == start || position - start < expectedBytes) {
+                    throw new EOFException("short stream body");
+                }
+                if (code == 200 || position == total) {
                     return position;
                 }
-                if (total <= 0 && chunkBytes < CHUNK_BYTES) {
-                    return position; // short read with no known total = end of stream
-                }
-                if (code == 200) {
-                    return position; // whole body delivered in one go
-                }
-            } catch (UrlRefusedException | CancelledException e) {
+                // A short 206 with an unknown total is still a range. Ask for the next byte.
+                attempt = 0;
+            } catch (UrlRefusedException | CancelledException | InvalidRangeException e) {
                 throw e;
             } catch (IOException e) {
                 attempt++;
@@ -161,10 +206,10 @@ final class StreamFetcher {
                     throw e;
                 }
                 long backoffMs = Math.min(15_000, 1_000L << Math.min(attempt, 4));
-                Log.w(TAG, "chunk failed (" + attempt + "/" + MAX_ATTEMPTS + "), retry in " + backoffMs + "ms: " + e);
-                position = target.exists() ? target.length() : 0; // trust the disk, not the counter
+                Log.w(TAG, "chunk failed (" + attempt + "/" + MAX_ATTEMPTS + "), retry in "
+                        + backoffMs + "ms: " + e.getClass().getSimpleName());
                 try {
-                    Thread.sleep(backoffMs);
+                    mSleeper.sleep(backoffMs);
                 } catch (InterruptedException ie) {
                     Thread.currentThread().interrupt();
                     throw new CancelledException();
@@ -199,19 +244,29 @@ final class StreamFetcher {
         }
     }
 
-    /** "bytes 0-999/12345" -> 12345; -1 when absent or "*". */
-    static long totalFromContentRange(@Nullable String header) {
-        if (header == null) {
-            return -1;
-        }
-        int slash = header.lastIndexOf('/');
-        if (slash < 0) {
-            return -1;
-        }
-        try {
-            return Long.parseLong(header.substring(slash + 1).trim());
-        } catch (NumberFormatException e) {
-            return -1;
+    /** A 206 may serve a smaller piece, but must start exactly at the append offset. */
+    private static final class Range {
+        final long length;
+        final long total;
+
+        Range(Response response, long position, long end, long knownTotal) throws InvalidRangeException {
+            String header = response.header("Content-Range");
+            Matcher range = CONTENT_RANGE.matcher(header != null ? header : "");
+            if (!range.matches() || response.headers("Content-Range").size() != 1) {
+                throw new InvalidRangeException();
+            }
+            try {
+                long first = Long.parseLong(range.group(1));
+                long last = Long.parseLong(range.group(2));
+                total = "*".equals(range.group(3)) ? knownTotal : Long.parseLong(range.group(3));
+                if (first != position || last < first || last > end
+                        || (total >= 0 && last >= total) || (knownTotal > 0 && total != knownTotal)) {
+                    throw new InvalidRangeException();
+                }
+                length = last - first + 1;
+            } catch (NumberFormatException e) {
+                throw new InvalidRangeException();
+            }
         }
     }
 }
