@@ -1,9 +1,11 @@
 package com.newtube.mobile.ui.playback;
 
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Rect;
 import android.graphics.SurfaceTexture;
+import android.os.Build;
 import android.os.SystemClock;
 import android.view.View;
 
@@ -331,6 +333,17 @@ public final class MiniPlayerBridge {
      * mini bar's PlayerView first so the surface is free.
      */
     public static void expand(Context context) {
+        // #184: before Android 11 the application-context launch (NEW_TASK) can stack a
+        // second player above Browse and restart playback. Reorder within the live player's
+        // own task, as for system PiP, but only when expanding an existing docked session.
+        if (Build.VERSION.SDK_INT < 30 && isActive()) {
+            MobilePlaybackActivity player = sActivity.get();
+            if (player != null) {
+                player.startActivity(new Intent(player, MobilePlaybackActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+                return;
+            }
+        }
         ViewManager.instance(context).startView(PlaybackView.class);
     }
 
