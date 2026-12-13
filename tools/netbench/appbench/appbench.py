@@ -239,12 +239,69 @@ def extra_props(args):
         props[key] = value
     return props
 
+
+def _netpath_pid(line):
+    m = re.search(r"NetPath\s*\(\s*(\d+)\)", line)
+    return m.group(1) if m else None
+
+
+def _state_intervals(lines, video):
+    """Completed post-READY buffering intervals, including short ones between ticks.
+
+    The state event has no video id. Associate it only with the process opening this
+    video, through its next open or end. Require a rendered frame before crediting
+    an end. An interval can also mean a manual quality change or a recovery, so keep
+    these measurements separate from the historical stall verdict.
+    """
+    pid = None
+    rendered = ready = seeking = ended = False
+    start = None
+    intervals = []
+    for line in lines:
+        if "NetPath" not in line:
+            continue
+        opened = re.search(r"ep=\d+ video=(\S+) (tap\b|open \+|first-frame \+)", line)
+        if opened:
+            owner = _netpath_pid(line)
+            if owner is None or (pid and owner != pid and opened[1] != video):
+                continue
+            if opened[1] != video or opened[2] != "first-frame +" or owner != pid:
+                pid = owner if opened[1] == video else None
+                rendered = ready = seeking = False
+                start = None
+            if pid and opened[2] == "first-frame +":
+                rendered = True
+            continue
+        if not pid or _netpath_pid(line) != pid:
+            continue
+        if f"bench-seek video={video} " in line:
+            seeking = True
+        match = re.search(r"benchmark-state state=(\w+) position-ms=(-?\d+) elapsed-realtime-ms=(\d+)", line)
+        if "benchmark-state state=ENDED " in line:
+            ended |= rendered
+            pid = None
+        elif match:
+            state, position, now = match[1], int(match[2]), int(match[3])
+            if state == "IDLE":
+                ready = seeking = False
+                start = None
+            elif state == "BUFFERING" and rendered and ready and start is None:
+                start = (now, position)
+            elif state == "READY":
+                if start is not None and now >= start[0]:
+                    intervals.append({"position_ms": start[1], "duration_ms": now - start[0],
+                                      "bench_seek": seeking})
+                ready, seeking, start = True, False, None
+    return ended, intervals
+
+
 def parse(lines, video, window_s=None):
     """Turn the NetPath lines of one open into a verdict. window_s: a --settle cell's play window,
     judged on its own length instead of the 60/140 s marks of a full cell."""
     res = {"results": [], "winner": None, "info": None, "prepare": None, "first_frame_ms": None,
            "ticks": [], "seek": None, "errors": [], "http403": 0, "auto_reload_cap": False,
            "loads_403": 0, "readiness": [], "autoplay_stop": None}
+    saw_end, res["post_ready_buffers"] = _state_intervals(lines, video)
     for ln in lines:
         if "NetPath" not in ln:
             continue
@@ -300,7 +357,7 @@ def parse(lines, video, window_s=None):
     ticks = res["ticks"]
     max_pos = max((t["pos"] for t in ticks), default=-1)
     dur = max((t["dur"] for t in ticks), default=-1)
-    ended = any(t["state"] == "ENDED" for t in ticks)
+    ended = saw_end or any(t["state"] == "ENDED" for t in ticks)
     after_seek = [t for t in ticks if res["seek"] and t["t"] > 0 and t["pos"] > res["seek"]["to"] + 5000]
     res["max_pos_ms"] = max_pos
     res["dur_ms"] = dur
