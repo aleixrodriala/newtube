@@ -300,7 +300,7 @@
     <string name="mobile_download_delete">删除下载</string>
     <string name="mobile_download_file_missing">下载的文件已不在此设备上</string>
     <string name="mobile_download_pill_downloaded">已下载</string>
-    <string name="mobile_downloads_empty">你下载的视频会显示在这里。 在视频的菜单或观看页面中使用“下载”。</string>
+    <string name="mobile_downloads_empty">你下载的视频会显示在这里。\n 在视频的菜单或观看页面中使用“下载”。</string>
     <string name="mobile_download_badge_queued">排队中</string>
     <string name="mobile_download_badge_downloading">正在下载</string>
     <string name="mobile_download_badge_failed">失败</string>
@@ -354,4 +354,16 @@
     <string name="mobile_about_share_text">NewTube —— 一款基于 SmartTube 的手机 YouTube 客户端：%1$s</string>
     <string name="sabr_vod_option">即使链接可用也优先 SABR（实验性；下一个 VOD）</string>
     <string name="sabr_vod_stopped">实验性 SABR 播放已停止。点播放重试，或在设置中禁用 SABR。</string>
+    <plurals name="mobile_comments_replies">
+        <item quantity="zero">لا توجد ردود</item>
+        <item quantity="one">%1$d resposta</item>
+        <item quantity="two">%1$d odgovora</item>
+        <item quantity="few">%1$d odgovori</item>
+        <item quantity="many">%1$d respostas</item>
+        <item quantity="other">%1$d 条回复</item>
+    </plurals>
+    <string name="mobile_channel_tab_more">更多</string>
+    <string name="mobile_theme_pure_black">纯黑</string>
+    <string name="mobile_theme_pure_black_summary">在应用处于深色模式时使用纯黑色而非深灰色，在 OLED 屏幕上更省电</string>
+    <string name="mobile_card_go_to_channel">转到频道 %1$s</string>
 </resources>
