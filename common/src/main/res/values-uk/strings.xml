@@ -121,8 +121,8 @@
     <string name="repeat_mode_pause">Ставити відтворення на паузу після кожного відео (крім черги)</string>
     <string name="repeat_mode_pause_alt">Відтворювати безперервно тільки відео з плейлиста</string>
     <string name="repeat_mode_none">Завершувати відтворення після одного відео (крім черги)</string>
-    <string name="subscribed_to_channel">Підписка оформлена</string>
-    <string name="unsubscribed_from_channel">Підписка не оформлена</string>
+    <string name="subscribed_to_channel">Підписано</string>
+    <string name="unsubscribed_from_channel">Відписано</string>
     <string name="subtitle_yellow_transparent">Жовті на прозорому фоні</string>
     <string name="subtitle_white_transparent">Білі на прозорому фоні</string>
     <string name="subtitle_white_black">Білі на чорному фоні</string>
@@ -260,7 +260,7 @@
     <string name="remove_from_playback_queue">Видалити з черги відтворення</string>
     <string name="proxy_enabled">Проксі активовано</string>
     <string name="proxy_disabled">Проксі деактивовано</string>
-    <string name="uploads_row_name">Завантаження</string>
+    <string name="uploads_row_name">Uploads</string>
     <string name="playlists_row_name">Створені списки відтворення</string>
     <string name="popular_uploads_row_name">Популярні завантаження</string>
     <string name="news_row_name">Новини</string>
@@ -388,7 +388,7 @@
     <string name="simple_edit_value_hint">Введіть значення</string>
     <string name="seek_interval">Інтервал перемотування</string>
     <string name="seek_interval_sec">%s сек</string>
-    <string name="subtitle_system">Системний стиль (Налаштування Андроід > Спец. можливості)</string>
+    <string name="subtitle_system">Системний стиль (Налаштування Андроід &gt; Спец. можливості)</string>
     <string name="subtitle_scale">Масштаб субтитрів</string>
     <string name="audio_sync_fix_desc">Альтернативний спосіб синхронізації аудіо/відео. Вважається застарілим, але, в деяких випадках, допомагає.</string>
     <string name="audio_sync_fix">Виправлення розсинхронізації звуку</string>
@@ -458,7 +458,7 @@
     <string name="playlist_order_published_date_older_first">Дата публікації (спочатку старіші)</string>
     <string name="playlist_order_popularity">За популярністю</string>
     <string name="cant_do_this_for_foreign_playlist">Неможливо це зробити для чужого плейлиста</string>
-    <string name="owned_playlist_warning">Помилка. Ця дія застосовується лише для своїх плейлистів.</string>
+    <string name="owned_playlist_warning">Помилка: Цю дію можна застосувати лише до власних плейлистів</string>
     <string name="content_block_alt_server">Використовувати альтернативний сервер</string>
     <string name="content_block_alt_server_desc">Увімкніть цю опцію, якщо SponsorBlock відмовляється працювати з різних причин.</string>
     <string name="unset_stream_reminder">Скасувати нагадування про трансляцію</string>
@@ -476,14 +476,14 @@
     <string name="player_ending_time">Закінчиться в %s</string>
     <string name="badge_new_content">НОВИЙ КОНТЕНТ</string>
     <string name="badge_live">НАЖИВО</string>
-    <string name="add_device_view_description">Щоб прив`язати пристрій, введіть цей код у застосунку YouTube на телефоні у розділі Налаштування/Дивитися на ТВ\nПРИМІТКА. Працює лише з клавіатурою Gboard.</string>
+    <string name="add_device_view_description">Щоб зв\'язати пристрій, введіть цей код у застосунку YouTube на телефоні в розділі Налаштування/Дивитися на телевізорі\nПРИМІТКА: Це працює лише з клавіатурою Gboard!</string>
     <!-- END Moved strings -->
     <string name="skip_24_rate">Пропускати 24fps формати (виправлення режиму real cinema?)</string>
     <string name="skip_shorts">Пропускати Shorts</string>
     <string name="player_disable_suggestions">Вимкнути рекомендації</string>
     <string name="suggestions">Пропозиції</string>
     <string name="feedback">Зворотній зв`язок</string>
-    <string name="sources">Вихідний код</string>
+    <string name="sources">Джерела</string>
     <string name="releases">Релізи</string>
     <string name="prefer_avc_over_vp9">Вибір кодека: віддавати перевагу avc над vp9</string>
     <string name="open_chat">Чат/Коментарі</string>
@@ -569,7 +569,7 @@
     <string name="player_network_stack">Мережевий рушій</string>
     <string name="cronet_desc">Cronet — мережевий рушій Chromium. Зазвичай швидше за інших. Це може допомогти у проблемах буферизації.</string>
     <string name="unlock_all_formats">Розблокувати усі відео формати</string>
-    <string name="unlock_all_formats_desc">Розблокувати формати, які, ймовірно, не підтримуються вашим пристроєм.</string>
+    <string name="unlock_all_formats_desc">На деяких пристроях мікропрограма помилково повідомляє про деякі формати як неподтримувані, навіть якщо це не так.\n(наприклад, смарт-телевізори 1080p зазвичай повідомляють, що 4K не підтримується).</string>
     <string name="okhttp_desc">Цей мережевий рушій є найповільнішим, але має добру стабільність.</string>
     <string name="select_channel_section">Відкривати відповідний розділ, коли застосунок запущений з каналів ATV</string>
     <string name="enable_voice_search_desc">Офіційний застосунок буде замінений на так званий міст. Міст допомагає передавати запити глобального пошуку в наш застосунок.</string>
@@ -746,4 +746,38 @@
         <item quantity="many">%s секунд</item>
         <item quantity="other">%s секунди</item>
     </plurals>
+    <string name="header_downloads">Завантаження</string>
+    <string name="dialog_download">Завантажити</string>
+    <string name="msg_sign_in_to_save">Увійдіть, щоб зберігати відео в плейлистах</string>
+    <string name="about_app">Про %1$s</string>
+    <string name="about_source_code">Вихідний код</string>
+    <string name="about_license">Ліцензія</string>
+    <string name="diagnostic_log_send">Надіслати журнал діагностики</string>
+    <string name="diagnostic_log_subject">Журнал діагностики %1$s %2$s</string>
+    <string name="signed_in_success">Вхід виконано</string>
+    <string name="diagnostic_log_failed">Не вдалося створити журнал діагностики</string>
+    <string name="diagnostic_log_send_desc">Для звітів про помилки. Містить відкриті вами відео та канали; паролі й токени авторизації видалено</string>
+    <string name="subscribed_to_channel_name">Ви підписалися на %1$s</string>
+    <string name="feedback_failed">Не вдалося надіслати це на YouTube. Спробуйте знову.</string>
+    <string name="unsubscribed_from_channel_name">Ви скасували підписку на %1$s</string>
+    <string name="subscribe_failed">Не вдалося підписатися. Спробуйте знову.</string>
+    <string name="unsubscribe_failed">Не вдалося скасувати підписку. Спробуйте знову.</string>
+    <string name="action_undo">Скасувати</string>
+    <string name="msg_player_no_connection_tap">Немає підключення — натисніть «Відтворити» для повторної спроби</string>
+    <string name="auto_frame_rate_sec">%s с</string>
+    <string name="msg_player_no_connection_retry">Немає підключення. Повторна спроба відбудеться після відновлення мережі, або натисніть «Відтворити» для повторної спроби.</string>
+    <string name="msg_player_no_connection_short">Немає підключення — повторна спроба…</string>
+    <string name="ui_hide_timeout_sec">%s с</string>
+    <string name="screen_dimming_timeout_min">%s хв</string>
+    <string name="update_check_failed">Не вдалося перевірити наявність оновлень. Спробуйте пізніше.</string>
+    <string name="playlist_name_hint">Назва плейлиста</string>
+    <string name="msg_quality_pin_fallback">%1$s не працює — для цього відео встановлено якість Авто</string>
+    <string name="msg_audio_pin_fallback">Звукова доріжка не працює — використовується аудіо за замовчуванням для цього відео</string>
+    <string name="player_return_youtube_dislike">Кількість дизлайків (Return YouTube Dislike)</string>
+    <string name="header_live">Наживо</string>
+    <string name="install_bridge">Установити міст ATV/Amazon</string>
+    <string name="keep_finished_activities">Зберігати завершені дії</string>
+    <string name="oculus_quest_fix">Виправлення для Oculus Quest</string>
+    <string name="disable_channels_service">Вимкнути службу каналів</string>
+    <string name="fix_empty_subs_and_channels">Виправити порожні підписки та канали</string>
 </resources>
