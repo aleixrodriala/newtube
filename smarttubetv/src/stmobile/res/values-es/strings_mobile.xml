@@ -1,20 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Spanish overrides for user-visible mobile strings. The bottom-nav tab labels come from
      the (already localized) shared header_* strings; "You" is ours, so it needs a
-     translation or the bar reads "Inicio / Suscripciones / Historial / You". -->
-<resources xmlns:tools="http://schemas.android.com/tools">
+     translation or the bar reads "Inicio / Suscripciones / Historial / You". --><resources xmlns:tools="http://schemas.android.com/tools">
     <string name="mobile_nav_you">Tú</string>
     <string name="mobile_you_explore">Explorar</string>
-
     <!-- Upstream es translation says "REGISTRARSE" (= create an account) on every sign-in
          button - wrong action. App-module resources override the library's, so fix it here
          (the en default "SIGN IN" is overridden in values/strings_mobile.xml too). -->
     <string name="action_signin" tools:ignore="ExtraTranslation">Iniciar sesión</string>
-
     <!-- The search field's hint (was the Leanback sample's search_hint in smarttubetv/src/main,
          which has no locale folders; now a phone string so Weblate offers it). -->
     <string name="mobile_search_hint">Buscar vídeos</string>
-
     <!-- Signed-out empty states -->
     <string name="mobile_empty_signin_section">Inicia sesión para ver %1$s</string>
     <string name="mobile_empty_signin_generic">Inicia sesión para ver este contenido</string>
@@ -24,7 +20,6 @@
     <string name="mobile_empty_signin_my_videos">Inicia sesión para ver tus vídeos</string>
     <string name="mobile_empty_signin_history">Inicia sesión para ver tu historial</string>
     <string name="mobile_empty_signin_notifications">Inicia sesión para ver tus notificaciones</string>
-
     <!-- Sign-in screen -->
     <string name="mobile_signin_title">Iniciar sesión</string>
     <string name="mobile_signin_lead">Conecta tu cuenta de Google para ver tus suscripciones, listas e historial.</string>
@@ -46,7 +41,6 @@
     <string name="mobile_signin_success">¡Sesión iniciada!</string>
     <string name="mobile_signin_error">No se pudo completar el inicio de sesión. Comprueba tu conexión y vuelve a intentarlo — recibirás un código nuevo.</string>
     <string name="mobile_signin_retry_button">Reintentar</string>
-
     <!-- Captions sheet + CC toggle snackbar -->
     <string name="mobile_player_subtitles">Subtítulos</string>
     <string name="mobile_captions_off">Desactivar subtítulos</string>
@@ -54,7 +48,6 @@
     <string name="mobile_captions_style">Estilo y tamaño de los subtítulos</string>
     <string name="mobile_captions_on_toast">Subtítulos activados (%1$s)</string>
     <string name="mobile_captions_off_toast">Subtítulos desactivados</string>
-
     <string name="mobile_player_chapter_button">Capítulo: %1$s. Ver todos los capítulos</string>
     <string name="mobile_player_release_to_cancel">Suelta para cancelar</string>
     <!-- Speed sheet -->
@@ -62,7 +55,6 @@
     <string name="mobile_speed_normal">Normal</string>
     <string name="mobile_speed_more">Más velocidades</string>
     <string name="mobile_speed_toast">Velocidad de reproducción: %1$s</string>
-
     <!-- Accounts sheet -->
     <string name="mobile_accounts_title">Cuentas</string>
     <string name="mobile_accounts_signed_out">Usar sin cuenta</string>
@@ -72,11 +64,9 @@
     <!-- Playlist page header -->
     <string name="mobile_playlist_play_all">Reproducir todo</string>
     <string name="mobile_playlist_shuffle">Aleatorio</string>
-
     <!-- Watch-page Save action -->
     <string name="mobile_watch_save">Guardar</string>
     <string name="mobile_watch_saved">Guardado</string>
-
     <!-- Watch page. Untranslated, these read as English islands in a Spanish UI: the queue
          card, "Up next" and the action row sit together on the first screen of every video. -->
     <string name="mobile_watch_like">Me gusta</string>
@@ -91,7 +81,6 @@
     <string name="mobile_watch_queue_from">Reproduciendo de %1$s</string>
     <string name="mobile_watch_queue_fallback">la cola</string>
     <string name="mobile_watch_queue_now_playing">Reproduciendo ahora</string>
-
     <!-- Player controls (most are content descriptions read out by TalkBack) -->
     <string name="mobile_player_back">Atrás</string>
     <string name="mobile_player_minimize">Minimizar</string>
@@ -126,13 +115,12 @@
     <string name="mobile_settings_gesture_levels_summary">Arriba y abajo a la izquierda o a la derecha del vídeo a pantalla completa</string>
     <string name="mobile_settings_gesture_seek">Deslizar para avanzar o retroceder</string>
     <string name="mobile_settings_gesture_seek_summary">De lado sobre el vídeo</string>
-    <string name="subscribed_to_channel">Suscripción añadida</string>
-    <string name="unsubscribed_from_channel">Suscripción cancelada</string>
+    <string name="subscribed_to_channel">Suscrito</string>
+    <string name="unsubscribed_from_channel">No suscrito</string>
     <string name="mobile_player_settings">Ajustes</string>
     <string name="mobile_more_options_for">Más opciones para %1$s</string>
     <string name="mobile_comment_likes">%1$s me gusta</string>
     <string name="mobile_mini_close">Cerrar el reproductor</string>
-
     <!-- Player menu -->
     <string name="mobile_menu_more">Más</string>
     <string name="mobile_menu_repeat">Modo de repetición</string>
@@ -145,7 +133,6 @@
     <string name="mobile_menu_queue">Cola de reproducción</string>
     <string name="mobile_menu_on">Activado</string>
     <string name="mobile_menu_off">Desactivado</string>
-
     <!-- Quality / audio sheets -->
     <string name="mobile_quality_title">Calidad</string>
     <string name="mobile_quality_auto">Automática (recomendada)</string>
@@ -157,7 +144,6 @@
     <string name="mobile_audio_role_auto_dubbed">doblaje automático</string>
     <string name="mobile_audio_role_descriptive">audiodescripción</string>
     <string name="mobile_audio_track_toast">Pista de audio: %1$s</string>
-
     <!-- Comments -->
     <string name="mobile_comments_entry">Comentarios</string>
     <string name="mobile_comments_title">Comentarios</string>
@@ -182,8 +168,8 @@
     <string name="mobile_comments_liked">Te gusta</string>
     <string name="mobile_comments_sign_in_to_like">Inicia sesión para dar me gusta a los comentarios</string>
     <!-- NEWTUBE(write-comments) -->
-    <string name="mobile_comments_add_hint">Añade un comentario&#8230;</string>
-    <string name="mobile_comments_reply_hint">Añade una respuesta&#8230;</string>
+    <string name="mobile_comments_add_hint">Añade un comentario…</string>
+    <string name="mobile_comments_reply_hint">Añade una respuesta…</string>
     <string name="mobile_comments_reply">Responder</string>
     <string name="mobile_comments_post">Publicar</string>
     <string name="mobile_comments_posted">Comentario publicado</string>
@@ -206,12 +192,10 @@
         <item quantity="many">%1$d respuestas</item>
         <item quantity="other">%1$d respuestas</item>
     </plurals>
-
     <!-- Live chat -->
     <string name="mobile_live_chat_entry">Chat en directo</string>
     <string name="mobile_live_chat_title">Chat en directo</string>
     <string name="mobile_live_chat_empty">Esperando mensajes…</string>
-
     <!-- Search -->
     <string name="mobile_search_button">Buscar</string>
     <string name="mobile_search_voice">Búsqueda por voz</string>
@@ -219,7 +203,6 @@
     <string name="mobile_search_clear">Borrar la búsqueda</string>
     <string name="mobile_search_no_results">No hay resultados para «%1$s»</string>
     <string name="mobile_search_error">No se pudieron cargar los resultados.</string>
-
     <!-- Navigation, sheets and empty states -->
     <string name="mobile_back">Atrás</string>
     <string name="mobile_dialog_back">Atrás</string>
@@ -235,17 +218,14 @@
     <string name="mobile_channel_tab_more">Más</string>
     <string name="mobile_no_browser">No hay ninguna aplicación para abrir este enlace</string>
     <string name="mobile_first_run_setup">Configuración inicial: preparando YouTube…</string>
-
     <!-- Notification channels -->
     <string name="mobile_playback_channel_name">Reproducción</string>
     <string name="mobile_playback_channel_desc">Controles multimedia para la reproducción en segundo plano</string>
-    <string name="mobile_cast_channel_name">Envío a la TV</string>
+    <string name="mobile_cast_channel_name">Transmitir</string>
     <string name="mobile_cast_channel_desc">Controles de la sesión de envío a la TV</string>
-
     <!-- Device pairing -->
     <string name="mobile_add_device_title">Vincular un dispositivo</string>
     <string name="mobile_add_device_done">Hecho</string>
-
     <!-- Cast: picker and method chooser -->
     <string name="mobile_cast_button">Enviar a la TV</string>
     <string name="mobile_cast_picker_title">Enviar a</string>
@@ -259,7 +239,6 @@
     <string name="mobile_cast_option_direct_subtitle">Calidad desde el móvil · sin subtítulos</string>
     <string name="mobile_cast_option_app_title">Reproducir con la app de la TV</string>
     <string name="mobile_cast_option_app_subtitle">Necesario para directos y subtítulos · calidad con el mando de la TV</string>
-
     <!-- Cast: TV-code linking -->
     <string name="mobile_cast_link_code">Vincular con el código de la TV</string>
     <string name="mobile_cast_link_code_subtitle">Funciona con YouTube y SmartTube</string>
@@ -278,7 +257,6 @@
     <string name="mobile_cast_code_invalid">El código debe tener 12 dígitos</string>
     <string name="mobile_cast_pairing">Vinculando con la TV…</string>
     <string name="mobile_cast_pair_failed">No se ha podido vincular con ese código. Compruébalo y vuelve a intentarlo.</string>
-
     <!-- Cast: session state -->
     <string name="mobile_cast_connecting">Conectando con %1$s…</string>
     <string name="mobile_cast_connecting_youtube_app">Conectando con la app de YouTube de la TV…</string>
@@ -302,14 +280,12 @@
     <string name="mobile_cast_playing_on">Reproduciendo en %1$s</string>
     <string name="mobile_cast_disconnect">Desconectar</string>
     <string name="mobile_cast_launch_failed">No se ha podido acceder a la app de YouTube de la TV. Prueba con “Vincular con el código de la TV”.</string>
-    <string name="mobile_cast_unavailable">El envío a la TV todavía no está disponible en esta versión</string>
-
+    <string name="mobile_cast_unavailable">La transmisión no está disponible en esta versión todavía</string>
     <!-- Cast: direct-cast limits -->
     <string name="mobile_cast_direct_live_unsupported">Los directos necesitan YouTube o SmartTube en la TV</string>
     <string name="mobile_cast_direct_incompatible">Este vídeo no se puede enviar directamente (no hay ningún formato que la TV pueda reproducir)</string>
     <string name="mobile_cast_direct_load_failed">No se ha podido preparar este vídeo para el envío directo</string>
     <string name="mobile_cast_direct_no_wifi">El envío directo necesita el móvil y la TV en la misma red Wi-Fi</string>
-
     <!-- Cast: TV playback options -->
     <string name="mobile_cast_more_options">Opciones de reproducción en la TV</string>
     <string name="mobile_cast_controls_title">Opciones de reproducción en la TV</string>
@@ -326,7 +302,6 @@
     <string name="mobile_cast_switch_subtitles_title">¿Usar la app de la TV para los subtítulos?</string>
     <string name="mobile_cast_switch_subtitles_message">La app de la TV permite usar subtítulos y elegir la calidad con el mando. Probamos primero SmartTube vinculado y después YouTube.</string>
     <string name="mobile_cast_switch_subtitles_positive">Cambiar</string>
-
     <!-- Descargas -->
     <string name="mobile_sign_in_to_rate">Inicia sesión para indicar si te gusta un vídeo</string>
     <string name="mobile_subscribed_to">Te has suscrito a %1$s</string>
@@ -370,7 +345,6 @@
     <string name="mobile_download_badge_failed">Error</string>
     <string name="mobile_download_channel_name">Descargas</string>
     <string name="mobile_download_channel_desc">Progreso de las descargas de vídeo</string>
-
     <!-- NEWTUBE(update-flow) -->
     <string name="mobile_update_checking">Buscando actualizaciones…</string>
     <string name="mobile_update_up_to_date">NewTube está actualizado</string>
@@ -415,7 +389,6 @@
     <string name="mobile_theme_dark">Oscuro</string>
     <string name="mobile_theme_pure_black">Negro puro</string>
     <string name="mobile_theme_pure_black_summary">Negro en lugar de gris oscuro cuando la app está en oscuro. Ahorra batería en pantallas OLED</string>
-
     <string name="mobile_about_star">Dale una estrella a NewTube en GitHub</string>
     <string name="mobile_about_star_desc">Libre y de código abierto. Una estrella ayuda a que otros lo encuentren</string>
     <string name="mobile_about_share">Compartir NewTube</string>
@@ -423,4 +396,5 @@
     <string name="mobile_about_share_text">NewTube, un cliente de YouTube para móviles basado en SmartTube: %1$s</string>
     <string name="sabr_vod_option">Preferir SABR aunque haya enlaces (experimental; próximo vídeo)</string>
     <string name="sabr_vod_stopped">Se ha detenido la reproducción SABR experimental. Pulsa reproducir para reintentar o desactiva SABR en Ajustes.</string>
+    <string name="mobile_card_go_to_channel">Ir al canal %1$s</string>
 </resources>
