@@ -288,7 +288,7 @@
     <string name="mobile_download_preparing">Se pregătește descărcarea…</string>
     <string name="mobile_download_unavailable">Acest videoclip nu poate fi descărcat</string>
     <string name="mobile_download_unavailable_live">Transmisiunile în direct nu pot fi descărcate</string>
-    <string name="mobile_download_audio_only">Doar audio</string>
+    <string name="mobile_download_audio_only">Audio only</string>
     <string name="mobile_download_already">deja descărcat</string>
     <string name="mobile_download_state_queued">Se așteaptă descărcarea</string>
     <string name="mobile_download_state_downloading">Descărcare · %1$d%% · %2$s din %3$s</string>
