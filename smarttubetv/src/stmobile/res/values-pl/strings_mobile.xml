@@ -205,10 +205,10 @@
     <string name="mobile_cast_option_app_title">Odtwarzaj za pośrednictwem aplikacji TV</string>
     <string name="mobile_cast_option_app_subtitle">Wymagane w przypadku transmisji na żywo i napisów · możliwość regulacji jakości za pomocą pilota do telewizora</string>
     <string name="mobile_cast_connecting_youtube_app">Łączenie z aplikacją YouTube na telewizorze…</string>
-    <string name="mobile_cast_direct_live_unsupported">Do transmisji na żywo na telewizorze potrzebna jest aplikacja YouTube lub SmartTube.</string>
+    <string name="mobile_cast_direct_live_unsupported">Transmisje na żywo wymagają aplikacji YouTube lub SmartTube na telewizorze</string>
     <string name="mobile_cast_direct_incompatible">Tego filmu nie można przesłać bezpośrednio (brak formatu obsługiwanego przez telewizor)</string>
     <string name="mobile_cast_direct_load_failed">Nie udało się przygotować tego filmu do bezpośredniego przesyłania (castowania)</string>
-    <string name="mobile_cast_direct_no_wifi">Aby korzystać z funkcji bezpośredniego przesyłania obrazu (Direct cast), telefon i telewizor muszą być podłączone do tej samej sieci Wi-Fi.</string>
+    <string name="mobile_cast_direct_no_wifi">Bezpośrednie przesyłanie wymaga, aby telefon i telewizor były w tej samej sieci Wi-Fi</string>
     <string name="mobile_cast_link_code">Połącz za pomocą kodu telewizora</string>
     <string name="mobile_cast_link_code_subtitle">Działa z YouTube oraz SmartTube</string>
     <string name="mobile_cast_code_hint">12-cyfrowy kod</string>
@@ -228,7 +228,7 @@
     <string name="mobile_cast_pair_failed">Nie udało się połączyć za pomocą tego kodu. Sprawdź go i spróbuj ponownie.</string>
     <string name="mobile_cast_connecting">Łączenie z %1$s…</string>
     <string name="mobile_cast_launch_failed">Nie udało się połączyć z aplikacją YouTube na telewizorze. Spróbuj użyć opcji „Połącz za pomocą kodu telewizora”.</string>
-    <string name="mobile_cast_unavailable">W tej wersji funkcja przesyłania obrazu (casting) nie jest jeszcze dostępna.</string>
+    <string name="mobile_cast_unavailable">Przesyłanie nie jest jeszcze dostępne w tej wersji</string>
     <string name="mobile_cast_playing_on">Odtwarzanie na %1$s</string>
     <string name="mobile_cast_disconnect">Rozłączono</string>
     <string name="mobile_cast_channel_name">Przesyłaj</string>
@@ -268,7 +268,7 @@
     <string name="mobile_cast_tv_volume_label">Głośność telewizora</string>
     <string name="mobile_sign_in_to_rate">Zaloguj się, aby polubić lub ocenić negatywnie filmy</string>
     <string name="mobile_subscribed_to">Subskrybowano %1$s</string>
-    <string name="mobile_unsubscribed_from">Odsubskrybowano</string>
+    <string name="mobile_unsubscribed_from">Anulowano subskrypcję %1$s</string>
     <string name="mobile_subscribed">Subskybowano</string>
     <string name="mobile_unsubscribed">Odsubskrybowano</string>
     <string name="mobile_undo">Anuluj</string>
@@ -302,7 +302,7 @@
     <string name="mobile_download_delete">Usuń pobrany plik</string>
     <string name="mobile_download_file_missing">Pobrany plik nie znajduje się już na tym urządzeniu</string>
     <string name="mobile_download_pill_downloaded">Pobrano</string>
-    <string name="mobile_downloads_empty">Pobrane filmy pojawiają się w tym miejscu. Skorzystaj z opcji „Pobierz” w menu filmu lub na stronie odtwarzania.</string>
+    <string name="mobile_downloads_empty">Pobrane filmy pojawiają się w tym miejscu.\nSkorzystaj z opcji „Pobierz” w menu filmu lub na stronie odtwarzania.</string>
     <string name="mobile_download_badge_queued">W kolejce</string>
     <string name="mobile_download_badge_downloading">Pobieranie</string>
     <string name="mobile_download_badge_failed">Nie udało się</string>
@@ -336,7 +336,7 @@
     <string name="mobile_update_open_settings">Otwórz ustawienia</string>
     <string name="mobile_update_not_now">Nie teraz</string>
     <string name="mobile_update_done">Zrobione</string>
-    <string name="mobile_update_whats_new">Co nowego?</string>
+    <string name="mobile_update_whats_new">Co nowego</string>
     <string name="mobile_update_updated">Zaktualizowano do NewTube %1$s</string>
     <string name="mobile_update_downloaded">Aktualizacja pobrana</string>
     <string name="mobile_update_row_available">Dostępna aktualizacja</string>
@@ -350,12 +350,20 @@
     <string name="mobile_theme_light">Jasny</string>
     <string name="mobile_theme_dark">Ciemny</string>
     <string name="mobile_theme_pure_black">Czysta czerń</string>
-    <string name="mobile_theme_pure_black_summary">Kolor czarny zamiast ciemnoszarego w trybie ciemnym aplikacji. Pozwala oszczędzać baterię na ekranach OLED.</string>
+    <string name="mobile_theme_pure_black_summary">Czerń zamiast ciemnej szarości, gdy aplikacja jest ciemna. Oszczędza baterię na ekranach OLED</string>
     <string name="mobile_about_star">Oznacz gwiazdką NewTube w serwisie GitHub</string>
-    <string name="mobile_about_star_desc">Darmowe oprogramowanie o otwartym kodzie źródłowym. Gwiazdka pomaga innym je odnaleźć.</string>
+    <string name="mobile_about_star_desc">Darmowe oprogramowanie o otwartym kodzie źródłowym. Gwiazdka pomaga innym je odnaleźć</string>
     <string name="mobile_about_share">Udostępnij NewTube</string>
     <string name="mobile_about_share_desc">Wyślij link komuś, komu mógłby się spodobać</string>
     <string name="mobile_about_share_text">NewTube — klient YouTube na telefony, stworzony w oparciu o SmartTube: %1$s</string>
     <string name="sabr_vod_option">Preferuj SABR, nawet gdy linki działają (funkcja eksperymentalna; dotyczy kolejnych materiałów VOD)</string>
     <string name="sabr_vod_stopped">Odtwarzanie eksperymentalne SABR zostało zatrzymane. Naciśnij przycisk odtwarzania, aby spróbować ponownie, lub wyłącz funkcję SABR w ustawieniach.</string>
+    <plurals name="mobile_comments_replies">
+        <item quantity="zero">%1$d atbilde</item>
+        <item quantity="one">%1$d odpowiedź</item>
+        <item quantity="two">%1$d תגובות</item>
+        <item quantity="few">%1$d odpowiedzi</item>
+        <item quantity="many">%1$d odpowiedzi</item>
+        <item quantity="other">%1$d תגובות</item>
+    </plurals>
 </resources>
