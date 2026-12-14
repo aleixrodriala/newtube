@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="header_home">Почетна</string>
     <string name="title_search">Тражи</string>
@@ -119,8 +119,8 @@
     <string name="repeat_mode_pause">Паузирај након сваког видеа (осим оних у реду)</string>
     <string name="repeat_mode_pause_alt">Пуштај без престанка само листу</string>
     <string name="repeat_mode_none">Заустави након једног видеа (осим оних у реду)</string>
-    <string name="subscribed_to_channel">Претплаћен канал</string>
-    <string name="unsubscribed_from_channel">Без претплате</string>
+    <string name="subscribed_to_channel">Praćeno</string>
+    <string name="unsubscribed_from_channel">Otpraćeno</string>
     <string name="subtitle_yellow_transparent">жуто на провидној позадини</string>
     <string name="subtitle_white_transparent">бело на провидној позадини</string>
     <string name="subtitle_white_black">бело на црној позадини</string>
@@ -711,4 +711,77 @@
     <string name="dont_resize_video_to_fit_dialog">Не мењај величину видеа да би се уклопио у дијалог</string>
     <string name="typing_corrections">Онемогући аутоматско исправљање приликом куцања текста</string>
     <string name="suggestions_horizontally_scrolled">Хоризонтално померани предлози</string>
+    <string name="header_downloads">Preuzimanja</string>
+    <string name="dialog_download">Preuzmi</string>
+    <string name="msg_sign_in_to_save">Prijavite se da biste sačuvali videe u plejliste</string>
+    <string name="about_app">O aplikaciji %1$s</string>
+    <string name="about_source_code">Izvorni kod</string>
+    <string name="about_license">Licenca</string>
+    <string name="diagnostic_log_send">Pošalji dijagnostički zapis</string>
+    <string name="diagnostic_log_send_desc">Za izveštaje o greškama. Uključuje video zapise i kanale koje ste otvorili; lozinke i tokeni za prijavu se uklanjaju</string>
+    <string name="diagnostic_log_subject">%1$s %2$s dijagnostički zapis</string>
+    <string name="diagnostic_log_failed">Kreiranje dijagnostičkog zapisa nije uspelo</string>
+    <string name="signed_in_success">Prijava uspešna</string>
+    <string name="player_toggle_speed">Uključi/isključi brzinu</string>
+    <string name="feedback_failed">Slanje na YouTube nije uspelo. Pokušajte ponovo.</string>
+    <string name="subscribed_to_channel_name">Prijavljeni ste na %1$s</string>
+    <string name="unsubscribed_from_channel_name">Odjavljeni ste sa %1$s</string>
+    <string name="subscribe_failed">Pretplata nije uspela. Pokušajte ponovo.</string>
+    <string name="unsubscribe_failed">Otkazivanje pretplate nije uspelo. Pokušajte ponovo.</string>
+    <string name="action_undo">Otkaži</string>
+    <string name="msg_player_no_connection_retry">Nema veze. Pokušaćemo ponovo kada ponovo budete na mreži, ili dodirnite „Pusti“ za ponovni pokušaj.</string>
+    <string name="msg_player_no_connection_short">Nema veze – ponovni pokušaj…</string>
+    <string name="msg_player_no_connection_tap">Nema veze – dodirnite „Pusti“ za ponovni pokušaj</string>
+    <string name="player_unexpected_error">Neočekivana greška pri reprodukciji</string>
+    <string name="msg_quality_pin_fallback">%1$s otkazuje — kvalitet je podešen na Auto za ovaj video</string>
+    <string name="msg_audio_pin_fallback">Audio zapis otkazuje — koristi se podrazumevani zvuk za ovaj video</string>
+    <string name="update_check_failed">Provera ažuriranja nije uspela. Pokušajte ponovo kasnije.</string>
+    <string name="playlist_name_hint">Naziv plejliste</string>
+    <string name="remove_from_search_history">Ukloni iz istorije pretrage</string>
+    <string name="sidebar_notification">Prikaži obaveštenje u bočnoj traci</string>
+    <string name="player_return_youtube_dislike">Broj ne sviđa mi se (Return YouTube Dislike)</string>
+    <string name="color_scheme_dark_blue_oled">Tamno plava (OLED)</string>
+    <string name="player_quick_shorts_skip_alt">Preskoči Shorts pomoću dugmadi gore/dole</string>
+    <string name="player_quick_skip_videos_alt">Preskoči obične video zapise pomoću dugmadi gore/dole</string>
+    <string name="header_live">Uživo</string>
+    <string name="prefer_google_dns">Koristi Google DNS</string>
+    <string name="auto_backup_category">Automatska rezervna kopija</string>
+    <string name="once_a_day">Jednom dnevno</string>
+    <string name="once_a_week">Jednom nedeljno</string>
+    <string name="once_a_month">Jednom mesečno</string>
+    <string name="action_debug_info">Informacije za otklanjanje grešaka</string>
+    <string name="dialog_block_channel">Blokiraj kanal</string>
+    <string name="dialog_unblock_channel">Deblokiraj kanal</string>
+    <string name="channel_blocked">Kanal je blokiran</string>
+    <string name="channel_unblocked">Kanal je deblokiran</string>
+    <string name="header_blocked_channels">Blokirani kanali</string>
+    <string name="player_time_stretching">Rastezanje audio vremena</string>
+    <string name="player_time_stretching_desc">Održava glas prirodnim prilikom promene brzine. Može značajno smanjiti performanse na nekim uređajima.</string>
+    <string name="queue_respects_playback_mode">Red poštuje režim reprodukcije</string>
+    <string name="ignore_short_segments">Ignoriši kratke segmente</string>
+    <string name="install_bridge">Instaliraj ATV/Amazon most</string>
+    <string name="fix_empty_subs_and_channels">Popravi prazne pretplate i kanale</string>
+    <string name="app_restore_desc">NAPOMENA: ZIP rezervne kopije treba da se kopira u ovu fasciklu ručno ili u upravljaču datotekama, koristite „Otvori pomoću“</string>
+    <string name="app_backup_desc">NAPOMENA: Rezervna kopija će biti kreirana u ZIP formatu</string>
+    <string name="add_video_to_watch_later">Sačuvaj u „Pogledaj kasnije“</string>
+    <string name="enable_conscrypt">Omogući Conscrypt</string>
+    <string name="enable_conscrypt_desc">Poboljšava kompatibilnost za HTTPS, TLS i VPN na nekim uređajima, ali povremeno može uzrokovati probleme pri reprodukciji ili sporiji rad mreže</string>
+    <string name="network_settings">Mrežna podešavanja</string>
+    <string name="comments_disabled">Komentari su onemogućeni za ovaj video</string>
+    <plurals name="hours">
+        <item quantity="zero">%s stunda</item>
+        <item quantity="one">%s sat</item>
+        <item quantity="two">%s uri</item>
+        <item quantity="few">%s sata</item>
+        <item quantity="many">%s horas</item>
+        <item quantity="other">%s sati</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="zero">%s sekunde</item>
+        <item quantity="one">%s sekund</item>
+        <item quantity="two">%s sekundi</item>
+        <item quantity="few">%s sekunde</item>
+        <item quantity="many">%s segundos</item>
+        <item quantity="other">%s sekundi</item>
+    </plurals>
 </resources>
