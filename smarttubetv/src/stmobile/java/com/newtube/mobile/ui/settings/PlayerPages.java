@@ -30,6 +30,7 @@ import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 import com.newtube.mobile.player.SabrSourcePreference;
+import com.newtube.mobile.ui.playback.LandscapeWatchPrefs;
 import com.newtube.mobile.ui.playback.PlayerGesturePrefs;
 import com.newtube.mobile.ui.common.MobileSnackbar;
 
@@ -160,6 +161,15 @@ final class PlayerPages {
                 on -> PlayerGesturePrefs.setSeekSwipeOn(context, on)));
 
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_watch_page)));
+        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_landscape_related),
+                context.getString(R.string.mobile_settings_landscape_related_summary),
+                () -> LandscapeWatchPrefs.isEnabled(context),
+                enabled -> LandscapeWatchPrefs.setEnabled(context, enabled)));
+        rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_related_side))
+                .option(context.getString(R.string.mobile_settings_right), LandscapeWatchPrefs.SIDE_RIGHT)
+                .option(context.getString(R.string.mobile_settings_left), LandscapeWatchPrefs.SIDE_LEFT)
+                .bind(() -> LandscapeWatchPrefs.getSide(context), side -> LandscapeWatchPrefs.setSide(context, side))
+                .enabledWhen(() -> LandscapeWatchPrefs.isEnabled(context)));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_hide_related),
                 context.getString(R.string.mobile_settings_hide_related_summary),
                 tweaks::isSuggestionsDisabled, tweaks::setSuggestionsDisabled));

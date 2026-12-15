@@ -21,6 +21,8 @@
     <string name="mobile_settings_search_kw_background">background play picture in picture pip audio only minimize</string>
     <string name="mobile_settings_search_kw_natural_voice">pitch time stretching chipmunk</string>
     <string name="mobile_settings_search_kw_audio_focus">calls notifications other apps interruptions</string>
+    <string name="mobile_settings_search_kw_landscape_related">landscape horizontal split side by side tablet</string>
+    <string name="mobile_settings_search_kw_related_side">left right position side recommendations</string>
     <string name="mobile_settings_search_kw_hide_related">suggestions related recommendations</string>
     <string name="mobile_settings_search_kw_dislikes">return youtube dislike ryd</string>
     <string name="mobile_settings_search_kw_quality">resolution 4k 1080p 720p hd data saver mobile data</string>

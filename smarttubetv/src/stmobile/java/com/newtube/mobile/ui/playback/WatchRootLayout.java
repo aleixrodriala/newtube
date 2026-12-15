@@ -19,6 +19,8 @@ import androidx.annotation.Nullable;
  */
 public class WatchRootLayout extends LinearLayout {
 
+    private boolean mVideoOnTop = true;
+
     /**
      * Claims a whole touch before any child sees it (the seek bar's band, half of it over the page
      * that the video box never gets a touch from). Coordinates are this layout's.
@@ -46,10 +48,23 @@ public class WatchRootLayout extends LinearLayout {
         mTouchRouter = router;
     }
 
+    /** Keeps the video above the watch page in portrait, but draws the left recommendations pane above it in landscape. */
+    public void setVideoOnTop(boolean videoOnTop) {
+        mVideoOnTop = videoOnTop;
+        invalidate();
+    }
+
     @Override
     protected int getChildDrawingOrder(int childCount, int drawingPosition) {
-        // 1, 2, ..., n-1, then 0: the first child (the video box) on top of the rest.
-        return childCount < 2 ? drawingPosition : (drawingPosition + 1) % childCount;
+        if (childCount < 2) {
+            return drawingPosition;
+        }
+        // In portrait, draw video (first) last so its seek-bar dot can hang over the page.
+        // In landscape-left, the recommendations pane is first and should draw last instead.
+        if (mVideoOnTop) {
+            return (drawingPosition + 1) % childCount;
+        }
+        return drawingPosition == childCount - 1 ? 0 : drawingPosition + 1;
     }
 
     @Override

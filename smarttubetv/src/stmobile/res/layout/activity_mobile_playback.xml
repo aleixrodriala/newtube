@@ -10,12 +10,12 @@
             Children (back to front): DoubleTapPlayerView, YouTubeOverlay, controls overlay,
             seek bar (PlayerTimeBar, whose dot hangs over the page below), buffering spinner.
         NestedScrollView  @id/mobile_watch_scroll  - the YouTube-style content column.
-            Portrait: fills the rest and scrolls. Landscape: GONE (immersive video only).
+            Portrait: fills the rest and scrolls. Landscape: recommendations pane, or GONE.
             Holds: title, views/date, actions row (Like/Dislike + counts, Share), channel row
             (avatar + name + Subscribe), expandable description, and the related/up-next list.
 
-  In landscape the content is hidden and the video area is match_parent, restoring the
-  PLAYER POLISH immersive full-bleed video with only the custom controls.
+    Landscape keeps the existing immersive video by default. The optional side-pane preference
+    instead gives the video 65% of the width and Up next the remaining 35%.
 -->
 <!-- No android:keepScreenOn here (#50): a view that always holds it keeps the window awake
      forever, overriding the player listener that sets it on the PlayerView only while playing
@@ -647,6 +647,14 @@
                 android:orientation="vertical"
                 android:paddingBottom="24dp">
 
+                <!-- Details remain below the video in portrait, but give way to Up next in the
+                     optional landscape two-pane layout. -->
+                <LinearLayout
+                    android:id="@+id/mobile_watch_details"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
                 <!-- Title -->
                 <TextView
                     android:id="@+id/mobile_watch_title"
@@ -1081,6 +1089,14 @@
 
                 </LinearLayout>
 
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/mobile_watch_recommendations"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
                 <!-- Queue: "Playing from <playlist> - i/N". Shown only while the current video is
                      playing as part of a playlist/queue (see MobilePlaybackActivity.bindQueueCard).
                      Collapsed by default, like YouTube's: the header is the whole affordance and
@@ -1189,6 +1205,8 @@
                     android:layout_height="wrap_content"
                     android:nestedScrollingEnabled="false"
                     tools:listitem="@layout/item_mobile_related_video" />
+
+                </LinearLayout>
 
             </LinearLayout>
 

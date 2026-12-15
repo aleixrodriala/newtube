@@ -185,6 +185,11 @@
     <string name="mobile_settings_resume_live">Resume live streams</string>
     <string name="mobile_settings_resume_live_summary">Pick up a live stream where you left it, not at the live point</string>
     <string name="mobile_settings_watch_page">Under the video</string>
+    <string name="mobile_settings_landscape_related">Show Up next beside the video</string>
+    <string name="mobile_settings_landscape_related_summary">In landscape, show the video and recommendations side by side</string>
+    <string name="mobile_settings_related_side">Recommendations side</string>
+    <string name="mobile_settings_right">Right</string>
+    <string name="mobile_settings_left">Left</string>
     <string name="mobile_settings_hide_related">Hide Up next</string>
     <string name="mobile_settings_hide_related_summary">Leaves out the related videos under the player</string>
     <string name="mobile_settings_dislikes">Show dislike counts</string>
