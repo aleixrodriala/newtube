@@ -2,6 +2,12 @@
 
 All notable user-facing changes to NewTube, the phone app built on SmartTube.
 
+## Unreleased
+
+### Added
+
+- Optional landscape split view with Up next beside the player and a setting to choose left or right.
+
 ## 1.17.2 — 2026-12-12 — Tricicle Edition
 
 A quiet nod to Tricicle for a player that can pick up where it left off.

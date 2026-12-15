@@ -249,10 +249,16 @@ public class MobilePlaybackActivity extends MobileActivity
     private Media3SubtitleManager mSubtitleManager;
     private Media3DebugInfoManager mDebugInfoManager;
 
-    // Watch page (portrait content column under the video).
-    private View mWatchRoot;
+    // Watch page (portrait content below the video, or Up next in the landscape side pane).
+    private WatchRootLayout mWatchRoot;
+    private View mWatchArea;
     private NestedScrollView mWatchScroll;
     private View mWatchContent;
+    private View mWatchDetails;
+    private View mWatchRecommendations;
+    /** Landscape split mode can enter immersive fullscreen without rotating the device. */
+    private boolean mLandscapeFullscreen;
+    private int mAppliedWatchOrientation = Configuration.ORIENTATION_UNDEFINED;
     private TextView mWatchTitle;
     private TextView mWatchMeta;
     private View mWatchMetaRow;
@@ -717,8 +723,11 @@ public class MobilePlaybackActivity extends MobileActivity
         // Watch page content column.
         mWatchRoot = findViewById(R.id.mobile_watch_root);
         mWatchRoot.addOnLayoutChangeListener(mWatchRootLayoutListener);
+        mWatchArea = findViewById(R.id.mobile_watch_area);
         mWatchScroll = findViewById(R.id.mobile_watch_scroll);
         mWatchContent = findViewById(R.id.mobile_watch_content);
+        mWatchDetails = findViewById(R.id.mobile_watch_details);
+        mWatchRecommendations = findViewById(R.id.mobile_watch_recommendations);
         mWatchTitle = findViewById(R.id.mobile_watch_title);
         mWatchMeta = findViewById(R.id.mobile_watch_meta);
         mWatchMetaRow = findViewById(R.id.mobile_watch_meta_row);
@@ -1097,34 +1106,79 @@ public class MobilePlaybackActivity extends MobileActivity
         updateButtonVisual(R.id.action_subscribe, BUTTON_OFF);
     }
 
-    /**
-     * Portrait: 16:9 video box pinned at the top, scrollable watch content filling the rest.
-     * Landscape: hide the content and let the video fill the whole screen (PLAYER POLISH immersive).
-     */
+    /** Portrait: video above the watch page. Landscape: immersive player or optional 65/35 split. */
     private void applyWatchLayoutForOrientation(int orientation) {
         if (mVideoArea == null) {
             return;
         }
 
+        boolean sidePane = shouldUseLandscapeRecommendations(orientation);
+        boolean enteringLandscape = orientation == Configuration.ORIENTATION_LANDSCAPE
+                && mAppliedWatchOrientation != Configuration.ORIENTATION_LANDSCAPE;
+        if (orientation != Configuration.ORIENTATION_LANDSCAPE) {
+            mLandscapeFullscreen = false;
+        }
+
+        LinearLayout root = (LinearLayout) mWatchRoot;
+        root.setOrientation(sidePane ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        boolean recommendationsLeft = sidePane
+                && LandscapeWatchPrefs.getSide(this) == LandscapeWatchPrefs.SIDE_LEFT;
+        orderWatchPanes(recommendationsLeft);
+        mWatchRoot.setVideoOnTop(!recommendationsLeft);
+
         LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) mVideoArea.getLayoutParams();
 
-        // Pinch-zoom is a fullscreen gesture (the portrait 16:9 box keeps its two-finger touches
-        // for nothing - matching YouTube, which only zooms in fullscreen).
+        // Pinch-zoom only applies when the video is in landscape, including the split pane.
         mVideoArea.setPinchEnabled(orientation == Configuration.ORIENTATION_LANDSCAPE);
 
-        if (orientation == Configuration.ORIENTATION_LANDSCAPE) {
+        if (sidePane) {
+            lp.width = 0;
             lp.height = LinearLayout.LayoutParams.MATCH_PARENT;
-            lp.weight = 0;
+            lp.weight = 0.65f;
             mVideoArea.setLayoutParams(lp);
+            LinearLayout.LayoutParams watchLp = (LinearLayout.LayoutParams) mWatchArea.getLayoutParams();
+            watchLp.width = 0;
+            watchLp.height = LinearLayout.LayoutParams.MATCH_PARENT;
+            watchLp.weight = 0.35f;
+            mWatchArea.setLayoutParams(watchLp);
+            mWatchArea.setVisibility(View.VISIBLE);
             if (mWatchScroll != null) {
-                mWatchScroll.setVisibility(View.GONE);
+                mWatchScroll.setVisibility(View.VISIBLE);
+                if (enteringLandscape) {
+                    mWatchScroll.post(() -> mWatchScroll.scrollTo(0, 0));
+                }
             }
-            // Fullscreen hides an open comments panel and keeps its place for portrait.
+            if (mWatchDetails != null) {
+                mWatchDetails.setVisibility(View.GONE);
+            }
+            if (mWatchRecommendations != null) {
+                mWatchRecommendations.setVisibility(View.VISIBLE);
+            }
+            // Comments stay available on the portrait watch page, not over the recommendations pane.
             if (mCommentsPanel != null) {
                 mCommentsPanel.setSuspended(true);
             }
-            // The watch-page title is hidden with the content in fullscreen, so retain the compact
-            // title in the player chrome there.
+            if (mTitleView != null) {
+                mTitleView.setVisibility(View.VISIBLE);
+            }
+        } else if (orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            lp.width = LinearLayout.LayoutParams.MATCH_PARENT;
+            lp.height = LinearLayout.LayoutParams.MATCH_PARENT;
+            lp.weight = 0;
+            mVideoArea.setLayoutParams(lp);
+            mWatchArea.setVisibility(View.GONE);
+            if (mWatchDetails != null) {
+                mWatchDetails.setVisibility(View.VISIBLE);
+            }
+            if (mWatchRecommendations != null) {
+                mWatchRecommendations.setVisibility(View.VISIBLE);
+            }
+            if (mWatchScroll != null) {
+                mWatchScroll.setVisibility(View.GONE);
+            }
+            if (mCommentsPanel != null) {
+                mCommentsPanel.setSuspended(true);
+            }
             if (mTitleView != null) {
                 mTitleView.setVisibility(View.VISIBLE);
             }
@@ -1135,13 +1189,26 @@ public class MobilePlaybackActivity extends MobileActivity
             Configuration config = getResources().getConfiguration();
             int width = Math.round(config.screenWidthDp
                     * getResources().getDisplayMetrics().density);
+            lp.width = LinearLayout.LayoutParams.MATCH_PARENT;
             if (width > 0) {
                 lp.height = inlineBoxHeight(width);
-                lp.weight = 0;
-                mVideoArea.setLayoutParams(lp);
             }
+            lp.weight = 0;
+            mVideoArea.setLayoutParams(lp);
+            LinearLayout.LayoutParams watchLp = (LinearLayout.LayoutParams) mWatchArea.getLayoutParams();
+            watchLp.width = LinearLayout.LayoutParams.MATCH_PARENT;
+            watchLp.height = 0;
+            watchLp.weight = 1;
+            mWatchArea.setLayoutParams(watchLp);
+            mWatchArea.setVisibility(View.VISIBLE);
             if (mWatchScroll != null) {
                 mWatchScroll.setVisibility(View.VISIBLE);
+            }
+            if (mWatchDetails != null) {
+                mWatchDetails.setVisibility(View.VISIBLE);
+            }
+            if (mWatchRecommendations != null) {
+                mWatchRecommendations.setVisibility(View.VISIBLE);
             }
             if (mCommentsPanel != null) {
                 mCommentsPanel.setSuspended(false);
@@ -1153,6 +1220,30 @@ public class MobilePlaybackActivity extends MobileActivity
                 mTitleView.setVisibility(View.GONE);
             }
         }
+        mAppliedWatchOrientation = orientation;
+    }
+
+    private boolean shouldUseLandscapeRecommendations(int orientation) {
+        return orientation == Configuration.ORIENTATION_LANDSCAPE
+                && getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
+                && LandscapeWatchPrefs.isEnabled(this)
+                && !mLandscapeFullscreen;
+    }
+
+    /** The landscape root order selects which side gets the recommendations while keeping portrait order intact. */
+    private void orderWatchPanes(boolean recommendationsLeft) {
+        if (mWatchRoot == null || mWatchArea == null) {
+            return;
+        }
+        int desiredIndex = recommendationsLeft ? 0 : 1;
+        if (mWatchRoot.indexOfChild(mWatchArea) != desiredIndex) {
+            mWatchRoot.removeView(mWatchArea);
+            mWatchRoot.addView(mWatchArea, desiredIndex);
+        }
+    }
+
+    private boolean isLandscapeRecommendationsPaneVisible() {
+        return shouldUseLandscapeRecommendations(layoutOrientation());
     }
 
     /**
@@ -1926,7 +2017,8 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         // NEWTUBE(motion): like YouTube - Back leaves fullscreen first, then minimizes.
         if (!mIsInPip && !mPipEnterPending
-                && layoutOrientation() == Configuration.ORIENTATION_LANDSCAPE) {
+                && layoutOrientation() == Configuration.ORIENTATION_LANDSCAPE
+                && !isLandscapeRecommendationsPaneVisible()) {
             mBackPreview = false;
             toggleFullscreen();
             return;
@@ -2141,7 +2233,8 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     protected boolean shouldInsetContentForSystemBars() {
-        return layoutOrientation() != Configuration.ORIENTATION_LANDSCAPE;
+        return layoutOrientation() != Configuration.ORIENTATION_LANDSCAPE
+                || isLandscapeRecommendationsPaneVisible();
     }
 
     /**
@@ -3691,6 +3784,23 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     private void toggleFullscreen() {
+        // In the optional landscape watch layout, fullscreen is a layout toggle, not a rotation:
+        // the user can hide the side pane and return to it without turning the device.
+        if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE
+                && layoutOrientation() == Configuration.ORIENTATION_LANDSCAPE
+                && LandscapeWatchPrefs.isEnabled(this)) {
+            mLandscapeFullscreen = !mLandscapeFullscreen;
+            if (mContainer != null) {
+                mContainer.removeCallbacks(mRotationFallback);
+            }
+            applyWatchLayoutForOrientation(Configuration.ORIENTATION_LANDSCAPE);
+            applySystemBarsForOrientation(Configuration.ORIENTATION_LANDSCAPE);
+            updateFullscreenIcon(Configuration.ORIENTATION_LANDSCAPE);
+            onFullscreenSwipeConfigured();
+            armAutoHide();
+            return;
+        }
+
         int windowOrientation = getResources().getConfiguration().orientation;
         boolean toLandscape =
                 layoutOrientation() != Configuration.ORIENTATION_LANDSCAPE;
@@ -4485,7 +4595,9 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
 
-        mFullscreenButton.setImageResource(orientation == Configuration.ORIENTATION_LANDSCAPE
+        boolean fullscreen = orientation == Configuration.ORIENTATION_LANDSCAPE
+                && !shouldUseLandscapeRecommendations(orientation);
+        mFullscreenButton.setImageResource(fullscreen
                 ? R.drawable.ic_player_fullscreen_exit
                 : R.drawable.ic_player_fullscreen);
     }
@@ -5362,7 +5474,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (!vertical) {
             return beginSeekSwipe(downRawX + dx);
         }
-        if (!isLandscape()) {
+        if (!isLandscape() || isLandscapeRecommendationsPaneVisible()) {
             if (direction == PlayerContainerLayout.DOWN) {
                 return canStartDismissDrag() ? SWIPE_MINIMIZE : PlayerContainerLayout.SWIPE_NONE;
             }
