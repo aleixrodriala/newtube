@@ -1,9 +1,11 @@
 package com.newtube.mobile.ui.playback;
 
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Rect;
 import android.graphics.SurfaceTexture;
+import android.os.Build;
 import android.os.SystemClock;
 import android.view.View;
 
@@ -212,7 +214,16 @@ public final class MiniPlayerBridge {
      */
     @Nullable
     public static SurfaceTexture getSessionTexture() {
-        return isActive() ? sActivity.get().getSessionTexture() : null;
+        SurfaceTexture texture = isActive() ? sActivity.get().getSessionTexture() : null;
+        // #123: never hand out a released texture - TextureView#setSurfaceTexture throws
+        // "Cannot setSurfaceTexture to a released SurfaceTexture" (a crash in the field, from
+        // MobileBrowseActivity's card). The card then keeps its own texture and shows no video.
+        return isUsable(texture) ? texture : null;
+    }
+
+    /** #123: a texture a TextureView may adopt: not null and, where Android can tell, not released. */
+    static boolean isUsable(@Nullable SurfaceTexture texture) {
+        return texture != null && (android.os.Build.VERSION.SDK_INT < 26 || !texture.isReleased());
     }
 
     /** Last card frame, captured by Browse when it detaches; shown by the expanding player. */
@@ -322,6 +333,17 @@ public final class MiniPlayerBridge {
      * mini bar's PlayerView first so the surface is free.
      */
     public static void expand(Context context) {
+        // #184: before Android 11 the application-context launch (NEW_TASK) can stack a
+        // second player above Browse and restart playback. Reorder within the live player's
+        // own task, as for system PiP, but only when expanding an existing docked session.
+        if (Build.VERSION.SDK_INT < 30 && isActive()) {
+            MobilePlaybackActivity player = sActivity.get();
+            if (player != null) {
+                player.startActivity(new Intent(player, MobilePlaybackActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+                return;
+            }
+        }
         ViewManager.instance(context).startView(PlaybackView.class);
     }
 

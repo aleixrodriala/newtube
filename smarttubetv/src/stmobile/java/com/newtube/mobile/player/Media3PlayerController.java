@@ -119,7 +119,7 @@ public class Media3PlayerController implements Player.Listener {
     private long mLastLiveEdgeRecoveryMs;
 
     /**
-     * NEWTUBE(prepare-stash): one-slot (videoId, MediaSource) pre-built for the likely NEXT video
+     * NEWTUBE(prepare-stash): one-slot (videoId, answer, MediaSource) pre-built for the likely NEXT video
      * (autoplay prefetch, see {@code VideoLoaderController.preloadNextVideoIfNeeded}) so the
      * auto-advance {@link #openDash(MediaItemFormatInfo)} skips the MPD XML generation+parse.
      * Written on {@link #SOURCE_BUILD_EXECUTOR}, consumed at most once on main (media3 sources
@@ -130,7 +130,7 @@ public class Media3PlayerController implements Player.Listener {
      * sample loading. The preloader explicitly releases its loaders/periods on cancellation and
      * removes that prepared raw source from this stash; an untouched entry is a plain GC.
      */
-    private final SourceStash<MediaSource> mSourceStash = new SourceStash<>();
+    private final SourceStash<MediaItemFormatInfo, MediaSource> mSourceStash = new SourceStash<>();
 
     /** NEWTUBE(open-phases): release-build milestones between prepare and first frame. */
     private final OpenPhaseLog mOpenPhaseLog = new OpenPhaseLog();
@@ -321,7 +321,7 @@ public class Media3PlayerController implements Player.Listener {
         // NEWTUBE(prepare-stash): a pre-built source for this exact video skips the XML gen+parse
         // AND the executor round-trip - prepare fires synchronously, within ~1ms of this call.
         if (!formatInfo.isLive()) {
-            MediaSource stashed = takeStashedSource(formatInfo.getVideoId());
+            MediaSource stashed = takeStashedSource(formatInfo);
             if (stashed != null) {
                 // Adopt exactly like a fresh build: bump the open generation first (any in-flight
                 // off-main build is stale now), then the same openMediaSource path (whose
@@ -355,12 +355,12 @@ public class Media3PlayerController implements Player.Listener {
         final String videoId = formatInfo.getVideoId();
         final int generation = mOpenGeneration.current();
 
-        if (mSourceStash.contains(videoId)) {
+        if (mSourceStash.contains(videoId, formatInfo)) {
             return; // already stashed (the minute tick fires again inside the 80s window)
         }
 
         SOURCE_BUILD_EXECUTOR.execute(mOpenGeneration.guard(generation, "prebuild", () -> {
-            if (mSourceStash.contains(videoId)) {
+            if (mSourceStash.contains(videoId, formatInfo)) {
                 return; // another queued prebuild already published this exact next video
             }
             MediaSource mediaSource;
@@ -374,7 +374,7 @@ public class Media3PlayerController implements Player.Listener {
             if (mediaSource != null) {
                 final MediaSource result = mediaSource;
                 mOpenGeneration.publishIfCurrent(generation, "prebuild-publish",
-                        () -> mSourceStash.offerIfAbsent(videoId, result));
+                        () -> mSourceStash.offerIfAbsent(videoId, formatInfo, result));
                 // Manager/player interactions belong to main. Recorded live/OTF keeps only the
                 // existing XML prebuild; its normalized manifest must not start speculative loads.
                 if (!formatInfo.isLiveContent() && !formatInfo.isUnplayable()) {
@@ -400,19 +400,20 @@ public class Media3PlayerController implements Player.Listener {
     }
 
     /**
-     * Consume-at-most-once stash read (id match required). Logs the NetPath consult line only
+     * Consume only a source built from the same cached format answer. Logs the NetPath consult line only
      * when an entry exists - at most one {@code prepare-stash hit|miss} line per open.
      */
     @Nullable
-    private MediaSource takeStashedSource(@Nullable String videoId) {
+    private MediaSource takeStashedSource(MediaItemFormatInfo formatInfo) {
+        String videoId = formatInfo.getVideoId();
         MediaSource stashed = null;
 
         synchronized (mSourceStash) {
             if (!mSourceStash.hasSource()) {
                 return null; // nothing stashed -> no consult line
             }
-            stashed = mSourceStash.take(videoId);
-            // Mismatch: leave the entry; resetPlayerState (this very open runs it) clears it.
+            stashed = mSourceStash.take(videoId, formatInfo);
+            // A different video is cleared by resetPlayerState. A replaced answer drops here.
         }
 
         if (stashed != null && mNextPreloader != null) {
@@ -989,7 +990,11 @@ public class Media3PlayerController implements Player.Listener {
     private void applyPersistedFormats() {
         com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData playerData =
                 com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData.instance(mContext);
-        selectFormat(playerData.getFormat(FormatItem.TYPE_VIDEO));
+        // NEWTUBE(quality-pin): the per-session video override (an explicit rung picked while the
+        // Auto default is persisted) must survive an engine restart (error fix, settings change),
+        // exactly as VideoStateController.restoreVideoFormat restores temp first on a new source.
+        FormatItem tempVideo = playerData.getTempVideoFormat();
+        selectFormat(tempVideo != null ? tempVideo : playerData.getFormat(FormatItem.TYPE_VIDEO));
         selectFormat(playerData.getStoredAudioPreference()); // never a stored language pick (#52)
         selectFormat(playerData.getFormat(FormatItem.TYPE_SUBTITLE));
     }

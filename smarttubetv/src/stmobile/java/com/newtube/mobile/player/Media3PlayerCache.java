@@ -16,6 +16,7 @@ import com.liskovsoft.sharedutils.mylogger.Log;
 
 import java.io.File;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Process-wide on-disk media cache for the Media3 touch player: one bounded LRU
@@ -87,6 +88,20 @@ public final class Media3PlayerCache {
 
     @Nullable
     private static String buildStableKey(Uri uri) {
+        // Only googlevideo shards share this resource identity. Another origin can use the
+        // same query names for unrelated bytes or supply its own DataSpec key.
+        String host = uri.getHost();
+        if (host == null) {
+            return null;
+        }
+        host = host.toLowerCase(Locale.ROOT);
+        if (host.endsWith(".")) {
+            host = host.substring(0, host.length() - 1);
+        }
+        if (!host.equals("googlevideo.com") && !host.endsWith(".googlevideo.com")) {
+            return null;
+        }
+
         String id = uri.getQueryParameter("id");
         String itag = uri.getQueryParameter("itag");
 
@@ -114,7 +129,22 @@ public final class Media3PlayerCache {
             }
         }
 
-        return sq != null ? key + ".sq" + sq : key;
+        if (sq != null) {
+            key += ".sq" + sq;
+        }
+
+        // A manifest can address a byte slice in the URL itself. Such slices can ALL start at
+        // DataSpec.position == 0. Keep them distinct without splitting ordinary HTTP Range reads
+        // of a single resource or changing the keys of existing whole-stream cache entries.
+        String range = uri.getQueryParameter("range");
+        if (range == null) {
+            List<String> path = uri.getPathSegments();
+            int index = path.indexOf("range");
+            if (index >= 0 && index + 1 < path.size()) {
+                range = path.get(index + 1);
+            }
+        }
+        return range == null ? key : key + ".range" + range;
     }
 
     private Media3PlayerCache() {

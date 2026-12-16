@@ -125,6 +125,50 @@ class SettleTest(unittest.TestCase):
         # A full cell is judged as before.
         self.assertEqual(appbench.parse(LOG + ticks(V, 8000, 18000), V)["verdict"], "STALL@18s")
 
+    def test_short_video_ends_between_ticks_and_autoplays(self):
+        end = "09-29 00:27:55.836 D/NetPath (22152): benchmark-state state=ENDED position-ms=19005"
+        logs = LOG + ticks(V, 8000, 18000) + [end] + AUTOPLAY
+        self.assertEqual(appbench.parse(logs, V)["verdict"], "PLAY-OK")
+        self.assertTrue(appbench.settled(logs, V, 30))
+        self.assertEqual(appbench.parse(logs, V)["max_pos_ms"], 18000)
+
+    def test_unrelated_end_cannot_rescue_a_stall(self):
+        end = "09-29 00:27:55.836 D/NetPath (22152): benchmark-state state=ENDED position-ms=19005"
+        other = "09-29 00:27:55.000 D/NetPath (22152): ep=4 video=orrMu1rSUUU open +0"
+        self.assertFalse(appbench.parse(LOG + [other, end], V)["ended"])
+        self.assertFalse(appbench.parse(LOG + [end.replace("22152", "999")], V)["ended"])
+        self.assertFalse(appbench.parse([end] + LOG, V)["ended"])
+
+    def test_brief_buffer_between_ticks_is_reported_without_counting_startup(self):
+        prefix = "09-29 00:27:55.836 D/NetPath (22152): benchmark-state state="
+        def state(value, ms):
+            return f"{prefix}{value} position-ms=650 elapsed-realtime-ms={ms}"
+        lines = LOG + [state("BUFFERING", 100), state("READY", 1000), state("BUFFERING", 1650),
+                       state("BUFFERING", 1660), state("READY", 2044)] + ticks(V, 8000, 18000)
+        res = appbench.parse(lines, V, 15)
+        self.assertEqual(res["stall_ticks"], 0)
+        self.assertEqual(res["post_ready_buffers"],
+                         [{"position_ms": 650, "duration_ms": 394, "bench_seek": False}])
+
+    def test_seeks_are_labeled_and_stale_or_incomplete_events_are_ignored(self):
+        prefix = "09-29 00:27:55.836 D/NetPath (22152): "
+        def state(value, ms):
+            return f"{prefix}benchmark-state state={value} position-ms=70000 elapsed-realtime-ms={ms}"
+        lines = LOG + [state("READY", 0), prefix + f"bench-seek video={V} from=8000 to=70000",
+                       state("BUFFERING", 10), state("READY", 20).replace("22152", "999"),
+                       state("READY", 581), state("BUFFERING", 800),
+                       prefix + "ep=5 video=orrMu1rSUUU tap", state("READY", 1900)]
+        self.assertEqual(appbench.parse(lines, V)["post_ready_buffers"],
+                         [{"position_ms": 70000, "duration_ms": 571, "bench_seek": True}])
+
+    def test_ready_can_precede_the_first_rendered_frame(self):
+        prefix = "09-29 00:27:55.836 D/NetPath (22152): benchmark-state state="
+        def state(value, ms):
+            return f"{prefix}{value} position-ms=400 elapsed-realtime-ms={ms}"
+        lines = LOG[:1] + [state("READY", 0)] + LOG[1:] + [state("BUFFERING", 200), state("READY", 300)]
+        self.assertEqual(appbench.parse(lines, V)["post_ready_buffers"][0]["duration_ms"], 100)
+        self.assertEqual(appbench.parse(lines[:-1], V)["post_ready_buffers"], [])
+
     def test_a_played_window_settles(self):
         self.assertFalse(appbench.settled(LOG + ticks(V, 8000), V, 15))
         self.assertTrue(appbench.settled(LOG + ticks(V, 8000, 18000), V, 15))
@@ -160,16 +204,15 @@ class SenderTurnTest(unittest.TestCase):
     def test_a_turn_waits_for_the_other_runs_open(self):
         import subprocess
         import time
-        holder = subprocess.Popen([sys.executable, "-c",
+        with subprocess.Popen([sys.executable, "-c",
             "import fcntl,os,sys,time\n"
             f"os.makedirs(os.path.dirname({appbench.SENDER_LOCK!r}), exist_ok=True)\n"
             f"fh=open({appbench.SENDER_LOCK!r},'a'); fcntl.flock(fh, fcntl.LOCK_EX)\n"
-            "print('held', flush=True); time.sleep(2)"], stdout=subprocess.PIPE)
-        self.assertEqual(holder.stdout.readline().strip(), b"held")
-        t = time.time()
-        with appbench.sender_turn():
-            waited = time.time() - t
-        holder.wait()
+            "print('held', flush=True); time.sleep(2)"], stdout=subprocess.PIPE) as holder:
+            self.assertEqual(holder.stdout.readline().strip(), b"held")
+            t = time.time()
+            with appbench.sender_turn():
+                waited = time.time() - t
         self.assertGreater(waited, 1.5)
 
     def test_off_means_no_wait(self):
@@ -326,7 +369,7 @@ class InCallTest(unittest.TestCase):
                 return self.calls
             if "--get" in cmd:
                 return f"[V] volume is {self.vol['bt_a2dp(80)']} in range [0..25]"
-            if "--set" in cmd:
+            if cmd.startswith("cmd audio set-volume 3 "):
                 self.vol["bt_a2dp(80)"] = int(cmd.split()[-1])
             return ""
         appbench.shell = fake

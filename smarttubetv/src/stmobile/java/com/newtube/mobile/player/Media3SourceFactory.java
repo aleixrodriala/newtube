@@ -266,8 +266,9 @@ public class Media3SourceFactory {
                     (type, bitrate) -> saveMeasuredEstimate(context, type, bitrate), currentType,
                     startupPolicy, androidx.media3.common.util.Clock.DEFAULT);
             android.os.Handler mainHandler = new android.os.Handler(android.os.Looper.getMainLooper());
-            NetworkTypeObserver.getInstance(context).register(
-                    sBandwidthMeter::onNetworkTypeChanged, mainHandler::post);
+            // Media3 holds listeners weakly. Register the process-owned meter itself so a GC
+            // cannot drop handovers and leave cellular samples attributed to Wi-Fi or vice versa.
+            NetworkTypeObserver.getInstance(context).register(sBandwidthMeter, mainHandler::post);
             NetPath.log(NetPath.context() + " abr-init network=" + networkTypeName(currentType)
                     + " seed=" + sBandwidthMeter.getBitrateEstimate()
                     + " storedSeed=" + (currentSeed > 0 ? currentSeed : "default")

@@ -37,12 +37,43 @@ public class Media3PlayerCacheKeyTest {
     }
 
     @Test
+    public void rangesInsideUrlsStartAtZeroAndMustNotShareCachedBytes() {
+        String base = media("video", "248", "17", "");
+        String whole = keys.buildCacheKey(spec(base));
+        String first = keys.buildCacheKey(spec(base + "&range=0-9"));
+        String later = keys.buildCacheKey(spec(base + "&range=10-19"));
+        String path = keys.buildCacheKey(spec(base.replace("/videoplayback?", "/videoplayback/range/10-19/?")));
+
+        assertNotEquals(whole, first);
+        assertNotEquals(first, later);
+        assertNotEquals(first, path);
+        assertNotEquals(whole, path);
+    }
+
+    @Test
     public void refreshedSignatureAndHostStillReachExistingMediaBytes() {
         String first = keys.buildCacheKey(spec(media("video", "248", "17", "&expire=100&sig=old")));
         String refresh = keys.buildCacheKey(spec(media("video", "248", "17", "&expire=200&sig=new")
                 .replace("r1.googlevideo.com", "r2.googlevideo.com")));
 
         assertEquals(first, refresh);
+    }
+
+    @Test
+    public void apexAndCaseVariantsKeepExistingGooglevideoKeys() {
+        String url = media("video", "248", "17", "");
+        for (String host : new String[] {"googlevideo.com", "R2.GoogleVideo.COM", "r3.googlevideo.com."}) {
+            assertEquals("yt.video.248.17.", keys.buildCacheKey(spec(url.replace("r1.googlevideo.com", host))));
+        }
+    }
+
+    @Test
+    public void matchingQueryFieldsOnOtherHostsKeepTheirOwnKeys() {
+        for (String host : new String[] {"media.invalid", "notgooglevideo.com", "googlevideo.com.invalid"}) {
+            String url = media("video", "248", "17", "").replace("r1.googlevideo.com", host);
+            assertEquals(url, keys.buildCacheKey(spec(url)));
+            assertEquals("custom", keys.buildCacheKey(new DataSpec.Builder().setUri(url).setKey("custom").build()));
+        }
     }
 
     @Test

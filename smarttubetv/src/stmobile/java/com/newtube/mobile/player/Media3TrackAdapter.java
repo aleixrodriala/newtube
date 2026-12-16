@@ -15,6 +15,7 @@ import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.FormatItem;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.TrackSelectorManager;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.TrackSelectorUtil;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.track.MediaTrack;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.track.TrackFormat;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -358,8 +359,8 @@ class Media3TrackAdapter {
     }
 
     /**
-     * Locates the media3 track a {@link FormatItem} means. Exact format-id (itag) match first -
-     * ids are stable across sessions - then the legacy fallback chain (same rung + codec family
+     * Locates the media3 track a {@link FormatItem} means. Compatible format-id match first
+     * (HLS can reuse one id for several variants), then the legacy fallback chain (same rung + codec family
      * for video, same language for subtitles). Audio itags are NOT unique on multi-language
      * videos (every dub carries its own "251"; a persisted "en-us (original)" 251 once pinned a
      * pt-br auto-dub on a Spanish video), so audio ranks by language first:
@@ -371,6 +372,7 @@ class Media3TrackAdapter {
             return findAudioTrack(item);
         }
         String targetId = item.getFormatId();
+        TrackLocation partialIdMatch = null;
         TrackLocation fallback = null;
 
         for (Tracks.Group group : mTracks.getGroups()) {
@@ -384,6 +386,20 @@ class Media3TrackAdapter {
                 androidx.media3.common.Format format = group.getTrackFormat(i);
 
                 if (targetId != null && targetId.equals(format.id)) {
+                    if (rendererIndex == TrackSelectorManager.RENDERER_INDEX_VIDEO) {
+                        if (!compatibleVideoId(item.getTrack().format, format)) {
+                            continue;
+                        }
+                        // Keep incomplete metadata usable, but prefer a fully described variant
+                        // when several tracks share this id.
+                        if (format.height <= 0 || format.width <= 0 || format.frameRate <= 0
+                                || TextUtils.isEmpty(format.codecs)) {
+                            if (partialIdMatch == null) {
+                                partialIdMatch = new TrackLocation(group, i);
+                            }
+                            continue;
+                        }
+                    }
                     return new TrackLocation(group, i);
                 }
 
@@ -393,7 +409,24 @@ class Media3TrackAdapter {
             }
         }
 
-        return fallback;
+        return partialIdMatch != null ? partialIdMatch : fallback;
+    }
+
+    /** #125: reject an id only when the two tracks disagree on known quality attributes. */
+    private static boolean compatibleVideoId(TrackFormat target, androidx.media3.common.Format format) {
+        if (target.height > 0 && format.height > 0) {
+            boolean sameRung = target.width > 0 && format.width > 0
+                    ? VideoRung.classHeight(target.width, target.height) == VideoRung.classHeight(format.width, format.height)
+                    : target.height == format.height;
+            if (!sameRung) {
+                return false;
+            }
+        }
+        // The picker groups 25 and 30 fps together. Read the raw rate because ExoFormatItem
+        // displays an unknown rate as 30 fps.
+        return (target.frameRate <= 0 || format.frameRate <= 0 || (target.frameRate > 40) == (format.frameRate > 40))
+                && (TextUtils.isEmpty(target.codecs) || TextUtils.isEmpty(format.codecs)
+                        || codecFamilyEquals(target.codecs, format.codecs));
     }
 
     /**

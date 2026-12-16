@@ -4,6 +4,7 @@ import android.os.Handler;
 import android.os.Looper;
 
 import androidx.media3.common.util.Clock;
+import androidx.media3.common.util.NetworkTypeObserver;
 import androidx.media3.datasource.DataSource;
 import androidx.media3.datasource.DataSpec;
 import androidx.media3.datasource.TransferListener;
@@ -16,7 +17,7 @@ import java.util.function.IntToLongFunction;
  * estimator; a completed, substantial early sample avoids waiting for its 512 KiB / 2 s bootstrap
  * before increasing quality. Fixed/manual track selections do not consult this estimate.
  */
-final class StartupBandwidthMeter implements BandwidthMeter, TransferListener {
+final class StartupBandwidthMeter implements BandwidthMeter, TransferListener, NetworkTypeObserver.Listener {
     static final long DEFAULT_BOOTSTRAP_BPS = 1_000_000;
     static final long MAX_RECENT_SEED_BPS = 4_000_000;
     static final long SEED_MAX_AGE_MS = 5 * 60_000;
@@ -66,7 +67,7 @@ final class StartupBandwidthMeter implements BandwidthMeter, TransferListener {
         return Math.min(savedBitrate, MAX_RECENT_SEED_BPS);
     }
 
-    synchronized void onNetworkTypeChanged(int newType) {
+    @Override public synchronized void onNetworkTypeChanged(int newType) {
         if (newType != networkType) {
             networkType = newType;
             clearSample();

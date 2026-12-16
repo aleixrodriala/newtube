@@ -3,6 +3,7 @@ package com.newtube.mobile.ui.search;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.res.Configuration;
+import android.os.Build;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
@@ -429,14 +430,10 @@ public class MobileSearchActivity extends MobileActivity
                 + " chars=" + normalized.length()
                 + " hadFocus=" + (mSearchInput.hasFocus() ? "y" : "n"));
 
-        mSearchInput.removeCallbacks(mSuggestReload); // a pending suggest reload is moot now
-        mSuggestGeneration++;                         // and any in-flight response is stale
         mSubmittedQuery = normalized;
         mPendingFailure = -1;
         mSearchMessage.setVisibility(View.GONE);
-        hideKeyboard();
-        mSearchInput.clearFocus();
-        mSuggestions.setVisibility(View.GONE);
+        dismissSuggestions();
         mTagAdapter.clearTags();
         mPresenter.onSearch(normalized);
     }
@@ -572,6 +569,26 @@ public class MobileSearchActivity extends MobileActivity
         }
     }
 
+    private void dismissSuggestions() {
+        mSearchInput.removeCallbacks(mSuggestReload);
+        mSuggestGeneration++; // Suggestions already on their way must not cover the results.
+        hideKeyboard();
+        clearSearchFocus(mSearchInput, findViewById(R.id.mobile_search_root));
+        mSuggestions.setVisibility(View.GONE);
+    }
+
+    static void clearSearchFocus(EditText input, View root) {
+        // #122: before Android 9, clearFocus in touch mode may immediately refocus the
+        // first eligible view (this input), triggering a fresh request over the results.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P && input.isInTouchMode() && input.hasFocus()) {
+            root.setFocusableInTouchMode(true);
+            if (root.requestFocus()) {
+                return;
+            }
+        }
+        input.clearFocus();
+    }
+
     // ---------------------------------------------------------------------------------
     // Lifecycle
     // ---------------------------------------------------------------------------------
@@ -648,9 +665,7 @@ public class MobileSearchActivity extends MobileActivity
     // the first back dismisses the overlay instead of leaving the screen (YouTube-style).
     private void handleBack() {
         if (mSuggestions.getVisibility() == View.VISIBLE && !mVideos.isEmpty()) {
-            hideKeyboard();
-            mSearchInput.clearFocus();
-            mSuggestions.setVisibility(View.GONE);
+            dismissSuggestions();
             return;
         }
         finish();

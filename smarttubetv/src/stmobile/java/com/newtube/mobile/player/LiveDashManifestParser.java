@@ -20,6 +20,7 @@ import com.liskovsoft.sharedutils.mylogger.Log;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * media3 port of the legacy TV engine's {@code LiveDashManifestParser} (exoplayer2 2.10.6) - THE
@@ -43,8 +44,8 @@ import java.util.List;
  *       synthesized {@link SegmentTimelineElement}s extrapolated from the last known element) to
  *       the retained manifest's segment lists, and return the retained manifest - the window grows
  *       monotonically and never REMOVEs from the front.</li>
- *   <li><b>Young streams</b> (first segment num == 0, &lt; DVR depth old): pass the fresh manifest
- *       through untouched (stock behavior is correct there); once the stream outgrows its DVR
+ *   <li><b>Young streams</b> (first segment num == 0, &lt; DVR depth old): use the fresh manifest
+ *       with its original segment indexes. Once the stream outgrows its DVR
  *       depth the append path picks up from the last young manifest.</li>
  * </ol>
  *
@@ -54,7 +55,7 @@ import java.util.List;
  * fed by {@code PlayerEmsgHandler} from {@code urn:mpeg:dash:event:2012} in-band events) as STALE:
  * it discards the load and, after retries, fails with {@code DashManifestStaleException}. Since
  * this parser returns the SAME retained object on every refresh, its publish time would freeze at
- * the first parse - so each append also copies the fresh manifest's {@code publishTimeMs} onto the
+ * the first parse - so each refresh also copies a newer {@code publishTimeMs} onto the
  * retained manifest (reflection, final field). The same-object return is safe for the other 1.10.1
  * dynamic-manifest checks: the removed-period scan compares the manifest against itself (0
  * removed), and {@code DefaultDashChunkSource.RepresentationHolder.copyWithNewRepresentation}
@@ -79,10 +80,9 @@ public class LiveDashManifestParser extends DashManifestParser {
     public DashManifest parse(Uri uri, InputStream inputStream) throws IOException {
         DashManifest manifest = super.parse(uri, inputStream);
 
-        // Not the dynamic SegmentList shape this fix targets (e.g. static post-live DVR, or a
-        // structure change upstream): stock behavior. Static manifests never refresh, so the
-        // retained-manifest state can't get inconsistent from taking this branch.
+        // A static recording or another manifest shape ends the retained DVR window.
         if (!isAppendable(manifest)) {
+            mOldManifest = null;
             return manifest;
         }
 
@@ -115,22 +115,41 @@ public class LiveDashManifestParser extends DashManifestParser {
     }
 
     private void appendManifest(DashManifest newManifest) {
-        if (newManifest == null) {
-            return;
+        // A cached refresh may end before the last segment we already have. Rewinding the
+        // counter from 102 to 101 would append both 102 and 103 when 103 arrives next.
+        long newSegmentNum = getLastSegmentNum(newManifest);
+        if (mOldManifest != null) {
+            // A cached window from before a restart can even have higher sequence numbers.
+            if (newManifest.availabilityStartTimeMs != C.TIME_UNSET
+                    && newManifest.availabilityStartTimeMs < mOldManifest.availabilityStartTimeMs) {
+                return;
+            }
+            if (newManifest.availabilityStartTimeMs > mOldManifest.availabilityStartTimeMs
+                    || !Objects.equals(newManifest.getPeriod(0).id, mOldManifest.getPeriod(0).id)) {
+                if (newManifest.publishTimeMs != C.TIME_UNSET
+                        && newManifest.publishTimeMs < mOldManifest.publishTimeMs) {
+                    return;
+                }
+                mOldManifest = null; // A new presentation or period has its own sequence numbers.
+            } else if (newSegmentNum < mOldSegmentNum || (newSegmentNum == mOldSegmentNum
+                    && newManifest.publishTimeMs < mOldManifest.publishTimeMs)) {
+                return;
+            }
         }
 
         // Optimize ram usage on short streams (< DVR depth): stock manifest already starts at
         // segment 0, nothing to fix. Keep tracking the last segment num - needed later, when the
         // stream outgrows its DVR depth and no longer starts from segment 0.
         if (getFirstSegmentNum(newManifest) == 0) {
+            // A longer list may arrive without a publish time. Preserve the last known time
+            // for Media3's expiry check, just as the append path does for a sliding window.
+            if (mOldManifest != null && newManifest.publishTimeMs < mOldManifest.publishTimeMs) {
+                Helpers.setField(newManifest, "publishTimeMs", mOldManifest.publishTimeMs);
+            }
             mOldManifest = newManifest;
-            mOldSegmentNum = getLastSegmentNum(newManifest);
+            mOldSegmentNum = newSegmentNum;
             return;
         }
-
-        // Streams could have different segment counts per refresh, so take into account the last
-        // segment num instead of the first one.
-        long newSegmentNum = getLastSegmentNum(newManifest);
 
         if (mOldManifest == null) {
             // First parse of an already-old stream: retain + zero-base.
@@ -173,7 +192,7 @@ public class LiveDashManifestParser extends DashManifestParser {
         // media3 staleness neutralizer (see class javadoc): keep the retained manifest's publish
         // time fresh so PlayerEmsgHandler-signalled expiries can never mark every future refresh
         // stale (DashManifestStaleException loop). 2.10.6 had no such check.
-        if (mOldManifest.publishTimeMs != newManifest.publishTimeMs) {
+        if (newManifest.publishTimeMs > mOldManifest.publishTimeMs) {
             Helpers.setField(mOldManifest, "publishTimeMs", newManifest.publishTimeMs);
         }
     }

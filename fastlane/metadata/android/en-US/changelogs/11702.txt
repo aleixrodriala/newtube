@@ -1,0 +1,1 @@
+Expanding the mini-player keeps your place on older phones. Retrying a video keeps your quality choice. Fixes for live playback, resumed downloads, watch history, search on Android 7 and 8, Channels, chapter taps, music avatars and DeArrow. Updated six translations.

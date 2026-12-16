@@ -13,6 +13,7 @@ import androidx.media3.common.MimeTypes;
 import androidx.media3.common.Timeline;
 import androidx.media3.common.TrackGroup;
 import androidx.media3.common.util.Clock;
+import androidx.media3.common.util.NetworkTypeObserver;
 import androidx.media3.datasource.DataSource;
 import androidx.media3.datasource.DataSpec;
 import androidx.media3.datasource.TransferListener;
@@ -118,6 +119,26 @@ public class StartupBandwidthMeterTest {
         meter.onSample(100, 100_000, delegate.estimate);
         SystemClock.sleep(30_001);
         assertEquals(1_000_000, meter.getBitrateEstimate());
+    }
+
+    @Test public void networkListenerSwitchesBothStartupSeedAndMeasurementDestination() {
+        List<Integer> networks = new ArrayList<>();
+        StartupBandwidthMeter meter = new StartupBandwidthMeter(delegate,
+                type -> type == C.NETWORK_TYPE_WIFI ? 4_000_000 : 600_000,
+                (type, rate) -> networks.add(type), C.NETWORK_TYPE_WIFI, true, Clock.DEFAULT);
+        NetworkTypeObserver.Listener listener = meter;
+        meter.onSample(100, 100_000, delegate.estimate);
+        assertEquals(8_000_000, meter.measuredBitrate());
+
+        listener.onNetworkTypeChanged(C.NETWORK_TYPE_4G);
+        assertEquals(0, meter.measuredBitrate());
+        assertEquals(600_000, meter.getBitrateEstimate());
+        meter.onSample(1_000, 512 * 1024, 4_000_000);
+        assertEquals(Collections.singletonList(C.NETWORK_TYPE_4G), networks);
+
+        listener.onNetworkTypeChanged(C.NETWORK_TYPE_WIFI);
+        assertEquals(0, meter.measuredBitrate());
+        assertEquals(4_000_000, meter.getBitrateEstimate());
     }
 
     @Test public void stockResetEventAlsoClearsConfidence() {
