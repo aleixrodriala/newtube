@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Search in the phone Settings (SettingsSearch, SettingsSearchController). -->
+<resources>
+    <string name="mobile_settings_search_hint">Tìm kiếm cài đặt</string>
+    <string name="mobile_settings_search_none">Không có cài đặt nào khớp với “%1$s”</string>
+
+    <!-- Words people search with that a setting's title doesn't contain. Space-separated; each
+         word matches as a word start. Translate them as the words people would type. -->
+    <string name="mobile_settings_search_kw_account">đăng nhập đăng xuất google hồ sơ tài khoản chuyển đổi</string>
+    <string name="mobile_settings_search_kw_theme">chế độ tối chế độ sáng ban đêm giao diện màu sắc màu</string>
+    <string name="mobile_settings_search_kw_pure_black">amoled oled đen chế độ tối ban đêm pin</string>
+    <string name="mobile_settings_search_kw_country">quốc gia khu vực vùng</string>
+    <string name="mobile_settings_search_kw_start_screen">khởi chạy mở khi mở ứng dụng mặc định tab trang chủ</string>
+    <string name="mobile_settings_search_kw_interface_size">giao diện tỉ lệ thu phóng cỡ chữ phông chữ kích thước lớn nhỏ mật độ</string>
+    <string name="mobile_settings_search_kw_tabs">thanh dưới mục điều hướng khám phá</string>
+    <string name="mobile_settings_search_kw_hidden">ẩn đã xem bộ lọc sắp ra mắt công chiếu trực tiếp</string>
+    <string name="mobile_settings_search_kw_video_menu">menu ngữ cảnh ba chấm nhấn giữ tùy chọn</string>
+    <string name="mobile_settings_search_kw_channels_order">đăng ký sắp xếp kênh</string>
+    <string name="mobile_settings_search_kw_watch_history">tạm dừng lịch sử ẩn danh</string>
+    <string name="mobile_settings_search_kw_video_ends">tự động phát lặp lại lặp vòng ngẫu nhiên video tiếp theo</string>
+    <string name="mobile_settings_search_kw_background">phát nền hình trong hình pip chỉ âm thanh thu nhỏ</string>
+    <string name="mobile_settings_search_kw_natural_voice">cao độ tốc độ giọng chipmunk</string>
+    <string name="mobile_settings_search_kw_audio_focus">cuộc gọi thông báo ứng dụng khác gián đoạn</string>
+    <string name="mobile_settings_search_kw_hide_related">gợi ý liên quan đề xuất</string>
+    <string name="mobile_settings_search_kw_dislikes">trả lại youtube dislike ryd</string>
+    <string name="mobile_settings_search_kw_quality">độ phân giải 4k 1080p 720p hd tiết kiệm dữ liệu dữ liệu di động</string>
+    <string name="mobile_settings_search_kw_loudness">chuẩn hóa âm lượng âm lượng tự động nhỏ to</string>
+    <string name="mobile_settings_search_kw_player_volume">nhỏ to âm thanh</string>
+    <string name="mobile_settings_search_kw_captions">phụ đề cc phụ đề đóng</string>
+    <string name="mobile_settings_search_kw_sponsorblock">bỏ qua tài trợ quảng cáo đoạn giới thiệu</string>
+    <string name="mobile_settings_search_kw_dearrow">tiêu đề giật tít hình thu nhỏ ảnh thu nhỏ</string>
+    <string name="mobile_settings_search_kw_backup">xuất nhập lưu cài đặt</string>
+    <string name="mobile_settings_search_kw_video_format">codec vp9 av1 h264 avc hdr 60fps</string>
+    <string name="mobile_settings_search_kw_buffer">bộ đệm bộ nhớ đệm bộ nhớ</string>
+    <string name="mobile_settings_search_kw_dns">dns ipv4 ipv6 máy chủ</string>
+    <string name="mobile_settings_search_kw_conscrypt">ssl tls chứng chỉ bảo mật kiểm duyệt bị chặn byebyedpi</string>
+    <string name="mobile_settings_search_kw_multi_profiles">hồ sơ mỗi tài khoản riêng khác nhau</string>
+    <string name="mobile_settings_search_kw_updates">cập nhật phiên bản mới phát hành</string>
+    <string name="mobile_settings_search_kw_diagnostic_log">báo lỗi nhật ký gỡ lỗi</string>
+    <string name="mobile_settings_search_kw_gesture_levels">cử chỉ độ sáng âm lượng</string>
+    <string name="mobile_settings_search_kw_gesture_seek">cử chỉ tua bỏ qua tua tới tua lại</string>
+</resources>

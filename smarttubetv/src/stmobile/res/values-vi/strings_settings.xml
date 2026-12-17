@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone Settings (issue #2): titles and one-line summaries of the settings tree
+     (com.newtube.mobile.ui.settings). Spanish in values-es. -->
+<resources>
+    <!-- Shared -->
+    <string name="mobile_settings_restart_needed">Khởi động lại NewTube để áp dụng thay đổi này</string>
+    <string name="mobile_settings_restart">Khởi động lại</string>
+    <string name="mobile_settings_off">Tắt</string>
+    <string name="mobile_settings_more">Thêm</string>
+    <string name="mobile_settings_default_value">%1$s (mặc định)</string>
+    <string name="mobile_settings_clear">Xóa</string>
+    <string name="mobile_settings_cleared">Đã xóa</string>
+    <string name="mobile_settings_unavailable">Không khả dụng trên điện thoại này</string>
+    <plurals name="mobile_settings_minutes">
+        <item quantity="one">%d phút</item>
+        <item quantity="other">%d phút</item>
+    </plurals>
+    <plurals name="mobile_settings_hours">
+        <item quantity="one">%d giờ</item>
+        <item quantity="other">%d giờ</item>
+    </plurals>
+    <string name="mobile_settings_hours_minutes">%1$d giờ %2$d phút</string>
+
+    <!-- Top level -->
+    <string name="mobile_settings_account">Tài khoản</string>
+    <string name="mobile_settings_account_signed_out">Chưa đăng nhập · Đăng nhập để xem các kênh đã đăng ký của bạn</string>
+    <string name="mobile_settings_account_switch">Chuyển hoặc quản lý tài khoản</string>
+    <string name="mobile_settings_group_app">Ứng dụng</string>
+    <string name="mobile_settings_group_video">Video và âm thanh</string>
+    <string name="mobile_settings_group_other">Khác</string>
+    <string name="mobile_settings_general">Chung</string>
+    <string name="mobile_settings_general_summary">Giao diện, ngôn ngữ, màn hình bắt đầu</string>
+    <string name="mobile_settings_general_summary_value">Giao diện %1$s, ngôn ngữ, màn hình bắt đầu</string>
+    <string name="mobile_settings_theme_system_short">Hệ thống</string>
+    <string name="mobile_settings_theme_light_short">Sáng</string>
+    <string name="mobile_settings_theme_dark_short">Tối</string>
+    <string name="mobile_settings_feeds">Thẻ và bảng tin</string>
+    <string name="mobile_settings_feeds_summary">Thẻ, video ẩn, menu video</string>
+    <string name="mobile_settings_privacy">Lịch sử và quyền riêng tư</string>
+    <string name="mobile_settings_privacy_summary">Lịch sử xem và tìm kiếm</string>
+    <string name="mobile_settings_playback">Phát</string>
+    <string name="mobile_settings_playback_summary">Tự động phát, phát nền, tốc độ</string>
+    <string name="mobile_settings_quality">Chất lượng video</string>
+    <string name="mobile_settings_captions">Phụ đề</string>
+    <string name="mobile_settings_captions_summary">Kiểu, cỡ và vị trí</string>
+    <string name="mobile_settings_sponsorblock_on">Bật · bỏ qua tài trợ và đoạn giới thiệu</string>
+    <string name="mobile_settings_dearrow_both">Tiêu đề và hình thu nhỏ tốt hơn</string>
+    <string name="mobile_settings_dearrow_titles_only">Tiêu đề tốt hơn</string>
+    <string name="mobile_settings_dearrow_thumbnails_only">Hình thu nhỏ tốt hơn</string>
+    <string name="mobile_settings_backup">Sao lưu và khôi phục</string>
+    <string name="mobile_settings_backup_summary">Lưu cài đặt của bạn vào tệp</string>
+    <string name="mobile_settings_advanced">Nâng cao</string>
+    <string name="mobile_settings_advanced_summary">Phát trực tuyến, mạng và sửa lỗi</string>
+    <string name="mobile_settings_about">Giới thiệu</string>
+
+    <!-- General -->
+    <string name="mobile_settings_language">Ngôn ngữ</string>
+    <string name="mobile_settings_country">Vị trí</string>
+    <string name="mobile_settings_start_screen">Màn hình bắt đầu</string>
+    <string name="mobile_settings_interface_size">Kích thước giao diện</string>
+    <string name="mobile_settings_voice_search">Tìm kiếm bằng giọng nói ngay</string>
+    <string name="mobile_settings_voice_search_summary">Mở Tìm kiếm sẽ bắt đầu lắng nghe</string>
+    <string name="mobile_settings_24_hour">Dùng định dạng 24 giờ</string>
+    <string name="mobile_settings_24_hour_summary">Cho thời gian bắt đầu của buổi công chiếu và chương trình trực tiếp</string>
+
+    <!-- Tabs and feeds -->
+    <string name="mobile_settings_tabs">Thẻ</string>
+    <string name="mobile_settings_tabs_summary">Chọn nội dung hiển thị trên thanh dưới và trong Bạn</string>
+    <string name="mobile_settings_tabs_bottom_bar">Thanh dưới</string>
+    <string name="mobile_settings_tabs_you">Bạn</string>
+    <string name="mobile_settings_tabs_note">Bạn cũng có thể nhấn giữ một thẻ hoặc một hàng trong Bạn để di chuyển, đổi tên hoặc ẩn nó.</string>
+    <string name="mobile_settings_hidden">Video ẩn</string>
+    <string name="mobile_settings_hidden_none">Không có gì bị ẩn</string>
+    <plurals name="mobile_settings_hidden_count">
+        <item quantity="one">%d loại video bị ẩn</item>
+        <item quantity="other">%d loại video bị ẩn</item>
+    </plurals>
+    <string name="mobile_settings_hidden_watched">Video đã xem</string>
+    <string name="mobile_settings_hidden_watched_home">Ẩn video đã xem trên Trang chủ</string>
+    <string name="mobile_settings_hidden_watched_subscriptions">Ẩn video đã xem trong Đăng ký</string>
+    <string name="mobile_settings_hidden_watched_later">Xóa video đã xem khỏi Xem sau</string>
+    <string name="mobile_settings_hidden_watched_later_summary">Xóa video khỏi danh sách phát Xem sau sau khi bạn xem xong</string>
+    <string name="mobile_settings_hidden_watched_note">Dùng lịch sử xem YouTube của bạn, nên cần bạn đăng nhập.</string>
+    <string name="mobile_settings_hidden_upcoming">Buổi công chiếu và chương trình sắp tới</string>
+    <string name="mobile_settings_hidden_upcoming_home">Ẩn trên Trang chủ</string>
+    <string name="mobile_settings_hidden_upcoming_subscriptions">Ẩn trong Đăng ký</string>
+    <string name="mobile_settings_hidden_upcoming_channels">Ẩn trên trang kênh</string>
+    <string name="mobile_settings_hidden_live">Chương trình trực tiếp</string>
+    <string name="mobile_settings_hidden_live_subscriptions">Ẩn chương trình trực tiếp trong Đăng ký</string>
+    <string name="mobile_settings_video_menu">Menu video</string>
+    <string name="mobile_settings_video_menu_summary">Chọn nội dung menu ⋮ cung cấp</string>
+    <string name="mobile_settings_video_menu_note">Nội dung menu ⋮ trên video, và menu bạn nhận được khi nhấn giữ một thẻ. Một mục chỉ hiện khi áp dụng.</string>
+    <string name="mobile_settings_menu_play">Đang phát</string>
+    <string name="mobile_settings_menu_queue_add">Thêm vào hàng đợi</string>
+    <string name="mobile_settings_menu_save">Đang lưu</string>
+    <string name="mobile_settings_menu_recent_playlist">Lưu vào danh sách phát dùng gần nhất</string>
+    <string name="mobile_settings_menu_save_playlist">Lưu hoặc xóa danh sách phát</string>
+    <string name="mobile_settings_menu_channel">Kênh và đề xuất</string>
+    <string name="mobile_settings_menu_hide_subscriptions">Ẩn khỏi Đăng ký</string>
+    <string name="mobile_settings_menu_share">Chia sẻ và chi tiết</string>
+    <string name="mobile_settings_menu_playlists">Danh sách phát</string>
+    <string name="mobile_settings_menu_tabs">Menu thẻ</string>
+    <string name="mobile_settings_menu_move_section">Di chuyển lên và xuống</string>
+    <string name="mobile_settings_menu_usual_order">Thứ tự thường dùng</string>
+    <string name="mobile_settings_menu_usual_order_summary">Đặt các mục menu trở lại vị trí thường lệ</string>
+    <string name="mobile_settings_menu_usual_order_done">Đã khôi phục thứ tự menu</string>
+    <string name="mobile_settings_thumbnails">Hình thu nhỏ</string>
+    <string name="mobile_settings_thumbnails_default">Hình thu nhỏ của người tải lên</string>
+    <string name="mobile_settings_thumbnails_start">Khung hình từ đầu video</string>
+    <string name="mobile_settings_thumbnails_middle">Khung hình từ giữa video</string>
+    <string name="mobile_settings_thumbnails_end">Khung hình từ cuối video</string>
+    <string name="mobile_settings_original_titles">Tiêu đề gốc</string>
+    <string name="mobile_settings_original_titles_summary">Hiển thị tiêu đề bằng ngôn ngữ chúng được viết, không phải bản dịch của YouTube</string>
+    <string name="mobile_settings_channels_order">Thứ tự Kênh trong Bạn</string>
+    <string name="mobile_settings_channels_order_recent">Xem gần đây trước</string>
+    <string name="mobile_settings_channels_order_name">A đến Z</string>
+    <string name="mobile_settings_channels_order_new">Video mới trước</string>
+    <string name="mobile_settings_pinned_channels">Hiển thị kênh đã ghim</string>
+    <string name="mobile_settings_pinned_channels_all">Trang chủ của kênh</string>
+    <string name="mobile_settings_pinned_channels_uploads">Chỉ video của kênh</string>
+    <string name="mobile_settings_playlists_style">Danh sách phát trong Bạn</string>
+    <string name="mobile_settings_playlists_style_grid">Từng danh sách phát</string>
+    <string name="mobile_settings_playlists_style_rows">Tất cả video của chúng, liên tiếp nhau</string>
+
+    <!-- History and privacy -->
+    <string name="mobile_settings_watch_history">Lịch sử xem</string>
+    <string name="mobile_settings_watch_history_auto">Theo cài đặt YouTube của tôi</string>
+    <string name="mobile_settings_watch_history_auto_desc">Được lưu nếu tài khoản YouTube của bạn giữ lịch sử</string>
+    <string name="mobile_settings_watch_history_on">Luôn lưu</string>
+    <string name="mobile_settings_watch_history_on_desc">Bật lại lịch sử xem YouTube của bạn mỗi khi NewTube mở</string>
+    <string name="mobile_settings_watch_history_off">Không lưu</string>
+    <string name="mobile_settings_watch_history_off_desc">NewTube ngừng thông báo cho YouTube biết bạn xem gì</string>
+    <string name="mobile_settings_clear_watch_history">Xóa lịch sử xem</string>
+    <string name="mobile_settings_clear_watch_history_summary">Xóa các video bạn đã xem khỏi lịch sử YouTube</string>
+    <string name="mobile_settings_clear_watch_history_confirm">Xóa lịch sử xem?</string>
+    <string name="mobile_settings_clear_watch_history_body">Mọi video trong lịch sử xem YouTube của bạn sẽ bị xóa. Không thể hoàn tác.</string>
+    <string name="mobile_settings_search_history_off">Không giữ lịch sử tìm kiếm</string>
+    <string name="mobile_settings_search_history_off_summary">Các tìm kiếm trước đây không được giữ hoặc gợi ý</string>
+    <string name="mobile_settings_clear_search_history">Xóa lịch sử tìm kiếm</string>
+    <string name="mobile_settings_clear_search_history_summary">Xóa các tìm kiếm đã lưu trên điện thoại này</string>
+    <string name="mobile_settings_clear_search_history_confirm">Xóa lịch sử tìm kiếm?</string>
+    <string name="mobile_settings_clear_search_history_body">Các tìm kiếm NewTube đã lưu trên điện thoại này sẽ bị xóa. Không thể hoàn tác.</string>
+
+    <!-- Backup -->
+    <string name="mobile_settings_backup_now">Sao lưu ngay</string>
+    <string name="mobile_settings_backup_now_summary">Lưu cài đặt của bạn vào %1$s</string>
+    <string name="mobile_settings_backup_done">Đã lưu bản sao lưu</string>
+    <string name="mobile_settings_restore">Khôi phục</string>
+    <string name="mobile_settings_restore_summary">Từ bản sao lưu trong %1$s</string>
+    <string name="mobile_settings_auto_backup">Sao lưu tự động</string>
+    <string name="mobile_settings_auto_backup_off">Không bao giờ</string>
+    <string name="mobile_settings_backup_note">Bản sao lưu chứa mọi thứ bạn thiết lập trong NewTube. Những gì thuộc tài khoản YouTube của bạn, như đăng ký và lịch sử, vẫn ở đó.</string>
+
+    <!-- Playback -->
+    <string name="mobile_settings_video_ends">Khi video kết thúc</string>
+    <string name="mobile_settings_video_ends_next">Phát video tiếp theo</string>
+    <string name="mobile_settings_video_ends_repeat">Lặp lại video</string>
+    <string name="mobile_settings_video_ends_shuffle">Trộn danh sách phát</string>
+    <string name="mobile_settings_video_ends_list">Phát hết danh sách phát rồi dừng</string>
+    <string name="mobile_settings_video_ends_reverse">Phát danh sách phát ngược lại</string>
+    <string name="mobile_settings_video_ends_pause">Tạm dừng</string>
+    <string name="mobile_settings_video_ends_close">Đóng trình phát</string>
+    <string name="mobile_settings_background">Khi bạn rời ứng dụng</string>
+    <string name="mobile_settings_background_pip_desc">Video tiếp tục phát trong cửa sổ nhỏ</string>
+    <string name="mobile_settings_background_audio_desc">Chỉ âm thanh tiếp tục phát</string>
+    <string name="mobile_settings_remember_speed">Ghi nhớ tốc độ phát</string>
+    <string name="mobile_settings_remember_speed_channel">Theo từng kênh</string>
+    <string name="mobile_settings_remember_speed_video">Theo từng video</string>
+    <string name="mobile_settings_remember_speed_all">Giống nhau cho mọi video</string>
+    <string name="mobile_settings_remember_speed_none">Không ghi nhớ</string>
+    <string name="mobile_settings_remember_speed_none_desc">Quay về 1x mỗi khi NewTube khởi động</string>
+    <string name="mobile_settings_speed_list">Tốc độ trong Tốc độ khác</string>
+    <string name="mobile_settings_speed_list_basic">Danh sách ngắn</string>
+    <string name="mobile_settings_speed_list_fine">Bước tinh</string>
+    <string name="mobile_settings_speed_list_finest">Mỗi 0,05x</string>
+    <string name="mobile_settings_natural_voice">Giọng tự nhiên ở tốc độ khác</string>
+    <string name="mobile_settings_natural_voice_summary">Giữ giọng ở cao độ bình thường khi bạn tăng hoặc giảm tốc độ</string>
+    <string name="mobile_settings_sleep_timer">Hẹn giờ ngủ</string>
+    <string name="mobile_settings_sleep_timer_summary">Tạm dừng sau %1$s kể từ khi bạn mở video</string>
+    <string name="mobile_settings_audio_focus">Tạm dừng vì âm thanh khác</string>
+    <string name="mobile_settings_audio_focus_summary">Tạm dừng khi có cuộc gọi và âm thanh từ ứng dụng khác. Áp dụng cho video tiếp theo bạn mở</string>
+    <string name="mobile_settings_resume">Tiếp tục phát</string>
+    <string name="mobile_settings_resume_short">Tiếp tục video ngắn</string>
+    <string name="mobile_settings_resume_short_summary">Video dưới 6 phút bắt đầu từ đầu trừ khi bật tùy chọn này</string>
+    <string name="mobile_settings_resume_live">Tiếp tục chương trình trực tiếp</string>
+    <string name="mobile_settings_resume_live_summary">Tiếp tục chương trình trực tiếp từ chỗ bạn đã dừng, không phải ở điểm trực tiếp</string>
+    <string name="mobile_settings_watch_page">Dưới video</string>
+    <string name="mobile_settings_hide_related">Ẩn Tiếp theo</string>
+    <string name="mobile_settings_hide_related_summary">Bỏ các video liên quan dưới trình phát</string>
+    <string name="mobile_settings_dislikes">Hiển thị số lượt không thích</string>
+    <string name="mobile_settings_dislikes_summary">Từ Return YouTube Dislike, dịch vụ nhận ID của video</string>
+    <string name="mobile_settings_paid_promotion">Cho tôi biết về quảng cáo trả phí</string>
+    <string name="mobile_settings_paid_promotion_summary">Thông báo ngắn khi video cho biết có nội dung quảng cáo trả phí</string>
+
+    <!-- Video quality -->
+    <string name="mobile_settings_quality_intro">Chất lượng video bắt đầu phát. Bạn có thể thay đổi cho từng video từ cài đặt của trình phát.</string>
+    <string name="mobile_settings_default_quality">Chất lượng mặc định</string>
+    <string name="mobile_settings_quality_auto">Tự động (tối đa %1$dp)</string>
+    <string name="mobile_settings_quality_auto_desc">Được khuyến nghị. Tốt nhất mà kết nối của bạn cho phép</string>
+    <string name="mobile_settings_quality_up_to">Tối đa %1$s</string>
+    <string name="mobile_settings_quality_more_data">Dùng nhiều dữ liệu hơn</string>
+    <string name="mobile_settings_quality_less_data">Dùng ít dữ liệu hơn</string>
+    <string name="mobile_settings_quality_data_saver">Tiết kiệm dữ liệu</string>
+    <string name="mobile_settings_audio">Âm thanh</string>
+    <string name="mobile_settings_loudness">Cân bằng âm lượng</string>
+    <string name="mobile_settings_loudness_summary">Giảm âm lượng video to xuống mức bình thường của YouTube</string>
+    <string name="mobile_settings_player_volume">Âm lượng trình phát</string>
+    <string name="mobile_settings_quality_data_saver_note">Khi bật Tiết kiệm dữ liệu của Android, NewTube bộ đệm ít hơn trên dữ liệu di động.</string>
+
+    <!-- Captions -->
+    <string name="mobile_settings_caption_style">Kiểu</string>
+    <string name="mobile_settings_caption_size">Cỡ</string>
+    <string name="mobile_settings_caption_position">Khoảng cách từ mép dưới</string>
+    <string name="mobile_settings_caption_per_channel">Ghi nhớ phụ đề theo từng kênh</string>
+    <string name="mobile_settings_caption_per_channel_summary">Phụ đề bạn bật sẽ trở lại chỉ cho kênh đó. Tắt: ngôn ngữ phụ đề gần nhất của bạn đi theo bạn đến mọi video</string>
+    <string name="mobile_settings_caption_system">Cài đặt phụ đề Android</string>
+    <string name="mobile_settings_caption_system_summary">Được dùng bởi kiểu Hệ thống</string>
+    <string name="mobile_settings_captions_note">Bật phụ đề hoặc chọn ngôn ngữ của chúng từ nút CC trong trình phát.</string>
+
+    <!-- SponsorBlock -->
+    <string name="mobile_settings_sponsorblock_summary">Bỏ qua các phần của video được cộng đồng đánh dấu</string>
+    <string name="mobile_settings_sponsorblock_segments">Khi một phần bắt đầu</string>
+    <string name="mobile_settings_segment_skip">Bỏ qua</string>
+    <string name="mobile_settings_segment_skip_notify">Bỏ qua và thông báo</string>
+    <string name="mobile_settings_segment_ask">Hỏi tôi</string>
+    <string name="mobile_settings_segment_nothing">Không bỏ qua</string>
+    <string name="mobile_settings_segment_marks">Dấu trên thanh tua</string>
+    <string name="mobile_settings_segment_marks_summary">Đã đánh dấu %1$d trong %2$d loại</string>
+    <string name="mobile_settings_segment_marks_note">Dấu màu trên thanh tua cho biết vị trí của từng loại phần, kể cả những phần không bị bỏ qua.</string>
+    <string name="mobile_settings_segment_min">Không bỏ qua phần ngắn hơn</string>
+    <string name="mobile_settings_segment_once">Chỉ bỏ qua mỗi phần một lần</string>
+    <string name="mobile_settings_segment_once_summary">Nếu bạn quay lại một phần đã bỏ qua, phần đó sẽ phát</string>
+    <string name="mobile_settings_segment_alt_server_summary">Thử tùy chọn này nếu các đoạn ngừng tải</string>
+    <string name="mobile_settings_segment_alt_server">Dùng máy chủ thay thế</string>
+
+    <!-- DeArrow -->
+    <string name="mobile_settings_dearrow_titles">Tiêu đề tốt hơn</string>
+    <string name="mobile_settings_dearrow_titles_summary">Thay thế tiêu đề giật tít bằng tiêu đề do cộng đồng viết</string>
+    <string name="mobile_settings_dearrow_thumbnails">Hình thu nhỏ tốt hơn</string>
+    <string name="mobile_settings_dearrow_thumbnails_summary">Thay thế hình thu nhỏ bằng khung hình do cộng đồng chọn</string>
+    <string name="mobile_settings_dearrow_note">DeArrow nhận ID của các video bạn thấy trong danh sách.</string>
+
+    <!-- Advanced -->
+    <string name="mobile_settings_advanced_note">Hầu hết mọi người không bao giờ cần những tùy chọn này. Chúng thay đổi cách NewTube phát và kết nối.</string>
+    <string name="mobile_settings_streaming">Phát trực tuyến</string>
+    <string name="mobile_settings_video_format">Định dạng video</string>
+    <string name="mobile_settings_buffer">Bộ đệm</string>
+    <string name="mobile_settings_buffer_low_desc">Khoảng 25 giây phía trước. Dùng ít bộ nhớ nhất</string>
+    <string name="mobile_settings_buffer_med_desc">Khoảng 50 giây phía trước</string>
+    <string name="mobile_settings_buffer_high_desc">Tối đa 75 giây phía trước</string>
+    <string name="mobile_settings_buffer_highest_desc">Tối đa 2 phút phía trước. Dùng nhiều bộ nhớ nhất</string>
+    <string name="mobile_settings_stall_quality">Giảm chất lượng khi bị bộ đệm liên tục</string>
+    <string name="mobile_settings_stall_quality_summary">Giảm một bậc chất lượng sau khoảng 20 giây bộ đệm. Tắt có thể giúp khi dùng VPN</string>
+    <string name="mobile_settings_high_bitrate">Định dạng bitrate cao</string>
+    <string name="mobile_settings_high_bitrate_summary">Thêm các luồng 1080p bitrate cao hơn của YouTube khi video có. Tốn thêm một yêu cầu</string>
+    <string name="mobile_settings_sabr">Phát bằng SABR (thử nghiệm)</string>
+    <string name="mobile_settings_sabr_summary">Giao thức phát trực tuyến mới hơn của YouTube, áp dụng từ video tiếp theo. Dùng ít dữ liệu hơn một chút</string>
+    <string name="mobile_settings_legacy_codecs">Luồng một tệp</string>
+    <string name="mobile_settings_legacy_codecs_summary">Phát luồng một tệp cũ, thường là 360p, không thay đổi chất lượng. Chỉ dành cho điện thoại rất chậm</string>
+    <string name="mobile_settings_live">Chương trình trực tiếp</string>
+    <string name="mobile_settings_live_edge">Bắt đầu ở điểm trực tiếp</string>
+    <string name="mobile_settings_live_edge_summary">Phát chương trình trực tiếp nhất có thể, không có đệm 15 giây</string>
+    <string name="mobile_settings_live_hls">Phát chương trình trực tiếp qua HLS</string>
+    <string name="mobile_settings_live_hls_summary">Có thể mượt hơn trên điện thoại chậm. Bạn không thể tua lại, và chất lượng dừng ở 1080p</string>
+    <string name="mobile_settings_player">Trình phát</string>
+    <string name="mobile_settings_controls_on_next">Hiện điều khiển trên video tiếp theo</string>
+    <string name="mobile_settings_controls_on_next_summary">Các điều khiển xuất hiện khi video tiếp theo bắt đầu</string>
+    <string name="mobile_settings_list_queue">Phát danh sách bạn đã bắt đầu</string>
+    <string name="mobile_settings_list_queue_summary">Video được mở từ danh sách phát sẽ phát phần còn lại theo thứ tự bạn đã thấy</string>
+    <string name="mobile_settings_queue_mode">Hàng đợi theo "Khi video kết thúc"</string>
+    <string name="mobile_settings_queue_mode_summary">Với Tạm dừng hoặc Đóng trình phát, hàng đợi cũng dừng</string>
+    <string name="mobile_settings_chapter_popup">Thông báo chương</string>
+    <string name="mobile_settings_chapter_popup_summary">Hiện tên mỗi chương khi chương bắt đầu. Nhấn vào để chuyển sang chương tiếp theo</string>
+    <string name="mobile_settings_network">Mạng</string>
+    <string name="mobile_settings_proxy">Proxy web</string>
+    <string name="mobile_settings_proxy_summary">Gửi lưu lượng của NewTube qua proxy HTTP hoặc SOCKS</string>
+    <string name="mobile_settings_dns">Tìm máy chủ YouTube</string>
+    <string name="mobile_settings_dns_ipv4">Ưu tiên IPv4</string>
+    <string name="mobile_settings_dns_ipv4_desc">Mặc định. Sửa các mạng có IPv6 bị lỗi</string>
+    <string name="mobile_settings_dns_system">DNS của điện thoại</string>
+    <string name="mobile_settings_dns_google">DNS Google</string>
+    <string name="mobile_settings_conscrypt">Conscrypt</string>
+    <string name="mobile_settings_conscrypt_summary">Thư viện bảo mật tích hợp cho kết nối. Có thể giúp khi YouTube bị chặn, với các ứng dụng như ByeByeDPI</string>
+    <string name="mobile_settings_accounts">Tài khoản</string>
+    <string name="mobile_settings_multi_profiles">Cài đặt riêng cho từng tài khoản</string>
+    <string name="mobile_settings_multi_profiles_summary">Mỗi tài khoản giữ cài đặt riêng, bắt đầu từ mặc định</string>
+    <string name="mobile_settings_legacy_feeds">Bảng tin cũ</string>
+    <string name="mobile_settings_legacy_feeds_summary">Tải Đăng ký, kênh và danh sách phát theo cách ứng dụng YouTube TV làm. Thử nếu chúng tải về trống</string>
+
+    <!-- About -->
+    <string name="mobile_settings_version">Phiên bản</string>
+    <string name="mobile_settings_update_notify_summary">Thông báo cho bạn khi có phiên bản mới</string>
+</resources>
