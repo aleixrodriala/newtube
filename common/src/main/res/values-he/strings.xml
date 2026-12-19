@@ -2,8 +2,7 @@
 <!--
 For hebrew, in particular, on some devices values-he is recognized. in some others it's values-iw.
 So, make a copy of values-he and name it values-iw. Keep both in your structure.
--->
-<resources>
+--><resources>
     <string name="header_home">בית</string>
     <string name="title_search">חיפוש</string>
     <string name="header_subscriptions">מינויים</string>
@@ -56,7 +55,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="settings_left_panel">עריכת קטגוריות</string>
     <string name="settings_themes">ערכות נושא</string>
     <string name="settings_other">אחר</string>
-    <string name="settings_player">נגן</string>
+    <string name="settings_player">Player</string>
     <string name="settings_language">שפה</string>
     <string name="settings_linked_devices">מכשירים מקושרים</string>
     <string name="settings_about">אודות</string>
@@ -126,7 +125,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="repeat_mode_pause_alt">ניגון רק סרטוני פלייליסט ברציפות</string>
     <string name="repeat_mode_none">עצירת הפעלה לאחר סרטון אחד (מלבד תור)</string>
     <string name="subscribed_to_channel">מנוי</string>
-    <string name="unsubscribed_from_channel">לא מנוי</string>
+    <string name="unsubscribed_from_channel">הוסר מהמנויים</string>
     <string name="subtitle_yellow_transparent">צהוב על רקע שקוף</string>
     <string name="subtitle_white_transparent">לבן על רקע שקוף</string>
     <string name="subtitle_white_black">לבן על רקע שחור</string>
@@ -416,7 +415,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="master_volume">עוצמת קול ראשית</string>
     <string name="volume_limit">מגבלת עוצמת קול</string>
     <string name="player_volume">עוצמת קול</string>
-    <string name="play_video">הפעלה</string>
+    <string name="play_video">הפעל</string>
     <string name="remember_position_of_short_videos">זכירת המיקום של סרטוני Shorts (פחות מ-5 דקות)</string>
     <string name="remember_position_of_live_videos">זכירת המיקום של שידורים חיים</string>
     <string name="player_show_tooltips">הצגת תיאורי כלים של לחצנים</string>
@@ -644,7 +643,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="enter_account_password">יש להזין את סיסמת החשבון</string>
     <string name="show_connect_messages">הצגת הודעות חיבור</string>
     <string name="prefer_avc_over_vp9_desc">אזהרה: 1080p במרבי</string>
-    <string name="play_next">הבא בתור</string>
+    <string name="play_next">הפעל הבא</string>
     <string name="hide_watched_from_subscriptions">הסתרת סרטונים שנצפו מהמינויים</string>
     <string name="hide_watched_from_notifications">הסתרת סרטונים שנצפו מההתראות</string>
     <string name="hide_unwanted_content">הסתרת תוכן</string>
@@ -668,7 +667,7 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="keep_finished_activities">שמירת פעילויות שהסתיימו</string>
     <string name="disable_channels_service">השבתת שירות הערוצים</string>
     <string name="replace_titles">החלפת כותרות</string>
-    <string name="enable">הפעלה</string>
+    <string name="enable">הפעל</string>
     <string name="more_info">עוד מידע</string>
     <string name="about_sponsorblock">אודות SponsorBlock</string>
     <string name="about_dearrow">אודות DeArrow</string>
@@ -743,11 +742,49 @@ So, make a copy of values-he and name it values-iw. Keep both in your structure.
     <string name="local_backup_not_supported">גיבוי אוטומטי בטלוויזיית אנדרואיד 11+ אינו נתמך בשל הגבלות מערכת. יש להשתמש ב-GDrive במקום.</string>
     <string name="rounded_card_corners">פינות כרטיס מעוגלות</string>
     <plurals name="hours">
-        <item quantity="one">שעה אחת</item>
+        <item quantity="one">%s שעה</item>
+        <item quantity="two">%s שעות</item>
         <item quantity="other">%s שעות</item>
     </plurals>
     <plurals name="seconds">
-        <item quantity="one">שנייה אחת</item>
+        <item quantity="one">%s שנייה</item>
+        <item quantity="two">%s שניות</item>
         <item quantity="other">%s שניות</item>
     </plurals>
+    <string name="dialog_download">הורד</string>
+    <string name="header_downloads">הורדות</string>
+    <string name="msg_sign_in_to_save">התחבר כדי לשמור סרטונים לפלייליסטים</string>
+    <string name="about_app">אודות %1$s</string>
+    <string name="about_source_code">קוד מקור</string>
+    <string name="diagnostic_log_send_desc">עבור דוחות באגים. כולל את הסרטונים והערוצים שפתחת; סיסמאות ואסימוני התחברות הוסרו</string>
+    <string name="diagnostic_log_send">שליחת יומן אבחון</string>
+    <string name="diagnostic_log_subject">יומן אבחון של %1$s %2$s</string>
+    <string name="about_license">רישיון</string>
+    <string name="diagnostic_log_failed">לא ניתן ליצור את יומן האבחון</string>
+    <string name="signed_in_success">מחובר</string>
+    <string name="subscribed_to_channel_name">נרשמת לערוץ %1$s</string>
+    <string name="unsubscribed_from_channel_name">בוטל המנוי לערוץ %1$s</string>
+    <string name="subscribe_failed">הרישום נכשל. נסה שוב.</string>
+    <string name="feedback_failed">שליחת הנתונים ל-YouTube נכשלה. נסה שוב.</string>
+    <string name="unsubscribe_failed">ביטול המנוי נכשל. נסה שוב.</string>
+    <string name="action_undo">בטל</string>
+    <string name="msg_player_no_connection_retry">אין חיבור. הניסיון יחודש כשתחזור לרשת, או הקש על הפעלה כדי לנסות שוב.</string>
+    <string name="player_unexpected_error">שגיאת השמעה בלתי צפויה</string>
+    <string name="msg_player_no_connection_tap">אין חיבור — הקש על הפעלה כדי לנסות שוב</string>
+    <string name="msg_player_no_connection_short">אין חיבור — מנסה שוב…</string>
+    <string name="msg_quality_pin_fallback">הפונקציה %1$s נכשלה — האיכות הוגדרה כ\"אוטומטי\" עבור סרטון זה</string>
+    <string name="msg_audio_pin_fallback">רצועת האודיו נכשלה — נעשה שימוש באודיו ברירת המחדל עבור סרטון זה</string>
+    <string name="playlist_name_hint">שם רשימת ההשמעה</string>
+    <string name="remove_from_search_history">הסרה מהיסטוריית החיפוש</string>
+    <string name="player_return_youtube_dislike">ספירת סימוני לא אהבתי (Return YouTube Dislike)</string>
+    <string name="update_check_failed">לא ניתן לבדוק עדכונים. נסה שוב מאוחר יותר.</string>
+    <string name="color_scheme_dark_blue_oled">כחול כהה (OLED)</string>
+    <string name="header_live">שידור חי</string>
+    <string name="add_video_to_watch_later">שמור לצפייה בהמשך</string>
+    <string name="app_backup_desc">הערה: הגיבוי ייווצר בפורמט ZIP</string>
+    <string name="enable_conscrypt">הפעלת Conscrypt</string>
+    <string name="app_restore_desc">הערה: יש להעתיק קובץ ZIP של גיבוי לתיקייה זו ידנית או באמצעות מנהל הקבצים, תוך שימוש ב\"פתח באמצעות\"</string>
+    <string name="enable_conscrypt_desc">משפר את תאימות HTTPS,‏ TLS ו-VPN במכשירים מסוימים, אך עלול לגרום מדי פעם לבעיות השמעה או לביצועי רשת איטיים יותר</string>
+    <string name="network_settings">הגדרות רשת</string>
+    <string name="comments_disabled">התגובות מושבתות בסרטון זה</string>
 </resources>
