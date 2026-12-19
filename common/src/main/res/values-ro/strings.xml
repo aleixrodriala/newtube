@@ -26,7 +26,7 @@
     <string name="frame_rate_correction">Repară cps:\n%s</string>
     <string name="category_background_playback">Redare în fundal</string>
     <string name="not_implemented">Neimplementat</string>
-    <string name="option_background_playback_off">Oprit</string>
+    <string name="option_background_playback_off">Dezactivat</string>
     <string name="option_background_playback_pip">Video și audio</string>
     <string name="option_background_playback_only_audio">Doar audio</string>
     <string name="playback_settings">Setări redare</string>
@@ -38,10 +38,10 @@
     <string name="video_buffer_size_high">Mare</string>
     <string name="update_changelog">Ce este nou</string>
     <string name="install_update">Instalează Actualizare</string>
-    <string name="section_is_empty">Hopa! Nu-i nimic aici.</string>
+    <string name="section_is_empty">Hopa! Nu este nimic aici</string>
     <string name="dialog_add_to_playlist">Adaugă în lista de redare</string>
     <string name="msg_signed_users_only">Trebuie să fi conectat</string>
-    <string name="msg_cant_load_content">Nu se poate încărca conținutul.\n1) Activează istoricul vizionărilor.\n2) Verificați data și ora pe dispozitiv.\n3) Verificați conexiunea la rețea.\n4) Verificați setările proxy.\n5) Încercați să vă conectați la contul dvs.\n6) Poate nu se află nimic aici</string>
+    <string name="msg_cant_load_content">Nu se poate încărca conținutul.\n1) Activează istoricul vizionărilor.\n2) Verifică data și ora pe dispozitiv.\n3) Verifică conexiunea la rețea.\n4) Verifică setările proxy.\n5) Încearcă să te conectezi la contul tău.\n6) Poate că nu este nimic aici.</string>
     <string name="title_video_presets">Presetări video</string>
     <string name="settings_accounts">Conturi</string>
     <string name="settings_left_panel">Editează Categoriile</string>
@@ -160,7 +160,7 @@
     <string name="share_link">Distribuie link-ul</string>
     <string name="share_qr_link">Distribuie link-ul (cod QR)</string>
     <string name="subscribe_to_channel">Abonează-te la canal</string>
-    <string name="wait_data_loading">Vă rugăm să așteptați până ce se încarcă datele...</string>
+    <string name="wait_data_loading">Te rugăm să aștepți în timp ce se încarcă datele…</string>
     <string name="auto_frame_rate_pause">Rată Auto de Cadre (pauză la comutare)</string>
     <string name="auto_frame_rate_applying">Aplicați rata auto de cadre %sx%s\@%s</string>
     <string name="audio_shift">Schimbare audio</string>
@@ -189,7 +189,7 @@
     <string name="content_block_music_off_topic">Secțiune non-muzicală a clipului</string>
     <string name="confirm_segment_skip">Omiteți segmentul \"%s\"\?</string>
     <string name="cancel_segment_skip">Anulați omiterea segmentului</string>
-    <string name="msg_skipping_segment">Se omite segmentul \"%s\"...</string>
+    <string name="msg_skipping_segment">Se omite segmentul \"%s\"…</string>
     <string name="content_block_notification_type">Tipul notificării</string>
     <string name="content_block_notify_none">Fără notificare</string>
     <string name="content_block_notify_toast">Notificare</string>
@@ -200,7 +200,7 @@
     <string name="player_low_video_quality">Calitate video scăzută</string>
     <string name="remote_session_closed">Sesiunea la distanță a fost închisă</string>
     <string name="msg_mode_switch_error">Nu se poate comuta modul de afișare la \"%s</string>
-    <string name="msg_player_error">A apărut eroarea %s la player. Se repornește redării..</string>
+    <string name="msg_player_error">A apărut o eroare la player %s. Se repornește redarea…</string>
     <string name="video_preset_disabled">Fără presetare</string>
     <string name="video_preset_enabled">Formatul următorului videoclip va fi setat conform presetării</string>
     <string name="player_sleep_timer">Temporizator de oprire</string>
@@ -365,10 +365,10 @@
     <string name="proxy_type_invalid">Tipul proxy nu este setat.</string>
     <string name="proxy_host_invalid">Gazda proxy nu este setată.</string>
     <string name="proxy_port_invalid">Port proxy invalid, trebuie să fie &gt; 0.</string>
-    <string name="proxy_credentials_invalid">Nume de utilizator sau parolă incorectă</string>
+    <string name="proxy_credentials_invalid">Nume de utilizator sau parolă incorectă.</string>
     <string name="proxy_test_aborted">Test abandonat, vă rugăm să remediați mai întâi setările proxy.</string>
     <string name="proxy_application_aborted">Vă rugăm să corectați mai întâi setările proxy.</string>
-    <string name="proxy_test_start">Test #%d: %s ...</string>
+    <string name="proxy_test_start">Test #%d: %s …</string>
     <string name="proxy_test_error">Eroare #%d: %s</string>
     <string name="proxy_test_status">Stare #%d: %s %d %s</string>
     <string name="openvpn_config_address_hint">Adresa fișierului Configurații (*.ovpn)</string>
@@ -391,12 +391,12 @@
     <string name="force_legacy_codecs_desc">Îmbunătățește semnificativ performanța pe dispozitivele low-end. Rezoluția maximă este de 720p.</string>
     <string name="force_legacy_codecs">Forțați codecurile moștenite (720p)</string>
     <string name="live_stream_fix_desc">Avertizare, această modificare dezactivează derularea fluxurilor înapoi. Îmbunătățește semnificativ performanța fluxului în direct pe dispozitivele ieftine. Rezoluția maximă este de 1080p.</string>
-    <string name="live_stream_fix_4k_desc">Avertizare, această modificare dezactivează derularea fluxurilor înapoi. Îmbunătățește semnificativ performanța fluxului în direct. Rezoluția maximă este de 4K</string>
+    <string name="live_stream_fix_4k_desc">Atenție: această modificare dezactivează derularea înapoi a transmisiunilor. Îmbunătățește semnificativ performanța transmisiunilor live. Rezoluția maximă este 4K.</string>
     <string name="live_stream_fix">Remedierea fluxului în direct (1080p)</string>
     <string name="live_stream_fix_4k">Remedierea fluxului în direct (4K)</string>
     <string name="playback_notifications_fix_desc">Ascunde notificările de modificare a pistei. Ar putea fi util pe firmware-ul bazat pe AOSP.</string>
     <string name="playback_notifications_fix">Dezactivați notificările de redare</string>
-    <string name="amlogic_fix_desc">Remedierea căderii cadrelor pe dispozitivele bazate pe Amlogic</string>
+    <string name="amlogic_fix_desc">Remedierea căderii cadrelor pe dispozitivele bazate pe Amlogic.</string>
     <string name="amlogic_fix">Amlogic 1080p\@60fps reparare</string>
     <string name="tunneled_video_playback_desc">NOTĂ: este posibil ca pauza să nu funcționeze corect! Redarea video tunelată promite beneficii, cum ar fi o mai bună sincronizare audio/video (sincronizare AV) și redare mai lină. Android 5+ necesar</string>
     <string name="tunneled_video_playback">Redare video tunelată (Android 5+)</string>
@@ -442,7 +442,7 @@
     <string name="skip_codec_profile_check">Omite verificarea nivelului profilului codecului</string>
     <string name="skip_codec_profile_check_desc">Nu verificați suportul codecului atunci când porniți un videoclip. Ar putea fi util pe firmware-ul buggy.</string>
     <string name="force_sw_codec">Forța Decodorului video SW</string>
-    <string name="force_sw_codec_desc">Se poate reda aproape orice videoclip, dar performanta este slaba</string>
+    <string name="force_sw_codec_desc">Poate reda aproape orice videoclip, dar performanța este foarte slabă.</string>
     <string name="playlist_order">Sortați lista de redare</string>
     <string name="playlist_order_added_date_newer_first">Data adăugării (mai întâi mai nouă)</string>
     <string name="playlist_order_added_date_older_first">Data adăugării (mai întâi mai veche)</string>
@@ -456,7 +456,7 @@
     <string name="unset_stream_reminder">Memento de flux nesetat</string>
     <string name="set_stream_reminder">Memento de flux setat</string>
     <string name="playback_starts_shortly">Redarea va începe automat când fluxul va fi gata</string>
-    <string name="starting_stream">Se pornește fluxul...</string>
+    <string name="starting_stream">Se pornește transmisiunea…</string>
     <string name="action_playlist_remove">Elimina din lista de redare</string>
     <string name="signin_view_title">Codul utilizatorului se încarcă...</string>
     <string name="signin_view_description">Pentru a vă conecta, introduceți acest cod în pagina %s\nNOTĂ. Funcționează numai cu browserele Firefox sau Chrome.</string>
@@ -525,7 +525,7 @@
     <string name="chapters">Capitole</string>
     <string name="card_multiline_subtitle">Subtitrari pe mai multe linii</string>
     <string name="auto_frame_rate_modes">Moduri acceptate</string>
-    <string name="loading">Se încarcă...</string>
+    <string name="loading">Se încarcă…</string>
     <string name="hide_streams">Ascunde fluxurile din abonamente</string>
     <string name="video_rotate">Rotește</string>
     <string name="trending_searches">Căutări populare</string>

@@ -59,7 +59,7 @@
     <string name="dialog_account_list">Selecionar conta</string>
     <string name="dialog_account_none">Nenhuma</string>
     <string name="dialog_remove_account">Sair</string>
-    <string name="dialog_add_account">Acessou</string>
+    <string name="dialog_add_account">Fazer login</string>
     <string name="default_lang">Padrão</string>
     <string name="original_lang">Original</string>
     <string name="dialog_select_language">Idioma</string>
@@ -758,7 +758,7 @@
     <string name="diagnostic_log_send_desc">Para relatórios de bugs. Inclui os vídeos e canais que você abriu; senhas e tokens de login são removidos</string>
     <string name="diagnostic_log_subject">%1$s %2$s log de diagnóstico</string>
     <string name="diagnostic_log_failed">Não poderia criar o log de diagnóstico</string>
-    <string name="signed_in_success">Entrar</string>
+    <string name="signed_in_success">Sessão iniciada</string>
     <string name="feedback_failed">Não podia enviar isso para o YouTube. Tenta outra vez.</string>
     <string name="subscribed_to_channel_name">Inscrito à %1$s</string>
     <string name="unsubscribed_from_channel_name">Desinscrito de %1$s</string>

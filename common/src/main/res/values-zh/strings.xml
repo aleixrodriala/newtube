@@ -398,7 +398,7 @@
     <string name="playback_notifications_fix">禁用播放通知</string>
     <string name="amlogic_fix_desc">修复Amlogic设备的丢帧问题。</string>
     <string name="amlogic_fix">Amlogic 1080p\@60fps修复</string>
-    <string name="tunneled_video_playback_desc">注意：暂停功能可能无法正常工作！隧道模式视频播放可带来更好的音频/视频同步（AV同步）和更流畅的播放等好处。需要Android 5及以上版本。</string>
+    <string name="tunneled_video_playback_desc">注意：暂停可能无法正常工作！隧道化视频播放可带来诸多优势，例如更好的音视频同步（AV 同步）和更流畅的播放。要求 Android 5+</string>
     <string name="tunneled_video_playback">隧道模式视频播放（Android 5及以上版本）</string>
     <string name="master_volume">主音量</string>
     <string name="volume_limit">音量限制</string>
@@ -626,7 +626,7 @@
     <string name="disable_remote_history">使用遥控时禁用历史记录</string>
     <string name="keyboard_fix">防止确认键弹出键盘（G20s及其他型号）</string>
     <string name="nothing_found">未找到任何结果</string>
-    <string name="auto_frame_rate_desc">此项可以消除镜头快速移动场景（例如体育赛事直播）产生的抖动。</string>
+    <string name="auto_frame_rate_desc">此选项可消除相机快速移动场景（如体育赛事直播）中的抖动</string>
     <string name="channel_filter_hint">频道筛选</string>
     <string name="player_loop_shorts">短视频循环播放</string>
     <string name="player_quick_shorts_skip">使用左/右键跳过短视频</string>
@@ -649,7 +649,7 @@
     <string name="player_only_mode">如果视频在应用外打开则仅显示播放器</string>
     <string name="pinned_channel_rows">将置顶频道显示为一行</string>
     <string name="prefer_ipv4">首选IPv4 DNS</string>
-    <string name="prefer_ipv4_desc">可以修复应用完全无法运行的情况。\n注意：可能会导致应用卡顿和崩溃（尤其是在Android 8设备或Dune HD上）。</string>
+    <string name="prefer_ipv4_desc">可以解决应用完全无法工作的情况。\n注意：可能会导致卡顿和崩溃（特别是在 Android 8 设备或 Dune HD 上）</string>
     <string name="video_buffer_size_lowest">最低</string>
     <string name="video_buffer_size_highest">最高</string>
     <string name="recommended">推荐</string>
@@ -688,7 +688,7 @@
     <string name="my_videos">我的视频</string>
     <string name="player_audio_focus">音频聚焦（检测到其他播放器时暂停）</string>
     <string name="card_unlocalized_titles">未本地化的视频标题</string>
-    <string name="disable_network_error_fixing_desc">如果你正在使用VPN，可能需要启用此选项。</string>
+    <string name="disable_network_error_fixing_desc">如果您正在使用 VPN，可能需要启用此选项</string>
     <string name="applying_fix">请勿关闭播放器。正在应用修复程序……</string>
     <string name="auto_backup">自动备份（每天）</string>
     <string name="device_specific_backup">仅备份此设备</string>
@@ -699,7 +699,7 @@
     <string name="playlists_rows">将播放列表分区显示为行</string>
     <string name="add_to_subscriptions_group">添加至订阅群组或从中移除</string>
     <string name="disable_network_error_fixing">禁用自动网络错误修复</string>
-    <string name="player_global_focus_desc">此功能的影响：播放器按钮行之间导航时，哪个按钮会获得焦点。</string>
+    <string name="player_global_focus_desc">此功能影响在播放器按钮行之间导航时哪个播放器按钮将获得焦点</string>
     <string name="repeat_mode_reverse_list">倒序播放播放列表或频道视频</string>
     <string name="calm_msg">我们正在修复此问题。请不时检查更新。</string>
     <string name="dialog_block_channel">屏蔽频道</string>
@@ -741,8 +741,8 @@
     <string name="color_scheme_dark_blue_oled">深蓝（OLED）</string>
     <string name="player_unexpected_error">意外的播放错误</string>
     <string name="add_video_to_watch_later">添加到稍后观看</string>
-    <string name="app_backup_desc">注意：备份文件将以zip格式创建。</string>
-    <string name="app_restore_desc">注意：备份的zip压缩文件需手动复制到此文件夹，或在文件管理器中使用“打开方式”选项。</string>
+    <string name="app_backup_desc">注意：备份将以zip格式创建</string>
+    <string name="app_restore_desc">注意：备份的zip文件需要手动复制到此文件夹或在文件管理器中使用“打开方式”</string>
     <string name="remove_from_search_history">从搜索历史中移除</string>
     <string name="enable_conscrypt">启用Conscrypt</string>
     <string name="enable_conscrypt_desc">改进某些设备HTTPS、TLS和VPN的兼容性，但偶尔可能会导致播放问题或降低网络性能</string>
@@ -774,4 +774,20 @@
     <string name="playlist_name_hint">播放列表名称</string>
     <string name="player_return_youtube_dislike">踩数（Return YouTube Dislike）</string>
     <string name="header_live">直播</string>
+    <plurals name="hours">
+        <item quantity="zero">%s stunda</item>
+        <item quantity="one">%s giờ</item>
+        <item quantity="two">%s uri</item>
+        <item quantity="few">%s sata</item>
+        <item quantity="many">%s horas</item>
+        <item quantity="other">%s 小时</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="zero">%s sekunde</item>
+        <item quantity="one">%s giây</item>
+        <item quantity="two">%s sekundi</item>
+        <item quantity="few">%s sekunde</item>
+        <item quantity="many">%s segundos</item>
+        <item quantity="other">%s 秒</item>
+    </plurals>
 </resources>
