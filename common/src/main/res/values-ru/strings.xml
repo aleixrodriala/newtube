@@ -22,7 +22,7 @@
     <string name="video_max_quality">Авто (макс. качество)</string>
     <string name="audio_max_quality">Авто (макс. качество)</string>
     <string name="subtitles_disabled">Субтитры отключены</string>
-    <string name="auto_frame_rate">Auto Frame Rate</string>
+    <string name="auto_frame_rate">Автоматическая частота кадров</string>
     <string name="frame_rate_correction">Исправлять fps:\n%s</string>
     <string name="category_background_playback">Фоновое воспроизведение</string>
     <string name="not_implemented">Пока не готово</string>
@@ -458,7 +458,7 @@
     <string name="playlist_order_published_date_older_first">Дата публикации (сначала более старые)</string>
     <string name="playlist_order_popularity">По популярности</string>
     <string name="cant_do_this_for_foreign_playlist">Невозможно это сделать для чужого плейлиста</string>
-    <string name="owned_playlist_warning">Ошибка. Это действие применимо только для собственных плейлистов.</string>
+    <string name="owned_playlist_warning">Ошибка: это действие может быть применено только к собственным плейлистам</string>
     <string name="content_block_alt_server">Использовать альтернативный сервер</string>
     <string name="content_block_alt_server_desc">Включите эту опцию, если SponsorBlock отказывается работать по разным причинам.</string>
     <string name="unset_stream_reminder">Отключить напоминание о трансляции</string>
@@ -476,7 +476,7 @@
     <string name="player_ending_time">Закончится в %s</string>
     <string name="badge_new_content">НОВЫЙ КОНТЕНТ</string>
     <string name="badge_live">В ЭФИРЕ</string>
-    <string name="add_device_view_description">Чтобы привязать устройство, введите этот код в приложении YouTube на телефоне в разделе Настройки/Смотреть на ТВ\nПРИМЕЧАНИЕ. Работает только с клавиатурой Gboard.</string>
+    <string name="add_device_view_description">Чтобы привязать устройство, введите этот код в приложении YouTube на телефоне в разделе Настройки/Смотреть на ТВ\nПРИМЕЧАНИЕ. Работает только с клавиатурой Gboard!</string>
     <!-- END Moved strings -->
     <string name="skip_24_rate">Пропускать 24fps форматы (исправление для режима real cinema?)</string>
     <string name="skip_shorts">Пропускать Shorts</string>
@@ -569,9 +569,9 @@
     <string name="player_network_stack">Сетевой движок</string>
     <string name="cronet_desc">Cronet — это сетевой стек Chromium. Обычно быстрее других. Это может помочь с проблемами буферизации.</string>
     <string name="unlock_all_formats">Разблокировать все видео форматы</string>
-    <string name="unlock_all_formats_desc">Разблокировать форматы, которые, вероятно, не поддерживаются вашим устройством.</string>
+    <string name="unlock_all_formats_desc">На некоторых устройствах прошивка некорректно сообщает о неподдерживаемых форматах, даже если они поддерживаются.\n(например, 1080p смарт-телевизоры часто сообщают, что 4k не поддерживается).</string>
     <string name="okhttp_desc">Этот сетевой движок является самым медленным, но имеет хорошую стабильность.</string>
-    <string name="select_channel_section">Открывать соответствующий раздел при запуске приложения с каналов ATV.</string>
+    <string name="select_channel_section">Открывать соответствующий раздел при запуске приложения из каналов ATV</string>
     <string name="enable_voice_search_desc">Официальное приложение будет заменено так называемым мостом. Мост помогает передавать глобальные поисковые запросы в наше приложение.</string>
     <string name="enable_master_password">Включить мастер-пароль</string>
     <string name="enter_master_password">Введите мастер-пароль</string>
@@ -758,11 +758,11 @@
     <string name="diagnostic_log_send_desc">Для баг репортов. Включает видео и каналы которые вы открывали; пароли и токены удалены из лога</string>
     <string name="diagnostic_log_failed">Не удалось создать диагностический лог</string>
     <string name="signed_in_success">Вошли в аккаунт</string>
-    <string name="feedback_failed">Не удалось отправить запрос на YouTube. Попробуйте снова</string>
+    <string name="feedback_failed">Не удалось отправить это на YouTube. Попробуйте еще раз.</string>
     <string name="subscribed_to_channel_name">Вы подписались на %1$s</string>
     <string name="unsubscribed_from_channel_name">Вы отписались от %1$s</string>
-    <string name="subscribe_failed">Не удалось подписаться. Попробуйте снова</string>
-    <string name="unsubscribe_failed">Не удалось отписаться. Попробуйте снова</string>
+    <string name="subscribe_failed">Не удалось подписаться. Попробуйте еще раз.</string>
+    <string name="unsubscribe_failed">Не удалось отписаться. Попробуйте еще раз.</string>
     <string name="action_undo">Отменить</string>
     <string name="msg_player_no_connection_retry">Нету подключения. Повтор будет при повторном подключении, или нажмите \"Воспроизвести\" для повтора.</string>
     <string name="msg_player_no_connection_short">Нету подключения, повторяем попытку…</string>
@@ -779,4 +779,6 @@
     <string name="install_bridge">Установить мост ATV/Amazon</string>
     <string name="fix_empty_subs_and_channels">Починить пустые вкладки для \"Подписки\" и \"Каналы\"</string>
     <string name="diagnostic_log_subject">%1$s %2$s диагностический лог</string>
+    <string name="keep_finished_activities">Сохранять завершенные действия</string>
+    <string name="disable_channels_service">Отключить службу каналов</string>
 </resources>
