@@ -22,7 +22,7 @@
     <string name="playback_queue_category_title">Oynatma sırası</string>
     <string name="video_max_quality">Otomatik (en iyi kalite)</string>
     <string name="audio_max_quality">Otomatik (en iyi kalite)</string>
-    <string name="subtitles_disabled">Kapalı</string>
+    <string name="subtitles_disabled">Altyazılar kapalı</string>
     <string name="auto_frame_rate">Otomatik kare hızı</string>
     <string name="frame_rate_correction">Fps düzeltme:\n%s</string>
     <string name="category_background_playback">Arka planda oynatma</string>
@@ -43,7 +43,7 @@
     <string name="video_buffer_size_highest">En yüksek</string>
     <string name="update_changelog">Değişim günlüğü</string>
     <string name="install_update">Güncellemeyi yükle</string>
-    <string name="section_is_empty">Hata! Burada hiçbir şey yok.</string>
+    <string name="section_is_empty">Hata! Burada hiçbir şey yok</string>
     <string name="dialog_add_to_playlist">Oynatma listesine Ekle/Kaldır</string>
     <string name="msg_signed_users_only">Sadece oturum açmış kullanıcılar</string>
     <string name="msg_cant_load_content">İçerik yüklenemiyor.\n1) İzleme geçmişini açın.\n2) Cihazdaki tarih ve saati kontrol edin.\n3) Ağ bağlantısını kontrol edin.\n4) Vekil Sunucu ayarlarınızı kontrol edin.\n5) Hesabınızda oturum açmayı deneyin.\n6) Belki burada hiçbir şey yoktur.</string>
@@ -111,8 +111,8 @@
     <string name="you_wont_see_this_channel">Bu kanalı önerilenlerde görmeyeceksiniz</string>
     <string name="settings_search">Arama</string>
     <string name="dialog_search">Arama</string>
-    <string name="instant_voice_search">Sesli arama</string>
-    <string name="option_background_playback_behind">Arka planda oynat</string>
+    <string name="instant_voice_search">Anında sesli arama</string>
+    <string name="option_background_playback_behind">Arkada oynat</string>
     <string name="next_video_info_is_not_loaded_yet">Sonraki video bilgisi henüz yüklenmedi</string>
     <string name="card_multiline_title">Çok satırlı başlıklar</string>
     <string name="cards_style">Kart stili</string>
@@ -208,7 +208,7 @@
     <string name="msg_mode_switch_error">Görüntü modu değiştirilemiyor: \"%s\"</string>
     <string name="msg_player_error">Oynatıcı hatası oluştu %s. Oynatma yeniden başlatılıyor…</string>
     <string name="video_preset_disabled">Ön ayar olmadan</string>
-    <string name="video_preset_enabled">Bir sonraki videonun biçimi ön ayara göre ayarlanacaktır.</string>
+    <string name="video_preset_enabled">Bir sonraki videonun biçimi ön ayara göre ayarlanacak</string>
     <string name="player_sleep_timer">Uyku zamanlayıcısı</string>
     <string name="player_show_quality_info">Video kalite bilgisini göster</string>
     <string name="player_remember_each_speed">Her video hızını hatırla</string>
@@ -278,8 +278,8 @@
     <string name="sponsor_color_markers">İlerleme çubuğunda renkli işaretçiler</string>
     <string name="refresh_section">Bölümü yenile</string>
     <string name="option_disabled">Devre dışı</string>
-    <string name="live_now_row_name">Canlı</string>
-    <string name="run_in_background">Arka planda oynat</string>
+    <string name="live_now_row_name">Canlı yayınlar</string>
+    <string name="run_in_background">Arka planda oynatma</string>
     <string name="settings_remote_control">Uzaktan kontrol</string>
     <string name="background_service_started">Arka plan hizmeti başlatıldı</string>
     <string name="dialog_add_to">Ekle: %s</string>
@@ -305,10 +305,10 @@
     <string name="add_remove_from_recent_playlist">Son oynatma listesine Ekle/Kaldır</string>
     <string name="hide_settings_section">Ayarlar bölümünü gizle (tehlikeli!)</string>
     <string name="volume">Ses %s%%</string>
-    <string name="auto_frame_rate_sec">%s sn.</string>
+    <string name="auto_frame_rate_sec">%s san</string>
     <string name="audio_shift_sec">%s sn.</string>
-    <string name="ui_hide_timeout_sec">%s sn.</string>
-    <string name="screen_dimming_timeout_min">%s dk.</string>
+    <string name="ui_hide_timeout_sec">%s sn</string>
+    <string name="screen_dimming_timeout_min">%s dk</string>
     <string name="mark_all_channels_watched">Tüm kanalları izlendi olarak işaretle</string>
     <string name="move_section_up">Bölümü yukarı taşı</string>
     <string name="move_section_down">Bölümü aşağı taşı</string>
@@ -373,7 +373,7 @@
     <string name="proxy_test_urls">https://www.youtube.com\nhttps://www.google.com</string>
     <string name="proxy_test_cancelled">Test#%d: iptal edildi.</string>
     <string name="proxy_type_invalid">Vekil Sunucu türü ayarlı değil.</string>
-    <string name="proxy_host_invalid">Vekil Sunucu adı ayarlı değil</string>
+    <string name="proxy_host_invalid">Proxy sunucusu ayarlanmadı.</string>
     <string name="proxy_port_invalid">Hatalı vekil sunucu portu, &gt; 0 olmalı.</string>
     <string name="proxy_credentials_invalid">Hatalı kullanıcı adı ya da şifre.</string>
     <string name="proxy_test_aborted">Test durduruldu, lütfen önce vekil sunucu ayarlarını düzeltin.</string>
@@ -391,7 +391,7 @@
     <string name="rename_section">Bölümü yeniden adlandır</string>
     <string name="simple_edit_value_hint">Değer girin</string>
     <string name="seek_interval">Arama aralığı</string>
-    <string name="seek_interval_sec">%s sn.</string>
+    <string name="seek_interval_sec">%s san</string>
     <string name="subtitle_system">Sistem stili (Android ayarları &gt; Erişilebilirlik)</string>
     <string name="subtitle_scale">Altyazı ölçeği</string>
     <string name="audio_sync_fix_desc">Ses/video senkronize etmenin alternatif bir yolu. Eskimiş bir yöntem sayılır ama bazı durumlarda işe yarayabilir.</string>
@@ -408,7 +408,7 @@
     <string name="playback_notifications_fix">Oynatma bildirimlerini devre dışı bırak</string>
     <string name="amlogic_fix_desc">Amlogic tabanlı cihazlarda kare atlaması düzeltmesi.</string>
     <string name="amlogic_fix">Amlogic 1080p\@60fps düzeltmesi</string>
-    <string name="tunneled_video_playback_desc">Tünelli video oynatma, daha iyi ses/video senkronizasyonu (SV senk.) ve daha sorunsuz oynatma gibi avantajlar vaat ediyor. Android 5+ gerekli. NOT: Duraklatma düzgün çalışmayabilir!</string>
+    <string name="tunneled_video_playback_desc">NOT: Durdurma düzgün çalışmayabilir! Tünelli video oynatma, daha iyi ses/video senkronizasyonu (AV sync) ve daha akıcı oynatma gibi avantajlar vadeder. Android 5+ gerektirir</string>
     <string name="tunneled_video_playback">Tünelli video oynatma (Android 5+)</string>
     <string name="master_volume">Ana ses</string>
     <string name="volume_limit">Ses sınırı</string>
@@ -420,7 +420,7 @@
     <string name="action_like_unset">Beğen</string>
     <string name="action_dislike_unset">Beğenme</string>
     <string name="various_buttons">Ana pencerenin üst kısmındaki düğmeler</string>
-    <string name="not_compatible_with">Seçilen seçenek şunlarla uyumlu değil:</string>
+    <string name="not_compatible_with">Seçilen seçenek şununla uyumlu değil</string>
     <string name="subtitle_position">Altyazı alttan kaydırma</string>
     <string name="pressing_home">ANA EKRAN\'a basarak</string>
     <string name="pressing_home_back">ANA EKRAN\'a ya da GERİ\'ye basarak</string>
@@ -467,7 +467,7 @@
     <string name="content_block_alt_server_desc">SponsorBlock farklı nedenlerle çalışmayı reddediyorsa bu seçeneği etkinleştirebilirsiniz.</string>
     <string name="unset_stream_reminder">Canlı yayın hatırlatıcısını iptal et</string>
     <string name="set_stream_reminder">Canlı yayın hatırlatıcısını ayarla</string>
-    <string name="playback_starts_shortly">Canlı yayın başladığında otomatik olarak oynatılacaktır.</string>
+    <string name="playback_starts_shortly">Yayın hazır olduğunda oynatma otomatik olarak başlayacak</string>
     <string name="starting_stream">Canlı yayın başlatılıyor…</string>
     <string name="action_playlist_remove">Oynatma listesinden kaldır</string>
     <string name="signin_view_title">Kullanıcı Kodu yükleniyor…</string>
@@ -479,7 +479,7 @@
     <string name="player_ending_time">Bitiş saati: %s</string>
     <string name="badge_new_content">YENİ İÇERİK</string>
     <string name="badge_live">CANLI</string>
-    <string name="add_device_view_description">Cihazı bağlamak için bu kodu telefonunuzun YouTube uygulamasında Ayarlar/TV\'de İzle bölümüne girin.\nNot: Yalnızca Gboard klavye ile çalışır.</string>
+    <string name="add_device_view_description">Cihazı bağlamak için bu kodu telefonunuzun YouTube uygulamasında Ayarlar/TV\'de İzle bölümüne girin\nNOT: Bu yalnızca Gboard klavye ile çalışır!</string>
     <string name="playback_controls_repeat_pause">Tekrarla Duraklat</string>
     <string name="playback_controls_repeat_list">Tekrarla Liste</string>
     <string name="action_subscribe_off">Abone ol Kapalı</string>
@@ -516,7 +516,7 @@
     <string name="chat_left">Sol</string>
     <string name="chat_right">Sağ</string>
     <string name="card_real_thumbnails">Küçük resimleri videodan bir kareyle değiştir</string>
-    <string name="card_content">Küçük resimler nereden alınsın\?</string>
+    <string name="card_content">Kart küçük resimlerinin alınacağı yer</string>
     <string name="thumb_quality_default">Varsayılan</string>
     <string name="thumb_quality_start">Videonun başlangıcından</string>
     <string name="thumb_quality_middle">Videonun ortasından</string>
@@ -593,7 +593,7 @@
     <string name="volume_boost_warning">Sınırın üzerindeki herhangi bir ayar hoparlörlere zarar verebilir</string>
     <string name="play_video_incognito">Gizli oynat</string>
     <string name="play_from_start">Baştan oyna</string>
-    <string name="header_kids_home">Kids</string>
+    <string name="header_kids_home">Çocuk</string>
     <string name="player_section_playlist">Geçerli bölüm içeriklerini oynatma listesi olarak kullan</string>
     <string name="header_trending">Trendler</string>
     <string name="screensaver">Ekran koruyucu</string>
@@ -614,7 +614,7 @@
     <string name="amazon_frame_drop_fix">Kare bırakma düzeltmesi #2</string>
     <string name="amazon_frame_drop_fix_desc">Amazon Stick cihazları için tasarlanmıştır. Diğer cihazlarda da çalışabilir.</string>
     <string name="default_stack_desc">Dahili ağ motoru. Bu motoru belirli durumlarda daha iyi kararlılığa sahip olabilir.</string>
-    <string name="item_postion">Konum:</string>
+    <string name="item_postion">Şunun konumu</string>
     <string name="player_screen_off_dimming">Ekran kapatma karartma miktarı</string>
     <string name="screensaver_timout">Ekran koruyucu zaman aşımı</string>
     <string name="screensaver_dimming">Ekran koruyucu karartma miktarı</string>
@@ -674,7 +674,7 @@
     <string name="replace_thumbnails">Küçük resimleri değiştir</string>
     <string name="crowdsourced_thumbnails">Kitle kaynaklı küçük resimler</string>
     <string name="crowdsoursed_titles">Kitle kaynaklı başlıklar</string>
-    <string name="dearrow_not_submitted_thumbs">Gönderilmeyen küçük resimler nereden alınsın\?</string>
+    <string name="dearrow_not_submitted_thumbs">Küçük resim kaynağı (DeArrow gönderimi yoksa)</string>
     <string name="pitch_effect">Pitch efekti</string>
     <string name="fullscreen_mode">Tam ekran modu (sistem çubukları olmadan)</string>
     <string name="player_only_mode">Video uygulama dışında açılırsa yalnızca oynatıcıyı göster</string>
@@ -712,7 +712,7 @@
     <string name="you_liked">sen beğendin</string>
     <string name="premium_users_only">Premium users only. Fix for incomplete video format list</string>
     <string name="playback_buffering_fix">Playback buffering fix</string>
-    <string name="oculus_quest_fix">Oculus Quest fix</string>
+    <string name="oculus_quest_fix">Oculus Quest düzeltmesi</string>
     <string name="card_preview_muted">Sessiz video</string>
     <string name="card_preview_full">Sesli video</string>
     <string name="card_preview">Kart önizlemesi</string>
@@ -754,4 +754,32 @@
         <item quantity="one">%s saniye</item>
         <item quantity="other">%s saniye</item>
     </plurals>
+    <string name="msg_sign_in_to_save">Videoları oynatma listelerine kaydetmek için oturum açın</string>
+    <string name="diagnostic_log_send">Tanılama günlüğünü gönder</string>
+    <string name="feedback_failed">Bu YouTube\'a gönderilemedi. Tekrar deneyin.</string>
+    <string name="unsubscribe_failed">Abonelikten çıkılamadı. Tekrar deneyin.</string>
+    <string name="action_undo">Geri al</string>
+    <string name="msg_player_no_connection_short">Bağlantı yok — yeniden deneniyor…</string>
+    <string name="msg_quality_pin_fallback">%1$s başarısız oluyor — bu video için kalite Otomatik olarak ayarlandı</string>
+    <string name="header_live">Canlı</string>
+    <string name="header_downloads">İndirilenler</string>
+    <string name="dialog_download">İndir</string>
+    <string name="about_app">%1$s Hakkında</string>
+    <string name="about_source_code">Kaynak kodu</string>
+    <string name="diagnostic_log_send_desc">Hata raporları için. Açtığınız videoları ve kanalları içerir; şifreler ve oturum açma belirteçleri kaldırılır</string>
+    <string name="about_license">Lisans</string>
+    <string name="diagnostic_log_subject">%1$s %2$s tanılama günlüğü</string>
+    <string name="diagnostic_log_failed">Tanılama günlüğü oluşturulamadı</string>
+    <string name="signed_in_success">Oturum açıldı</string>
+    <string name="subscribed_to_channel_name">%1$s kanalına abone olundu</string>
+    <string name="unsubscribed_from_channel_name">%1$s kanal aboneliğinden çıkıldı</string>
+    <string name="subscribe_failed">Abone olunamadı. Tekrar deneyin.</string>
+    <string name="msg_player_no_connection_retry">Bağlantı yok. Çevrimiçi olduğunuzda tekrar denenecek veya yeniden denemek için oynat tuşuna dokunun.</string>
+    <string name="msg_player_no_connection_tap">Bağlantı yok — yeniden denemek için oynat tuşuna dokunun</string>
+    <string name="msg_audio_pin_fallback">Ses parçası başarısız oluyor — bu video için varsayılan ses kullanılıyor</string>
+    <string name="update_check_failed">Güncellemeler kontrol edilemedi. Daha sonra tekrar deneyin.</string>
+    <string name="playlist_name_hint">Oynatma listesi adı</string>
+    <string name="player_return_youtube_dislike">Beğenmeme sayıları (Return YouTube Dislike)</string>
+    <string name="install_bridge">ATV/Amazon köprüsünü yükle</string>
+    <string name="fix_empty_subs_and_channels">Boş Abonelikleri ve Kanalları Düzelt</string>
 </resources>
