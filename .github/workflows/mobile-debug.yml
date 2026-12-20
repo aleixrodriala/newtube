@@ -31,7 +31,8 @@ jobs:
           set -euo pipefail
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           (yes || true) | "$sdkmanager" --licenses > /dev/null
-          "$sdkmanager" "platforms;android-37" "build-tools;37.0.0" "ndk;21.0.6113669"
+          "$sdkmanager" --list_installed
+          "$sdkmanager" "ndk;21.0.6113669"
 
       - name: Build debug APKs
         run: ./gradlew --no-daemon :smarttubetv:assembleStmobileDebug
