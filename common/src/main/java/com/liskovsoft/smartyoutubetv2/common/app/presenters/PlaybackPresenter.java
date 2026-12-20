@@ -37,6 +37,18 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class PlaybackPresenter extends BasePresenter<PlaybackView> implements PlayerEventListener {
+    /** Optional app-level route for videos that must use a platform-owned player. */
+    public interface VideoOpenHandler {
+        boolean handles(Video video);
+        void open(Video video);
+    }
+
+    private static volatile VideoOpenHandler sVideoOpenHandler;
+
+    /** Installs the mobile app's embedded YouTube-player route; null restores the native route. */
+    public static void setVideoOpenHandler(VideoOpenHandler handler) {
+        sVideoOpenHandler = handler;
+    }
     private static final String TAG = PlaybackPresenter.class.getSimpleName();
     @SuppressLint("StaticFieldLeak")
     private static PlaybackPresenter sInstance;
@@ -124,6 +136,20 @@ public class PlaybackPresenter extends BasePresenter<PlaybackView> implements Pl
 
     public void openVideo(Video video) {
         if (video == null) {
+            return;
+        }
+
+        VideoOpenHandler openHandler = sVideoOpenHandler;
+        if (openHandler != null && openHandler.handles(video)) {
+            // Launch from the currently resumed Activity before finishing the old player, so the
+            // embedded screen remains in the same task and the Browse screen stays underneath.
+            openHandler.open(video);
+            // This is a new player implementation, not a media source for the current engine.
+            // Close any existing playback first so its foreground service cannot keep audio alive.
+            if (getView() != null) {
+                getView().finishReally();
+                setView(null);
+            }
             return;
         }
 
