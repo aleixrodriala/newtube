@@ -6,6 +6,7 @@ import android.app.Fragment;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.Lifecycle;
@@ -102,6 +103,22 @@ public class ViewManager {
         if (sForegroundActivity.get() == activity) {
             sForegroundActivity = new WeakReference<>(null);
         }
+    }
+
+    /** Launches a touch-only screen with the same task/foreground rules as a mapped view. */
+    public void startActivity(Class<? extends Activity> activityClass, Bundle extras) {
+        Activity foreground = sForegroundActivity.get();
+        Context launchContext = foreground != null && !foreground.isFinishing() ? foreground : mContext;
+        Intent intent = new Intent(launchContext, activityClass);
+        if (extras != null) {
+            intent.putExtras(extras);
+        }
+        if (launchContext == mContext) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        } else if (sReorderToFrontEnabled) {
+            intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+        }
+        safeStartActivity(launchContext, intent);
     }
 
     public void register(Class<?> viewClass, Class<? extends Activity> activityClass) {

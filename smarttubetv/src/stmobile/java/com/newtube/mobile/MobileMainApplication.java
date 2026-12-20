@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.Network;
+import android.os.Bundle;
 
 import com.liskovsoft.smartyoutubetv2.common.app.views.AddDeviceView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.AppDialogView;
@@ -35,6 +36,7 @@ import com.newtube.mobile.ui.common.FeedCache;
 import com.newtube.mobile.ui.common.ThemeMode;
 import com.newtube.mobile.ui.dialog.MobileAppDialogActivity;
 import com.newtube.mobile.ui.playback.MobilePlaybackActivity;
+import com.newtube.mobile.ui.playback.YouTubeEmbedActivity;
 import com.newtube.mobile.ui.playback.SystemPipBridge;
 import com.newtube.mobile.ui.search.MobileSearchActivity;
 import com.newtube.mobile.ui.settings.MobileSettingsActivity;
@@ -166,6 +168,23 @@ public class MobileMainApplication extends MainApplication {
         // Keep ALL existing TV init: Conscrypt, GlobalPreferences, multidex, the
         // global exception handler and every other View->Activity mapping.
         super.onCreate();
+
+        // Ordinary online videos use YouTube's official embedded player. Local downloads stay in
+        // the native player because the IFrame player cannot read NewTube's private media files.
+        PlaybackPresenter.setVideoOpenHandler(new PlaybackPresenter.VideoOpenHandler() {
+            @Override
+            public boolean handles(com.liskovsoft.smartyoutubetv2.common.app.models.data.Video video) {
+                return video != null && video.videoId != null && !video.isLocal();
+            }
+
+            @Override
+            public void open(com.liskovsoft.smartyoutubetv2.common.app.models.data.Video video) {
+                Bundle extras = new Bundle();
+                extras.putString(YouTubeEmbedActivity.EXTRA_VIDEO_ID, video.videoId);
+                ViewManager.instance(MobileMainApplication.this)
+                        .startActivity(YouTubeEmbedActivity.class, extras);
+            }
+        });
 
         // Release-visible launch milestones + the "first frame drawn" hook used below.
         LaunchMilestones.install(this);

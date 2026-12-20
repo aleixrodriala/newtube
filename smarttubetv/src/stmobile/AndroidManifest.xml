@@ -132,6 +132,16 @@
             android:screenOrientation="user"
             android:theme="@style/Theme.NewTube.Player" />
 
+        <!-- Official YouTube IFrame player used for online video playback. Background playback and
+             PiP are intentionally disabled; YouTube owns its ad/player behavior inside the WebView. -->
+        <activity
+            android:name="com.newtube.mobile.ui.playback.YouTubeEmbedActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
+            android:screenOrientation="unspecified"
+            android:theme="@style/Theme.NewTube.Player" />
+
         <!--
           Background-playback foreground service (Background Audio + PiP wave). Reuses the single
           ExoPlayer instance owned by MobilePlaybackActivity - it does NOT create a second player.
