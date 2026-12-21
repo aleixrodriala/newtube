@@ -189,9 +189,9 @@
     <string name="mobile_settings_mini_style_compact">Compact card</string>
     <string name="mobile_settings_mini_style_compact_desc">Floating video with play, pause, and close</string>
     <string name="mobile_settings_mini_style_controls">Card with seek controls</string>
-    <string name="mobile_settings_mini_style_controls_desc">Floating video with skip back and forward 10 seconds</string>
+    <string name="mobile_settings_mini_style_controls_desc">Floating video with skip back and forward 10 seconds (also in system PiP)</string>
     <string name="mobile_settings_mini_style_bar">Docked bar</string>
-    <string name="mobile_settings_mini_style_bar_desc">Full-width bar with title, channel, and seek controls</string>
+    <string name="mobile_settings_mini_style_bar_desc">Full-width bar with title, channel, and seek controls (also in system PiP)</string>
     <string name="mobile_settings_mini_position">Position</string>
     <string name="mobile_settings_mini_pos_bottom_end">Bottom right</string>
     <string name="mobile_settings_mini_pos_bottom_start">Bottom left</string>

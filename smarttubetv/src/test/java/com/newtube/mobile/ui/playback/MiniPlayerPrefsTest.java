@@ -92,4 +92,14 @@ public class MiniPlayerPrefsTest {
         assertEquals(MiniPlayerPrefs.SIZE_LARGE, MiniPlayerPrefs.sizePresetFor(MiniPlayerPrefs.WIDTH_LARGE_DP));
         assertEquals(MiniPlayerPrefs.SIZE_CUSTOM, MiniPlayerPrefs.sizePresetFor(205));
     }
+
+    @Test
+    public void shouldShowPipSeekActions_requiresSeekStyleAndThreeSlots() {
+        assertFalse(MiniPlayerPrefs.shouldShowPipSeekActions(MiniPlayerPrefs.STYLE_COMPACT, 3));
+        assertTrue(MiniPlayerPrefs.shouldShowPipSeekActions(MiniPlayerPrefs.STYLE_CONTROLS, 3));
+        assertTrue(MiniPlayerPrefs.shouldShowPipSeekActions(MiniPlayerPrefs.STYLE_BAR, 3));
+        assertTrue(MiniPlayerPrefs.shouldShowPipSeekActions(MiniPlayerPrefs.STYLE_CONTROLS, 5));
+        assertFalse(MiniPlayerPrefs.shouldShowPipSeekActions(MiniPlayerPrefs.STYLE_CONTROLS, 2));
+        assertFalse(MiniPlayerPrefs.shouldShowPipSeekActions(MiniPlayerPrefs.STYLE_BAR, 1));
+    }
 }

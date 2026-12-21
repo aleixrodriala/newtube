@@ -429,9 +429,13 @@ public class MobilePlaybackActivity extends MobileActivity
     private MobilePlaybackService mPlaybackService;
     private boolean mServiceBound;
 
-    // Picture-in-Picture play/pause RemoteAction wiring.
+    // Picture-in-Picture RemoteAction wiring.
     private static final String ACTION_PIP_TOGGLE = "com.newtube.mobile.action.PIP_TOGGLE";
+    private static final String ACTION_PIP_SEEK_BACK = "com.newtube.mobile.action.PIP_SEEK_BACK";
+    private static final String ACTION_PIP_SEEK_FORWARD = "com.newtube.mobile.action.PIP_SEEK_FORWARD";
     private static final int PIP_REQUEST_TOGGLE = 700;
+    private static final int PIP_REQUEST_SEEK_BACK = 701;
+    private static final int PIP_REQUEST_SEEK_FORWARD = 702;
     /** Sentinel for {@link #mPrePipOrientation}: no orientation was captured. */
     private static final int ORIENTATION_NONE = Integer.MIN_VALUE;
     private BroadcastReceiver mPipReceiver;
@@ -2638,7 +2642,19 @@ public class MobilePlaybackActivity extends MobileActivity
             }
         }
 
-        builder.setActions(java.util.Collections.singletonList(buildPlayPauseAction()));
+        builder.setActions(buildPipActions());
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Video video = getVideo();
+            if (video != null) {
+                if (video.getTitle() != null && !video.getTitle().isEmpty()) {
+                    builder.setTitle(video.getTitle());
+                }
+                if (video.getAuthor() != null && !video.getAuthor().isEmpty()) {
+                    builder.setSubtitle(video.getAuthor());
+                }
+            }
+        }
 
         // Android 12+ gesture navigation does NOT deliver onUserLeaveHint in time for the home
         // gesture, so the manual enterPipMode() path never fires there (observed on the emulator:
@@ -2707,6 +2723,56 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
+    private java.util.List<RemoteAction> buildPipActions() {
+        RemoteAction playPause = buildPlayPauseAction();
+        String style = MiniPlayerPrefs.getStyle(this);
+        if (!MiniPlayerPrefs.shouldShowPipSeekActions(style, getMaxNumPictureInPictureActions())) {
+            return java.util.Collections.singletonList(playPause);
+        }
+        java.util.List<RemoteAction> actions = new java.util.ArrayList<>(3);
+        actions.add(buildSeekAction(
+                PIP_REQUEST_SEEK_BACK,
+                ACTION_PIP_SEEK_BACK,
+                R.drawable.ic_player_replay_10,
+                R.string.mobile_mini_seek_back));
+        actions.add(playPause);
+        actions.add(buildSeekAction(
+                PIP_REQUEST_SEEK_FORWARD,
+                ACTION_PIP_SEEK_FORWARD,
+                R.drawable.ic_player_forward_10,
+                R.string.mobile_mini_seek_forward));
+        return actions;
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private RemoteAction buildSeekAction(int requestCode, String action, int iconRes, int labelRes) {
+        int piFlags = PendingIntent.FLAG_UPDATE_CURRENT
+                | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0);
+
+        PendingIntent intent = PendingIntent.getBroadcast(
+                this,
+                requestCode,
+                new Intent(action).setPackage(getPackageName()),
+                piFlags);
+
+        Icon icon = Icon.createWithResource(this, iconRes);
+        String label = getString(labelRes);
+        return new RemoteAction(icon, label, label, intent);
+    }
+
+    private void seekPipBy(long deltaMs) {
+        if (mExoPlayerController == null) {
+            return;
+        }
+        long target = MiniPlayerPrefs.seekTargetMs(getPositionMs(), getDurationMs(), deltaMs);
+        if (mIsEnded && deltaMs < 0L) {
+            mIsEnded = false;
+        }
+        mExoPlayerController.setPositionMs(target);
+        updatePipActions();
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
     private RemoteAction buildPlayPauseAction() {
         boolean playing = mExoPlayerController != null && mExoPlayerController.getPlayWhenReady() && !mIsEnded;
 
@@ -2765,16 +2831,29 @@ public class MobilePlaybackActivity extends MobileActivity
         mPipReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
-                if (intent != null && ACTION_PIP_TOGGLE.equals(intent.getAction())) {
+                if (intent == null) {
+                    return;
+                }
+                String action = intent.getAction();
+                if (ACTION_PIP_TOGGLE.equals(action)) {
                     togglePlayPause();
                     updatePipActions();
+                } else if (ACTION_PIP_SEEK_BACK.equals(action)) {
+                    seekPipBy(-MiniPlayerPrefs.SEEK_STEP_MS);
+                } else if (ACTION_PIP_SEEK_FORWARD.equals(action)) {
+                    seekPipBy(MiniPlayerPrefs.SEEK_STEP_MS);
                 }
             }
         };
 
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(ACTION_PIP_TOGGLE);
+        filter.addAction(ACTION_PIP_SEEK_BACK);
+        filter.addAction(ACTION_PIP_SEEK_FORWARD);
+
         // Internal-only broadcast; must be flagged not-exported on API 34+.
         ContextCompat.registerReceiver(this, mPipReceiver,
-                new IntentFilter(ACTION_PIP_TOGGLE), ContextCompat.RECEIVER_NOT_EXPORTED);
+                filter, ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     private void unregisterPipReceiver() {

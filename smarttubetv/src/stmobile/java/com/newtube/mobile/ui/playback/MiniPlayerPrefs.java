@@ -112,6 +112,11 @@ public final class MiniPlayerPrefs {
         return STYLE_CONTROLS.equals(style) || STYLE_BAR.equals(style);
     }
 
+    /** True when system PiP should include seek back/forward alongside play/pause. */
+    public static boolean shouldShowPipSeekActions(@Nullable String style, int maxActions) {
+        return hasSeekControls(style) && maxActions >= 3;
+    }
+
     /** Clamp card width to safe bounds and to the available container width. */
     public static int clampWidthDp(int widthDp, int maxAvailableDp) {
         int upper = Math.max(MIN_WIDTH_DP, Math.min(MAX_WIDTH_DP, maxAvailableDp));
