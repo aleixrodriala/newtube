@@ -183,8 +183,8 @@ public class MobileBrowseActivity extends MobileActivity
     private FrameLayout mMiniPlayerFrame;
     private ImageView mMiniFreeze;
     private TextureView mMiniTexture;
-    private ImageButton mMiniPlayPause;
     private ProgressBar mMiniProgress;
+    private com.newtube.mobile.ui.playback.MiniPlayerStyleHelper mMiniStyleHelper;
     /** 500ms UI ticker while the bar is visible: progress line, play/pause icon, liveness check. */
     private final Runnable mMiniPlayerTick = this::onMiniPlayerTick;
     /**
@@ -317,7 +317,6 @@ public class MobileBrowseActivity extends MobileActivity
         mMiniPlayerBar = findViewById(R.id.mobile_mini_player);
         mMiniPlayerFrame = findViewById(R.id.mobile_mini_player_frame);
         mMiniFreeze = findViewById(R.id.mobile_mini_freeze);
-        mMiniPlayPause = findViewById(R.id.mobile_mini_play_pause);
         mMiniProgress = findViewById(R.id.mobile_mini_progress);
         setupMiniPlayerBar();
         // NEWTUBE(mini-inset): the last card can scroll clear of the docked mini-player.
@@ -390,22 +389,42 @@ public class MobileBrowseActivity extends MobileActivity
         // the card for the whole activity-switch latency.
         View.OnClickListener expand = v -> {
             if (!mMiniClosing && MiniPlayerBridge.isActive()) { // not while a closed card leaves
+                publishMiniBounds();
                 MiniPlayerBridge.expand(this);
             }
         };
         mMiniPlayerBar.setOnClickListener(expand);
         mMiniPlayerFrame.setOnClickListener(expand);
 
-        mMiniPlayPause.setOnClickListener(v -> {
-            ExoPlayer player = MiniPlayerBridge.getPlayer();
-            if (player != null) {
-                player.setPlayWhenReady(!player.getPlayWhenReady());
-                updateMiniPlayPauseIcon(player);
-            }
-        });
+        int topOffsetPx = getResources().getDimensionPixelSize(R.dimen.mobile_title_bar_height);
+        mMiniStyleHelper = new com.newtube.mobile.ui.playback.MiniPlayerStyleHelper(
+                mMiniPlayerBar,
+                topOffsetPx,
+                0,
+                R.id.mobile_bottom_nav,
+                new com.newtube.mobile.ui.playback.MiniPlayerStyleHelper.Callbacks() {
+                    @Override
+                    public boolean canInteract() {
+                        return !mMiniClosing && MiniPlayerBridge.isActive();
+                    }
 
-        findViewById(R.id.mobile_mini_close).setOnClickListener(v -> closeMiniPlayer());
-        // NEWTUBE(motion): or swipe the card away sideways.
+                    @Override
+                    public void onClose() {
+                        closeMiniPlayer();
+                    }
+
+                    @Override
+                    public void onBoundsChanged() {
+                        publishMiniBounds();
+                    }
+
+                    @Override
+                    public void onPlayPauseUpdated(ExoPlayer player) {
+                        updateMiniPlayPauseIcon(player);
+                    }
+                });
+
+        // NEWTUBE(motion): swipe the card away sideways, hold to move to a corner, or pinch to resize.
         mMiniSwipe = com.newtube.mobile.ui.playback.MiniCardSwipe.attach(mMiniPlayerBar,
                 new com.newtube.mobile.ui.playback.MiniCardSwipe.Callback() {
                     @Override
@@ -417,7 +436,19 @@ public class MobileBrowseActivity extends MobileActivity
                     public void onSwipedAway(float toTranslationX, long durationMs) {
                         closeMiniPlayer(toTranslationX, durationMs);
                     }
-                }, mMiniPlayerFrame, mMiniPlayerBar);
+                });
+        mMiniStyleHelper.attachGestures(mMiniSwipe, mMiniPlayerFrame, mMiniPlayerBar);
+    }
+
+    private void publishMiniBounds() {
+        if (mMiniPlayerBar == null || mMiniPlayerBar.getVisibility() != View.VISIBLE
+                || mMiniPlayerBar.getWidth() <= 0 || mMiniPlayerBar.getHeight() <= 0) {
+            return;
+        }
+        int[] location = new int[2];
+        mMiniPlayerBar.getLocationOnScreen(location);
+        MiniPlayerBridge.setMiniBounds(new android.graphics.Rect(location[0], location[1],
+                location[0] + mMiniPlayerBar.getWidth(), location[1] + mMiniPlayerBar.getHeight()));
     }
 
     /**
@@ -505,13 +536,17 @@ public class MobileBrowseActivity extends MobileActivity
         MiniPlayerBridge.fitToVideo(mMiniPlayerFrame); // NEWTUBE(issue #9): letterbox, never stretch
         attachMiniTexture();
         stopMiniSwipe();
+        mMiniStyleHelper.applyStyle();
+        mMiniStyleHelper.updateMetadata(MiniPlayerBridge.getVideo());
         mMiniPlayerBar.animate().cancel(); // a closing card (closeMiniPlayer) comes back whole
         mMiniPlayerBar.setAlpha(1f);
         mMiniPlayerBar.setScaleX(1f);
         mMiniPlayerBar.setScaleY(1f);
         mMiniPlayerBar.setTranslationX(0f);
+        mMiniPlayerBar.setTranslationY(0f);
         mMiniPlayerBar.setVisibility(View.VISIBLE);
         updateMiniPlayPauseIcon(player);
+        mMiniPlayerBar.post(this::publishMiniBounds);
 
         Utils.removeCallbacks(mMiniPlayerTick);
         Utils.postDelayed(mMiniPlayerTick, MINI_TICK_MS);
@@ -526,6 +561,11 @@ public class MobileBrowseActivity extends MobileActivity
     public int getMiniCardBottomOffsetPx() {
         // The card floats above the 56dp Material bottom-nav row (see activity_mobile_browse.xml).
         return Math.round(56 * getResources().getDisplayMetrics().density);
+    }
+
+    @Override
+    public int getMiniCardTopOffsetPx() {
+        return getResources().getDimensionPixelSize(R.dimen.mobile_title_bar_height);
     }
 
     /**
@@ -690,7 +730,9 @@ public class MobileBrowseActivity extends MobileActivity
 
     /** NEWTUBE(haptics): see MiniCardSwipe#stop - before this host moves the card itself. */
     private void stopMiniSwipe() {
-        if (mMiniSwipe != null) {
+        if (mMiniStyleHelper != null) {
+            mMiniStyleHelper.stopGestures();
+        } else if (mMiniSwipe != null) {
             mMiniSwipe.stop();
         }
     }
@@ -708,27 +750,20 @@ public class MobileBrowseActivity extends MobileActivity
         mMiniPlayerBar.setScaleX(1f);
         mMiniPlayerBar.setScaleY(1f);
         mMiniPlayerBar.setTranslationX(0f);
+        mMiniPlayerBar.setTranslationY(0f);
         mMiniButtonsFadePending = false;
         setMiniButtonsAlpha(1f);
     }
 
     private void setMiniButtonsAlpha(float alpha) {
-        View close = findViewById(R.id.mobile_mini_close);
-        for (View view : new View[] {mMiniPlayPause, close, mMiniProgress}) {
-            if (view != null) {
-                view.animate().cancel();
-                view.setAlpha(alpha);
-            }
+        if (mMiniStyleHelper != null) {
+            mMiniStyleHelper.setControlsAlpha(alpha);
         }
     }
 
     private void fadeInMiniButtons() {
-        View close = findViewById(R.id.mobile_mini_close);
-        for (View view : new View[] {mMiniPlayPause, close, mMiniProgress}) {
-            if (view != null) {
-                view.animate().alpha(1f).setDuration(Motion.FADE_IN_MS)
-                        .setInterpolator(Motion.STANDARD).start();
-            }
+        if (mMiniStyleHelper != null) {
+            mMiniStyleHelper.fadeInControls(Motion.FADE_IN_MS);
         }
     }
 
@@ -747,6 +782,7 @@ public class MobileBrowseActivity extends MobileActivity
             mMiniProgress.setProgress((int) (player.getCurrentPosition() * 1000 / duration));
         }
         updateMiniPlayPauseIcon(player);
+        mMiniStyleHelper.updateMetadata(MiniPlayerBridge.getVideo());
         MiniPlayerBridge.fitToVideo(mMiniPlayerFrame); // an autoplayed next video may have another shape
         Utils.postDelayed(mMiniPlayerTick, MINI_TICK_MS);
     }
@@ -755,7 +791,7 @@ public class MobileBrowseActivity extends MobileActivity
         boolean playing = player.getPlayWhenReady()
                 && player.getPlaybackState() != Player.STATE_ENDED
                 && player.getPlaybackState() != Player.STATE_IDLE;
-        mMiniPlayPause.setImageResource(playing ? R.drawable.ic_player_pause : R.drawable.ic_player_play);
+        mMiniStyleHelper.updatePlayPauseIcons(playing);
         // SCREEN-ON (#50): the docked card is a visible video; this window holds the screen while it
         // plays (the stopped player Activity no longer does) and lets go when it pauses.
         watchMiniScreenOn(player);

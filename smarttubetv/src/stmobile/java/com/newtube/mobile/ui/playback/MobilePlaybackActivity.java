@@ -5750,25 +5750,49 @@ public class MobilePlaybackActivity extends MobileActivity
     /** Compute the video transform (pivot 0,0) that maps the video area onto the mini card. */
     private void computeMorphTarget() {
         float density = getResources().getDisplayMetrics().density;
-        float cardW = MINI_CARD_WIDTH_DP * density;
-        float margin = 12 * density;
+        String style = MiniPlayerPrefs.getStyle(this);
+        String position = MiniPlayerPrefs.getPosition(this);
+        boolean isBar = MiniPlayerPrefs.isBar(style);
+        boolean isTop = MiniPlayerPrefs.isTop(position);
+        boolean isStart = MiniPlayerPrefs.isStart(position);
+
+        float margin = MiniPlayerPrefs.MARGIN_DP * density;
+        MiniPlayerBridge.MiniHost host = MiniPlayerBridge.getMiniHost();
         // Card bottom offset comes from the DESTINATION host: Browse's card floats above its
         // 56dp bottom-nav row, Search/Channel overlay cards sit flush at the content bottom.
         // Both containers already exclude the gesture inset in portrait, so no inset term here.
-        MiniPlayerBridge.MiniHost host = MiniPlayerBridge.getMiniHost();
         float bottomNav = host != null ? host.getMiniCardBottomOffsetPx() : 56 * density;
+        float topOffset = host != null ? host.getMiniCardTopOffsetPx() : 0f;
 
         Rect video = new Rect();
         video.set(0, 0, mVideoArea.getWidth(), mVideoArea.getHeight());
         mContainer.offsetDescendantRectToMyCoords(mVideoArea, video);
 
-        float scale = video.width() > 0 ? cardW / video.width() : 0.44f;
-        float cardH = video.height() * scale; // 16:9 video -> ~the card's 102dp
-        float targetX = mContainer.getWidth() - margin - cardW;
-        float targetY = mContainer.getHeight() - bottomNav - margin - cardH;
+        float cardW;
+        float cardH;
+        float targetX;
+        float targetY;
+        if (isBar) {
+            float barMarginH = MiniPlayerPrefs.BAR_MARGIN_H_DP * density;
+            cardW = 120f * density;
+            cardH = MiniPlayerPrefs.BAR_HEIGHT_DP * density;
+            targetX = barMarginH;
+            targetY = isTop
+                    ? topOffset + margin
+                    : mContainer.getHeight() - bottomNav - margin - cardH;
+        } else {
+            int maxAvailableDp = Math.round(mContainer.getWidth() / density) - (MiniPlayerPrefs.MARGIN_DP * 2);
+            int widthDp = MiniPlayerPrefs.clampWidthDp(MiniPlayerPrefs.getWidthDp(this), maxAvailableDp);
+            cardW = widthDp * density;
+            cardH = MiniPlayerPrefs.cardHeightDp(widthDp) * density;
+            targetX = isStart ? margin : mContainer.getWidth() - margin - cardW;
+            targetY = isTop
+                    ? topOffset + margin
+                    : mContainer.getHeight() - bottomNav - margin - cardH;
+        }
 
-        mMorphScaleX = scale;
-        mMorphScaleY = scale;
+        mMorphScaleX = video.width() > 0 ? cardW / video.width() : 0.44f;
+        mMorphScaleY = video.height() > 0 ? cardH / video.height() : mMorphScaleX;
         // mVideoArea's translation is expressed in its parent's (unscaled) coordinates. With a
         // top-left pivot its rendered origin is layoutOrigin + translation, independent of scale.
         mMorphTx = targetX - video.left;

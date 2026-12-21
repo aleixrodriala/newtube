@@ -30,6 +30,7 @@ import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 import com.newtube.mobile.player.SabrSourcePreference;
+import com.newtube.mobile.ui.playback.MiniPlayerPrefs;
 import com.newtube.mobile.ui.playback.PlayerGesturePrefs;
 import com.newtube.mobile.ui.common.MobileSnackbar;
 
@@ -159,6 +160,29 @@ final class PlayerPages {
                 () -> PlayerGesturePrefs.isSeekSwipeOn(context),
                 on -> PlayerGesturePrefs.setSeekSwipeOn(context, on)));
 
+        // NEWTUBE(mini-player-styles): in-app mini-player layout, corner/edge dock, and size.
+        rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_mini_player)));
+        rows.add(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_mini_style))
+                .option(context.getString(R.string.mobile_settings_mini_style_compact),
+                        context.getString(R.string.mobile_settings_mini_style_compact_desc),
+                        MiniPlayerPrefs.STYLE_COMPACT)
+                .option(context.getString(R.string.mobile_settings_mini_style_controls),
+                        context.getString(R.string.mobile_settings_mini_style_controls_desc),
+                        MiniPlayerPrefs.STYLE_CONTROLS)
+                .option(context.getString(R.string.mobile_settings_mini_style_bar),
+                        context.getString(R.string.mobile_settings_mini_style_bar_desc),
+                        MiniPlayerPrefs.STYLE_BAR)
+                .bind(() -> MiniPlayerPrefs.getStyle(context),
+                        style -> MiniPlayerPrefs.setStyle(context, style)));
+        rows.add(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_mini_position))
+                .option(context.getString(R.string.mobile_settings_mini_pos_bottom_end), MiniPlayerPrefs.POS_BOTTOM_END)
+                .option(context.getString(R.string.mobile_settings_mini_pos_bottom_start), MiniPlayerPrefs.POS_BOTTOM_START)
+                .option(context.getString(R.string.mobile_settings_mini_pos_top_end), MiniPlayerPrefs.POS_TOP_END)
+                .option(context.getString(R.string.mobile_settings_mini_pos_top_start), MiniPlayerPrefs.POS_TOP_START)
+                .bind(() -> MiniPlayerPrefs.getPosition(context),
+                        pos -> MiniPlayerPrefs.setPosition(context, pos)));
+        rows.add(miniPlayerSize(context));
+
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_watch_page)));
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_hide_related),
                 context.getString(R.string.mobile_settings_hide_related_summary),
@@ -178,6 +202,21 @@ final class PlayerPages {
     private static final int SPEED_PER_VIDEO = 1;
     private static final int SPEED_ALL = 2;
     private static final int SPEED_NONE = 3;
+
+    private static SettingsRow miniPlayerSize(Context context) {
+        int currentWidth = MiniPlayerPrefs.getWidthDp(context);
+        int preset = MiniPlayerPrefs.sizePresetFor(currentWidth);
+        SettingsRow.Choice<Integer> choice = SettingsRow.choice(context.getString(R.string.mobile_settings_mini_size));
+        choice.option(context.getString(R.string.mobile_settings_mini_size_small), MiniPlayerPrefs.WIDTH_SMALL_DP);
+        choice.option(context.getString(R.string.mobile_settings_mini_size_medium), MiniPlayerPrefs.WIDTH_MEDIUM_DP);
+        choice.option(context.getString(R.string.mobile_settings_mini_size_large), MiniPlayerPrefs.WIDTH_LARGE_DP);
+        if (preset == MiniPlayerPrefs.SIZE_CUSTOM) {
+            choice.option(context.getString(R.string.mobile_settings_mini_size_custom, currentWidth), currentWidth);
+        }
+        return choice.bind(() -> MiniPlayerPrefs.getWidthDp(context),
+                        widthDp -> MiniPlayerPrefs.setWidthDp(context, widthDp))
+                .enabledWhen(() -> !MiniPlayerPrefs.isBar(MiniPlayerPrefs.getStyle(context)));
+    }
 
     /**
      * Pauses playback this long after the player opened (the TV's "no key pressed" half has no

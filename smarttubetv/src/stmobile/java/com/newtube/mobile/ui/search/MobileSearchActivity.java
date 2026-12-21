@@ -658,6 +658,11 @@ public class MobileSearchActivity extends MobileActivity
         return 0;
     }
 
+    @Override
+    public int getMiniCardTopOffsetPx() {
+        return getResources().getDimensionPixelSize(R.dimen.mobile_title_bar_height);
+    }
+
     // NOTE: back normally flows OnBackPressedDispatcher -> MobileActivity.finish() ->
     // finishReally() below, which is the single place SearchPresenter.onFinish() is invoked.
     // (Previously it was also called here on back, so onFinish() ran twice per back press.)

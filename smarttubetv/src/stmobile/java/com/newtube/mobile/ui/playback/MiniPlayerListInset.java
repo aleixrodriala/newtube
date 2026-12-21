@@ -53,7 +53,8 @@ public final class MiniPlayerListInset implements ViewTreeObserver.OnGlobalLayou
     }
 
     private int requiredExtra() {
-        if (mCard.getVisibility() != View.VISIBLE || mCard.getHeight() <= 0) {
+        if (mCard.getVisibility() != View.VISIBLE || mCard.getHeight() <= 0
+                || !MiniPlayerStyleHelper.isDockedAtBottom(mCard)) {
             return 0;
         }
         int margin = 0;

@@ -274,6 +274,8 @@
     <string name="mobile_card_go_to_channel">Go to channel %1$s</string>
     <string name="mobile_comment_likes">%1$s likes</string>
     <string name="mobile_mini_close">Close player</string>
+    <string name="mobile_mini_seek_back">Seek back 10 seconds</string>
+    <string name="mobile_mini_seek_forward">Seek forward 10 seconds</string>
 
     <!-- First-run session warmup (SessionWarmup): shown under the player spinner while the
          one-time YouTube session setup is still running on a fresh install. -->

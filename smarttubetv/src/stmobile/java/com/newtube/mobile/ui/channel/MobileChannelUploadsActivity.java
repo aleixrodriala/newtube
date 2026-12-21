@@ -551,6 +551,11 @@ public class MobileChannelUploadsActivity extends MobileActivity
         return 0;
     }
 
+    @Override
+    public int getMiniCardTopOffsetPx() {
+        return getResources().getDimensionPixelSize(R.dimen.mobile_title_bar_height);
+    }
+
     private void handleBack() {
         if (mPresenter != null && mPresenter.getView() == this) {
             mPresenter.onFinish();

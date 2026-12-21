@@ -482,6 +482,11 @@ public class MobileChannelActivity extends MobileActivity
     }
 
     @Override
+    public int getMiniCardTopOffsetPx() {
+        return getResources().getDimensionPixelSize(R.dimen.mobile_title_bar_height);
+    }
+
+    @Override
     protected void onPause() {
         // NEWTUBE(motion): a docked card stays up frozen until the player covers it.
         if (mMiniPlayer != null) {
