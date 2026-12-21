@@ -429,9 +429,13 @@ public class MobilePlaybackActivity extends MobileActivity
     private MobilePlaybackService mPlaybackService;
     private boolean mServiceBound;
 
-    // Picture-in-Picture play/pause RemoteAction wiring.
+    // Picture-in-Picture RemoteAction wiring.
     private static final String ACTION_PIP_TOGGLE = "com.newtube.mobile.action.PIP_TOGGLE";
+    private static final String ACTION_PIP_SEEK_BACK = "com.newtube.mobile.action.PIP_SEEK_BACK";
+    private static final String ACTION_PIP_SEEK_FORWARD = "com.newtube.mobile.action.PIP_SEEK_FORWARD";
     private static final int PIP_REQUEST_TOGGLE = 700;
+    private static final int PIP_REQUEST_SEEK_BACK = 701;
+    private static final int PIP_REQUEST_SEEK_FORWARD = 702;
     /** Sentinel for {@link #mPrePipOrientation}: no orientation was captured. */
     private static final int ORIENTATION_NONE = Integer.MIN_VALUE;
     private BroadcastReceiver mPipReceiver;
@@ -2638,7 +2642,19 @@ public class MobilePlaybackActivity extends MobileActivity
             }
         }
 
-        builder.setActions(java.util.Collections.singletonList(buildPlayPauseAction()));
+        builder.setActions(buildPipActions());
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            Video video = getVideo();
+            if (video != null) {
+                if (video.getTitle() != null && !video.getTitle().isEmpty()) {
+                    builder.setTitle(video.getTitle());
+                }
+                if (video.getAuthor() != null && !video.getAuthor().isEmpty()) {
+                    builder.setSubtitle(video.getAuthor());
+                }
+            }
+        }
 
         // Android 12+ gesture navigation does NOT deliver onUserLeaveHint in time for the home
         // gesture, so the manual enterPipMode() path never fires there (observed on the emulator:
@@ -2707,6 +2723,56 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
+    private java.util.List<RemoteAction> buildPipActions() {
+        RemoteAction playPause = buildPlayPauseAction();
+        String style = MiniPlayerPrefs.getStyle(this);
+        if (!MiniPlayerPrefs.shouldShowPipSeekActions(style, getMaxNumPictureInPictureActions())) {
+            return java.util.Collections.singletonList(playPause);
+        }
+        java.util.List<RemoteAction> actions = new java.util.ArrayList<>(3);
+        actions.add(buildSeekAction(
+                PIP_REQUEST_SEEK_BACK,
+                ACTION_PIP_SEEK_BACK,
+                R.drawable.ic_player_replay_10,
+                R.string.mobile_mini_seek_back));
+        actions.add(playPause);
+        actions.add(buildSeekAction(
+                PIP_REQUEST_SEEK_FORWARD,
+                ACTION_PIP_SEEK_FORWARD,
+                R.drawable.ic_player_forward_10,
+                R.string.mobile_mini_seek_forward));
+        return actions;
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private RemoteAction buildSeekAction(int requestCode, String action, int iconRes, int labelRes) {
+        int piFlags = PendingIntent.FLAG_UPDATE_CURRENT
+                | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0);
+
+        PendingIntent intent = PendingIntent.getBroadcast(
+                this,
+                requestCode,
+                new Intent(action).setPackage(getPackageName()),
+                piFlags);
+
+        Icon icon = Icon.createWithResource(this, iconRes);
+        String label = getString(labelRes);
+        return new RemoteAction(icon, label, label, intent);
+    }
+
+    private void seekPipBy(long deltaMs) {
+        if (mExoPlayerController == null) {
+            return;
+        }
+        long target = MiniPlayerPrefs.seekTargetMs(getPositionMs(), getDurationMs(), deltaMs);
+        if (mIsEnded && deltaMs < 0L) {
+            mIsEnded = false;
+        }
+        mExoPlayerController.setPositionMs(target);
+        updatePipActions();
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
     private RemoteAction buildPlayPauseAction() {
         boolean playing = mExoPlayerController != null && mExoPlayerController.getPlayWhenReady() && !mIsEnded;
 
@@ -2765,16 +2831,29 @@ public class MobilePlaybackActivity extends MobileActivity
         mPipReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
-                if (intent != null && ACTION_PIP_TOGGLE.equals(intent.getAction())) {
+                if (intent == null) {
+                    return;
+                }
+                String action = intent.getAction();
+                if (ACTION_PIP_TOGGLE.equals(action)) {
                     togglePlayPause();
                     updatePipActions();
+                } else if (ACTION_PIP_SEEK_BACK.equals(action)) {
+                    seekPipBy(-MiniPlayerPrefs.SEEK_STEP_MS);
+                } else if (ACTION_PIP_SEEK_FORWARD.equals(action)) {
+                    seekPipBy(MiniPlayerPrefs.SEEK_STEP_MS);
                 }
             }
         };
 
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(ACTION_PIP_TOGGLE);
+        filter.addAction(ACTION_PIP_SEEK_BACK);
+        filter.addAction(ACTION_PIP_SEEK_FORWARD);
+
         // Internal-only broadcast; must be flagged not-exported on API 34+.
         ContextCompat.registerReceiver(this, mPipReceiver,
-                new IntentFilter(ACTION_PIP_TOGGLE), ContextCompat.RECEIVER_NOT_EXPORTED);
+                filter, ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     private void unregisterPipReceiver() {
@@ -5750,25 +5829,49 @@ public class MobilePlaybackActivity extends MobileActivity
     /** Compute the video transform (pivot 0,0) that maps the video area onto the mini card. */
     private void computeMorphTarget() {
         float density = getResources().getDisplayMetrics().density;
-        float cardW = MINI_CARD_WIDTH_DP * density;
-        float margin = 12 * density;
+        String style = MiniPlayerPrefs.getStyle(this);
+        String position = MiniPlayerPrefs.getPosition(this);
+        boolean isBar = MiniPlayerPrefs.isBar(style);
+        boolean isTop = MiniPlayerPrefs.isTop(position);
+        boolean isStart = MiniPlayerPrefs.isStart(position);
+
+        float margin = MiniPlayerPrefs.MARGIN_DP * density;
+        MiniPlayerBridge.MiniHost host = MiniPlayerBridge.getMiniHost();
         // Card bottom offset comes from the DESTINATION host: Browse's card floats above its
         // 56dp bottom-nav row, Search/Channel overlay cards sit flush at the content bottom.
         // Both containers already exclude the gesture inset in portrait, so no inset term here.
-        MiniPlayerBridge.MiniHost host = MiniPlayerBridge.getMiniHost();
         float bottomNav = host != null ? host.getMiniCardBottomOffsetPx() : 56 * density;
+        float topOffset = host != null ? host.getMiniCardTopOffsetPx() : 0f;
 
         Rect video = new Rect();
         video.set(0, 0, mVideoArea.getWidth(), mVideoArea.getHeight());
         mContainer.offsetDescendantRectToMyCoords(mVideoArea, video);
 
-        float scale = video.width() > 0 ? cardW / video.width() : 0.44f;
-        float cardH = video.height() * scale; // 16:9 video -> ~the card's 102dp
-        float targetX = mContainer.getWidth() - margin - cardW;
-        float targetY = mContainer.getHeight() - bottomNav - margin - cardH;
+        float cardW;
+        float cardH;
+        float targetX;
+        float targetY;
+        if (isBar) {
+            float barMarginH = MiniPlayerPrefs.BAR_MARGIN_H_DP * density;
+            cardW = 120f * density;
+            cardH = MiniPlayerPrefs.BAR_HEIGHT_DP * density;
+            targetX = barMarginH;
+            targetY = isTop
+                    ? topOffset + margin
+                    : mContainer.getHeight() - bottomNav - margin - cardH;
+        } else {
+            int maxAvailableDp = Math.round(mContainer.getWidth() / density) - (MiniPlayerPrefs.MARGIN_DP * 2);
+            int widthDp = MiniPlayerPrefs.clampWidthDp(MiniPlayerPrefs.getWidthDp(this), maxAvailableDp);
+            cardW = widthDp * density;
+            cardH = MiniPlayerPrefs.cardHeightDp(widthDp) * density;
+            targetX = isStart ? margin : mContainer.getWidth() - margin - cardW;
+            targetY = isTop
+                    ? topOffset + margin
+                    : mContainer.getHeight() - bottomNav - margin - cardH;
+        }
 
-        mMorphScaleX = scale;
-        mMorphScaleY = scale;
+        mMorphScaleX = video.width() > 0 ? cardW / video.width() : 0.44f;
+        mMorphScaleY = video.height() > 0 ? cardH / video.height() : mMorphScaleX;
         // mVideoArea's translation is expressed in its parent's (unscaled) coordinates. With a
         // top-left pivot its rendered origin is layoutOrigin + translation, independent of scale.
         mMorphTx = targetX - video.left;

@@ -479,7 +479,7 @@ public class MobileChannelUploadsActivity extends MobileActivity
     }
 
     private int computeSpanCount() {
-        return com.newtube.mobile.ui.common.MobileGrid.computeSpanCount(this);
+        return com.newtube.mobile.ui.common.FeedLayoutPrefs.computeSpanCount(this);
     }
 
     // ---------------------------------------------------------------------------------
@@ -497,6 +497,13 @@ public class MobileChannelUploadsActivity extends MobileActivity
         MiniPlayerBridge.registerMiniHost(this);
         if (mMiniPlayer != null) {
             mMiniPlayer.sync(false);
+        }
+        int spanCount = computeSpanCount();
+        if (mLayoutManager != null && mLayoutManager.getSpanCount() != spanCount) {
+            mLayoutManager.setSpanCount(spanCount);
+        }
+        if (mAdapter != null && mGrid != null) {
+            mAdapter.syncLayoutStyle(mGrid, spanCount);
         }
     }
 
@@ -551,6 +558,11 @@ public class MobileChannelUploadsActivity extends MobileActivity
         return 0;
     }
 
+    @Override
+    public int getMiniCardTopOffsetPx() {
+        return getResources().getDimensionPixelSize(R.dimen.mobile_title_bar_height);
+    }
+
     private void handleBack() {
         if (mPresenter != null && mPresenter.getView() == this) {
             mPresenter.onFinish();
@@ -564,8 +576,12 @@ public class MobileChannelUploadsActivity extends MobileActivity
         super.onConfigurationChanged(newConfig);
 
         if (mLayoutManager != null) {
-            mLayoutManager.setSpanCount(
-                    com.newtube.mobile.ui.common.MobileGrid.computeSpanCount(newConfig));
+            int spanCount = com.newtube.mobile.ui.common.FeedLayoutPrefs.computeSpanCount(
+                    newConfig, com.newtube.mobile.ui.common.FeedLayoutPrefs.getStyle(this));
+            mLayoutManager.setSpanCount(spanCount);
+            if (mAdapter != null && mGrid != null) {
+                mAdapter.syncLayoutStyle(mGrid, spanCount);
+            }
         }
     }
 

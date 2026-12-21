@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared inner content for the in-app mini-player card (used by both Home's inline card and
+     mobile_mini_player_overlay.xml on Search / Channel / ChannelUploads).
+     MiniPlayerStyleHelper toggles visibility and geometry for Compact, Controls, and Bar styles. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Live video box (fills the card in floating styles; 120x68dp start slot in docked bar). -->
+    <FrameLayout
+        android:id="@+id/mobile_mini_video_box"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/black">
+
+        <!-- NEWTUBE(issue #9): an AspectRatioFrameLayout (FIT), given the video's shape by
+             MiniPlayerBridge.fitToVideo: other shapes are letterboxed, not stretched. -->
+        <androidx.media3.ui.AspectRatioFrameLayout
+            android:id="@+id/mobile_mini_player_frame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:id="@+id/mobile_mini_freeze"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitXY"
+                android:visibility="gone" />
+
+        </androidx.media3.ui.AspectRatioFrameLayout>
+
+    </FrameLayout>
+
+    <!-- Overlaid playback controls for the floating styles (Compact = play/pause only;
+         Controls = seek -10s + play/pause + seek +10s). -->
+    <LinearLayout
+        android:id="@+id/mobile_mini_overlay_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/mobile_mini_seek_back"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_mini_scrim_circle"
+            android:contentDescription="@string/mobile_mini_seek_back"
+            android:padding="7dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_player_replay_10"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/mobile_mini_play_pause"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_mini_scrim_circle"
+            android:contentDescription="@string/mobile_mini_play_pause"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_player_pause" />
+
+        <ImageButton
+            android:id="@+id/mobile_mini_seek_forward"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_mini_scrim_circle"
+            android:contentDescription="@string/mobile_mini_seek_forward"
+            android:padding="7dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_player_forward_10"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- Floating close button (Compact = 48dp touch area matching prior behavior;
+         Controls = 32dp circle with margin so it never overlaps seek forward at small widths). -->
+    <ImageButton
+        android:id="@+id/mobile_mini_close"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="0dp"
+        android:background="@drawable/bg_mini_scrim_circle_touch"
+        android:contentDescription="@string/mobile_mini_close"
+        android:padding="15dp"
+        android:src="@drawable/ic_sheet_close"
+        app:tint="@color/mobile_player_on_video" />
+
+    <!-- Right-side metadata and controls panel used only in the Docked bar style. -->
+    <LinearLayout
+        android:id="@+id/mobile_mini_bar_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="120dp"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="10dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="4dp"
+        android:paddingBottom="4dp"
+        android:visibility="gone"
+        tools:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/mobile_mini_bar_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/mobile_color_on_surface"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="Video title" />
+
+            <ImageButton
+                android:id="@+id/mobile_mini_bar_close"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/mobile_mini_close"
+                android:padding="7dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_sheet_close"
+                app:tint="@color/mobile_color_on_surface_secondary" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/mobile_mini_bar_channel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/mobile_color_on_surface_secondary"
+                android:textSize="11sp"
+                tools:text="Channel name" />
+
+            <ImageButton
+                android:id="@+id/mobile_mini_bar_seek_back"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/mobile_mini_seek_back"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_player_replay_10"
+                app:tint="@color/mobile_color_on_surface" />
+
+            <ImageButton
+                android:id="@+id/mobile_mini_bar_play_pause"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/mobile_mini_play_pause"
+                android:padding="5dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_player_pause"
+                app:tint="@color/mobile_color_on_surface" />
+
+            <ImageButton
+                android:id="@+id/mobile_mini_bar_seek_forward"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/mobile_mini_seek_forward"
+                android:padding="6dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_player_forward_10"
+                app:tint="@color/mobile_color_on_surface" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/mobile_mini_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_gravity="bottom"
+        android:max="1000"
+        android:progressBackgroundTint="@color/mobile_color_progress_track"
+        android:progressTint="@color/mobile_color_progress"
+        tools:progress="400" />
+
+</FrameLayout>

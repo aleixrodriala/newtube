@@ -280,63 +280,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         tools:visibility="visible">
 
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <!-- NEWTUBE(issue #9): an AspectRatioFrameLayout (FIT), given the video's shape by
-                 MiniPlayerBridge.fitToVideo: other shapes are letterboxed, not stretched. -->
-            <androidx.media3.ui.AspectRatioFrameLayout
-                android:id="@+id/mobile_mini_player_frame"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_gravity="center">
-
-                <ImageView
-                    android:id="@+id/mobile_mini_freeze"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:importantForAccessibility="no"
-                    android:scaleType="fitXY"
-                    android:visibility="gone" />
-
-            </androidx.media3.ui.AspectRatioFrameLayout>
-
-            <ImageButton
-                android:id="@+id/mobile_mini_play_pause"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_gravity="center"
-                android:background="@drawable/bg_mini_scrim_circle"
-                android:contentDescription="@string/mobile_mini_play_pause"
-                android:padding="9dp"
-                android:src="@drawable/ic_player_pause" />
-
-            <!-- 48dp touch target, wholly inside the card (a child outside its parent gets no touches), around the same 40dp circle (was 28dp, then 40dp - NEWTUBE(touch)). -->
-            <ImageButton
-                android:id="@+id/mobile_mini_close"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_gravity="top|end"
-                android:layout_margin="0dp"
-                android:background="@drawable/bg_mini_scrim_circle_touch"
-                android:contentDescription="@string/mobile_mini_close"
-                android:padding="15dp"
-                android:src="@drawable/ic_sheet_close"
-                android:tint="@color/mobile_player_on_video" />
-
-            <ProgressBar
-                android:id="@+id/mobile_mini_progress"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="2dp"
-                android:layout_gravity="bottom"
-                android:max="1000"
-                android:progressBackgroundTint="@color/mobile_color_progress_track"
-                android:progressTint="@color/mobile_color_progress"
-                tools:progress="400" />
-
-        </FrameLayout>
+        <include layout="@layout/mobile_mini_player_content" />
 
     </com.google.android.material.card.MaterialCardView>
 

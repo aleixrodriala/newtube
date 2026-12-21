@@ -57,6 +57,14 @@ public final class MiniPlayerBridge {
          * THIS host's card instead of always assuming Home's geometry.
          */
         int getMiniCardBottomOffsetPx();
+
+        /**
+         * Distance in px between a top-docked card/bar and the content top (the host's toolbar
+         * height). Defaults to 0 for hosts without a top chrome inset.
+         */
+        default int getMiniCardTopOffsetPx() {
+            return 0;
+        }
     }
 
     /**

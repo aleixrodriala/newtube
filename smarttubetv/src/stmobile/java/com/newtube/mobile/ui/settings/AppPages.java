@@ -167,6 +167,20 @@ final class AppPages {
 
         rows.add(SettingsRow.divider());
 
+        // NEWTUBE(feed-layout): switch between NewTube default cards, YouTube Home, and YouTube List.
+        rows.add(SettingsRow.<String>choice(context.getString(R.string.mobile_settings_feed_layout))
+                .option(context.getString(R.string.mobile_settings_feed_layout_default),
+                        context.getString(R.string.mobile_settings_feed_layout_default_desc),
+                        com.newtube.mobile.ui.common.FeedLayoutPrefs.STYLE_DEFAULT)
+                .option(context.getString(R.string.mobile_settings_feed_layout_yt_home),
+                        context.getString(R.string.mobile_settings_feed_layout_yt_home_desc),
+                        com.newtube.mobile.ui.common.FeedLayoutPrefs.STYLE_YOUTUBE_HOME)
+                .option(context.getString(R.string.mobile_settings_feed_layout_yt_list),
+                        context.getString(R.string.mobile_settings_feed_layout_yt_list_desc),
+                        com.newtube.mobile.ui.common.FeedLayoutPrefs.STYLE_YOUTUBE_LIST)
+                .bind(() -> com.newtube.mobile.ui.common.FeedLayoutPrefs.getStyle(context),
+                        style -> com.newtube.mobile.ui.common.FeedLayoutPrefs.setStyle(context, style)));
+
         rows.add(SettingsRow.<Integer>choice(context.getString(R.string.mobile_settings_thumbnails))
                 .option(context.getString(R.string.mobile_settings_thumbnails_default), ClickbaitRemover.THUMB_QUALITY_DEFAULT)
                 .option(context.getString(R.string.mobile_settings_thumbnails_start), ClickbaitRemover.THUMB_QUALITY_START)

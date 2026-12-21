@@ -387,7 +387,7 @@ public class MobileChannelActivity extends MobileActivity
     }
 
     private int computeSpanCount() {
-        return com.newtube.mobile.ui.common.MobileGrid.computeSpanCount(this);
+        return com.newtube.mobile.ui.common.FeedLayoutPrefs.computeSpanCount(this);
     }
 
     /** Sync the TabLayout with the current sections (delivery order), keeping the selection. */
@@ -463,6 +463,13 @@ public class MobileChannelActivity extends MobileActivity
             mMiniPlayer.sync(mAnimateMiniFromPlayer);
             mAnimateMiniFromPlayer = false;
         }
+        int spanCount = computeSpanCount();
+        if (mLayoutManager != null && mLayoutManager.getSpanCount() != spanCount) {
+            mLayoutManager.setSpanCount(spanCount);
+        }
+        if (mAdapter != null && mGrid != null) {
+            mAdapter.syncLayoutStyle(mGrid, spanCount);
+        }
     }
 
     @Override
@@ -479,6 +486,11 @@ public class MobileChannelActivity extends MobileActivity
     public int getMiniCardBottomOffsetPx() {
         // Overlay card (mobile_mini_player_overlay.xml) sits flush at the content bottom.
         return 0;
+    }
+
+    @Override
+    public int getMiniCardTopOffsetPx() {
+        return getResources().getDimensionPixelSize(R.dimen.mobile_title_bar_height);
     }
 
     @Override
@@ -527,8 +539,12 @@ public class MobileChannelActivity extends MobileActivity
         super.onConfigurationChanged(newConfig);
 
         if (mLayoutManager != null) {
-            mLayoutManager.setSpanCount(
-                    com.newtube.mobile.ui.common.MobileGrid.computeSpanCount(newConfig));
+            int spanCount = com.newtube.mobile.ui.common.FeedLayoutPrefs.computeSpanCount(
+                    newConfig, com.newtube.mobile.ui.common.FeedLayoutPrefs.getStyle(this));
+            mLayoutManager.setSpanCount(spanCount);
+            if (mAdapter != null && mGrid != null) {
+                mAdapter.syncLayoutStyle(mGrid, spanCount);
+            }
         }
     }
 

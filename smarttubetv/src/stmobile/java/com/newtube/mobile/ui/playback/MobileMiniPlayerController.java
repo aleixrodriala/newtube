@@ -10,7 +10,6 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 
@@ -39,10 +38,9 @@ public final class MobileMiniPlayerController {
     private final View mBar;
     /** NEWTUBE(haptics): stopped before this controller moves the card itself (MiniCardSwipe#stop). */
     private MiniCardSwipe mSwipe;
+    private final MiniPlayerStyleHelper mStyleHelper;
     private final FrameLayout mFrame;
     private final ImageView mFreeze;
-    private final ImageButton mPlayPause;
-    private final ImageButton mClose;
     private final ProgressBar mProgress;
     private final Runnable mTick = this::onTick;
     /**
@@ -73,8 +71,6 @@ public final class MobileMiniPlayerController {
         mBar = activity.findViewById(R.id.mobile_mini_player);
         mFrame = activity.findViewById(R.id.mobile_mini_player_frame);
         mFreeze = activity.findViewById(R.id.mobile_mini_freeze);
-        mPlayPause = activity.findViewById(R.id.mobile_mini_play_pause);
-        mClose = activity.findViewById(R.id.mobile_mini_close);
         mProgress = activity.findViewById(R.id.mobile_mini_progress);
 
         View.OnClickListener expand = v -> {
@@ -87,16 +83,35 @@ public final class MobileMiniPlayerController {
         mBar.setOnClickListener(expand);
         mFrame.setOnClickListener(expand);
 
-        mPlayPause.setOnClickListener(v -> {
-            ExoPlayer player = MiniPlayerBridge.getPlayer();
-            if (player != null) {
-                player.setPlayWhenReady(!player.getPlayWhenReady());
-                updatePlayPause(player);
-            }
-        });
+        int topOffsetPx = activity.getResources().getDimensionPixelSize(R.dimen.mobile_title_bar_height);
+        mStyleHelper = new MiniPlayerStyleHelper(
+                mBar,
+                topOffsetPx,
+                0,
+                View.NO_ID,
+                new MiniPlayerStyleHelper.Callbacks() {
+                    @Override
+                    public boolean canInteract() {
+                        return !mClosing && !mEntryAnimating && MiniPlayerBridge.isActive();
+                    }
 
-        mClose.setOnClickListener(v -> close());
-        // NEWTUBE(motion): or swipe the card away sideways.
+                    @Override
+                    public void onClose() {
+                        close();
+                    }
+
+                    @Override
+                    public void onBoundsChanged() {
+                        publishBounds();
+                    }
+
+                    @Override
+                    public void onPlayPauseUpdated(ExoPlayer player) {
+                        updatePlayPause(player);
+                    }
+                });
+
+        // NEWTUBE(motion): swipe the card away sideways, hold to move to a corner, or pinch to resize.
         mSwipe = MiniCardSwipe.attach(mBar, new MiniCardSwipe.Callback() {
             @Override
             public boolean canSwipe() {
@@ -107,7 +122,8 @@ public final class MobileMiniPlayerController {
             public void onSwipedAway(float toTranslationX, long durationMs) {
                 close(toTranslationX, durationMs);
             }
-        }, mFrame, mBar);
+        });
+        mStyleHelper.attachGestures(mSwipe, mFrame, mBar);
     }
 
     /**
@@ -135,7 +151,7 @@ public final class MobileMiniPlayerController {
         MiniPlayerBridge.setClosing(this::abortClose);
         MiniPlayerBridge.clearPendingCardFold(mCardFold);
         detachTexture();
-        mSwipe.stop();
+        mStyleHelper.stopGestures();
         mBar.animate().cancel();
         android.view.ViewPropertyAnimator exit;
         if (flyToX != null) {
@@ -204,12 +220,15 @@ public final class MobileMiniPlayerController {
             hide();
             return;
         }
-        mSwipe.stop();
+        mStyleHelper.stopGestures();
+        mStyleHelper.applyStyle();
+        mStyleHelper.updateMetadata(MiniPlayerBridge.getVideo());
         mBar.animate().cancel();
         mBar.setAlpha(1f);
         mBar.setScaleX(1f);
         mBar.setScaleY(1f);
         mBar.setTranslationX(0f); // a card swiped away (MiniCardSwipe)
+        mBar.setTranslationY(0f);
 
         mEntryAnimating = animateFromPlayer;
         mTextureHasFrame = false;
@@ -333,7 +352,7 @@ public final class MobileMiniPlayerController {
     }
 
     private void fold() {
-        mSwipe.stop();
+        mStyleHelper.stopGestures();
         mBar.animate().cancel();
         mEntryAnimating = false;
         mButtonsFadePending = false;
@@ -345,9 +364,7 @@ public final class MobileMiniPlayerController {
     }
 
     private void fadeInControls() {
-        for (View view : new View[] {mPlayPause, mClose, mProgress}) {
-            view.animate().alpha(1f).setDuration(Motion.FADE_IN_MS).setInterpolator(Motion.STANDARD).start();
-        }
+        mStyleHelper.fadeInControls(Motion.FADE_IN_MS);
     }
 
     private void attachTexture() {
@@ -402,7 +419,7 @@ public final class MobileMiniPlayerController {
         if (width <= 0 || height <= 0) {
             return;
         }
-        mSwipe.stop();
+        mStyleHelper.stopGestures();
 
         int[] cardLocation = new int[2];
         int[] contentLocation = new int[2];
@@ -432,9 +449,7 @@ public final class MobileMiniPlayerController {
                     resetTransform();
                     mEntryAnimating = false;
                     hideFreezeWhenReady();
-                    mPlayPause.animate().alpha(1f).setDuration(90).start();
-                    mClose.animate().alpha(1f).setDuration(90).start();
-                    mProgress.animate().alpha(1f).setDuration(90).start();
+                    mStyleHelper.fadeInControls(90);
                     publishBounds();
                 })
                 .start();
@@ -457,12 +472,7 @@ public final class MobileMiniPlayerController {
     }
 
     private void setControlsAlpha(float alpha) {
-        mPlayPause.animate().cancel();
-        mClose.animate().cancel();
-        mProgress.animate().cancel();
-        mPlayPause.setAlpha(alpha);
-        mClose.setAlpha(alpha);
-        mProgress.setAlpha(alpha);
+        mStyleHelper.setControlsAlpha(alpha);
     }
 
     private void publishBounds() {
@@ -489,6 +499,7 @@ public final class MobileMiniPlayerController {
             mProgress.setProgress((int) (player.getCurrentPosition() * 1000 / duration));
         }
         updatePlayPause(player);
+        mStyleHelper.updateMetadata(MiniPlayerBridge.getVideo());
         MiniPlayerBridge.fitToVideo(mFrame); // an autoplayed next video may have another shape
         Utils.postDelayed(mTick, TICK_MS);
     }
@@ -497,7 +508,7 @@ public final class MobileMiniPlayerController {
         boolean playing = player.getPlayWhenReady()
                 && player.getPlaybackState() != Player.STATE_ENDED
                 && player.getPlaybackState() != Player.STATE_IDLE;
-        mPlayPause.setImageResource(playing ? R.drawable.ic_player_pause : R.drawable.ic_player_play);
+        mStyleHelper.updatePlayPauseIcons(playing);
         // SCREEN-ON (#50): the docked card is a visible video, so this host window holds the screen
         // while it plays (the stopped player Activity no longer does), and lets go when it pauses.
         watchScreenOn(player);

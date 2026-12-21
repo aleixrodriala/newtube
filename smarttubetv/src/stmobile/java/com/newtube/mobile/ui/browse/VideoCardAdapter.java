@@ -38,6 +38,10 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
     private static final int VIEW_TYPE_VIDEO = 0;
     /** Channel result row (round avatar + name + subs) — e.g. channels in search results. */
     private static final int VIEW_TYPE_CHANNEL = 1;
+    /** Official YouTube app-style Home card (full-bleed thumbnail, top-aligned avatar, 2-line meta). */
+    private static final int VIEW_TYPE_VIDEO_YT_HOME = 2;
+    /** Official YouTube app-style compact horizontal list row. */
+    private static final int VIEW_TYPE_VIDEO_YT_LIST = 3;
 
     public interface OnVideoClickListener {
         void onVideoClick(Video video);
@@ -58,6 +62,9 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
     private OnVideoClickListener mChannelClickListener;
     /** Held here; ChannelAvatars holds it weakly, so it goes away with this adapter. */
     private final ChannelAvatars.Listener mAvatarListener = this::onAvatarsChanged;
+    /** NEWTUBE(feed-layout): active card/row layout style and current grid column count. */
+    private String mLayoutStyle = com.newtube.mobile.ui.common.FeedLayoutPrefs.STYLE_DEFAULT;
+    private int mSpanCount = 1;
 
     public VideoCardAdapter(OnVideoClickListener clickListener) {
         this(clickListener, null);
@@ -67,6 +74,37 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         super(DIFF_CALLBACK);
         mClickListener = clickListener;
         mLongClickListener = longClickListener;
+    }
+
+    @Override
+    public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
+        super.onAttachedToRecyclerView(recyclerView);
+        mLayoutStyle = com.newtube.mobile.ui.common.FeedLayoutPrefs.getStyle(recyclerView.getContext());
+        if (recyclerView.getLayoutManager() instanceof androidx.recyclerview.widget.GridLayoutManager) {
+            mSpanCount = ((androidx.recyclerview.widget.GridLayoutManager) recyclerView.getLayoutManager()).getSpanCount();
+        }
+        com.newtube.mobile.ui.common.FeedLayoutPrefs.applyGridPadding(recyclerView, mLayoutStyle, mSpanCount);
+    }
+
+    /**
+     * Re-read the user's selected feed view style and update recycler padding / item layouts when
+     * returning from Settings or rotating between portrait and multi-column layouts.
+     */
+    @SuppressLint("NotifyDataSetChanged")
+    public void syncLayoutStyle(@NonNull RecyclerView grid, int spanCount) {
+        String nextStyle = com.newtube.mobile.ui.common.FeedLayoutPrefs.getStyle(grid.getContext());
+        int safeSpan = Math.max(1, spanCount);
+        com.newtube.mobile.ui.common.FeedLayoutPrefs.applyGridPadding(grid, nextStyle, safeSpan);
+        boolean styleChanged = !nextStyle.equals(mLayoutStyle);
+        boolean spanChanged = safeSpan != mSpanCount;
+        mLayoutStyle = nextStyle;
+        mSpanCount = safeSpan;
+        if (styleChanged) {
+            grid.getRecycledViewPool().clear();
+            notifyDataSetChanged();
+        } else if (spanChanged && com.newtube.mobile.ui.common.FeedLayoutPrefs.STYLE_YOUTUBE_HOME.equals(mLayoutStyle)) {
+            notifyDataSetChanged();
+        }
     }
 
     private static final DiffUtil.ItemCallback<Video> DIFF_CALLBACK = new DiffUtil.ItemCallback<Video>() {
@@ -91,7 +129,16 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         // (videoId/playlistId null + a VL... channelId — the standard shape of the user
         // Playlists section): those must stay thumbnail cards, not round-avatar channel rows.
         Video item = getItem(position);
-        return item.isChannel() && !item.isPlaylistAsChannel() ? VIEW_TYPE_CHANNEL : VIEW_TYPE_VIDEO;
+        if (item.isChannel() && !item.isPlaylistAsChannel()) {
+            return VIEW_TYPE_CHANNEL;
+        }
+        if (com.newtube.mobile.ui.common.FeedLayoutPrefs.STYLE_YOUTUBE_HOME.equals(mLayoutStyle)) {
+            return VIEW_TYPE_VIDEO_YT_HOME;
+        }
+        if (com.newtube.mobile.ui.common.FeedLayoutPrefs.STYLE_YOUTUBE_LIST.equals(mLayoutStyle)) {
+            return VIEW_TYPE_VIDEO_YT_LIST;
+        }
+        return VIEW_TYPE_VIDEO;
     }
 
     /**
@@ -141,7 +188,15 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         if (viewType == VIEW_TYPE_CHANNEL) {
             return new ChannelViewHolder(inflater.inflate(R.layout.item_mobile_channel_card, parent, false), mClickListener);
         }
-        return new VideoViewHolder(inflater.inflate(R.layout.item_video_card, parent, false), mClickListener);
+        int layoutRes;
+        if (viewType == VIEW_TYPE_VIDEO_YT_HOME) {
+            layoutRes = R.layout.item_video_card_yt_home;
+        } else if (viewType == VIEW_TYPE_VIDEO_YT_LIST) {
+            layoutRes = R.layout.item_video_card_yt_list;
+        } else {
+            layoutRes = R.layout.item_video_card;
+        }
+        return new VideoViewHolder(inflater.inflate(layoutRes, parent, false), mClickListener);
     }
 
     @Override
@@ -149,8 +204,12 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         if (holder instanceof ChannelViewHolder) {
             ((ChannelViewHolder) holder).bind(getItem(position), mLongClickListener);
         } else {
-            ((VideoViewHolder) holder).bind(getItem(position), mLongClickListener);
-            ((VideoViewHolder) holder).bindChannelAvatar(mChannelClickListener);
+            VideoViewHolder card = (VideoViewHolder) holder;
+            if (getItemViewType(position) == VIEW_TYPE_VIDEO_YT_HOME) {
+                card.applyYouTubeHomeGeometry(mSpanCount);
+            }
+            card.bind(getItem(position), mLongClickListener);
+            card.bindChannelAvatar(mChannelClickListener);
         }
     }
 
@@ -250,6 +309,25 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
                     clickListener.onVideoClick(mVideo);
                 }
             });
+        }
+
+        void applyYouTubeHomeGeometry(int spanCount) {
+            float density = itemView.getResources().getDisplayMetrics().density;
+            boolean multiColumn = spanCount > 1;
+            ViewGroup.LayoutParams rawLp = itemView.getLayoutParams();
+            if (rawLp instanceof ViewGroup.MarginLayoutParams) {
+                ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) rawLp;
+                int marginH = multiColumn ? Math.round(6f * density) : 0;
+                if (lp.getMarginStart() != marginH || lp.getMarginEnd() != marginH) {
+                    lp.setMarginStart(marginH);
+                    lp.setMarginEnd(marginH);
+                    itemView.setLayoutParams(lp);
+                }
+            }
+            if (mThumbnailFrame instanceof com.google.android.material.card.MaterialCardView) {
+                float radius = multiColumn ? 8f * density : 0f;
+                ((com.google.android.material.card.MaterialCardView) mThumbnailFrame).setRadius(radius);
+            }
         }
 
         public void bind(Video video, OnVideoLongClickListener longClickListener) {
