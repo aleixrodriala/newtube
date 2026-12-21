@@ -104,6 +104,13 @@
     <string name="mobile_settings_menu_usual_order">Usual order</string>
     <string name="mobile_settings_menu_usual_order_summary">Put the menu items back in their usual places</string>
     <string name="mobile_settings_menu_usual_order_done">Menu order restored</string>
+    <string name="mobile_settings_feed_layout">Feed and list view</string>
+    <string name="mobile_settings_feed_layout_default">NewTube cards</string>
+    <string name="mobile_settings_feed_layout_default_desc">Rounded cards with side spacing</string>
+    <string name="mobile_settings_feed_layout_yt_home">YouTube Home</string>
+    <string name="mobile_settings_feed_layout_yt_home_desc">Full-width thumbnails, top-aligned avatars, and 2-line details</string>
+    <string name="mobile_settings_feed_layout_yt_list">YouTube compact list</string>
+    <string name="mobile_settings_feed_layout_yt_list_desc">Horizontal rows with thumbnail on the left and details on the right</string>
     <string name="mobile_settings_thumbnails">Thumbnails</string>
     <string name="mobile_settings_thumbnails_default">The uploader\'s thumbnail</string>
     <string name="mobile_settings_thumbnails_start">A frame from the start of the video</string>

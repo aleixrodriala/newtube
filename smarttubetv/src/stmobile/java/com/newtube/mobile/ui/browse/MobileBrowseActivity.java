@@ -1579,7 +1579,7 @@ public class MobileBrowseActivity extends MobileActivity
     };
 
     private int computeSpanCount() {
-        return com.newtube.mobile.ui.common.MobileGrid.computeSpanCount(this);
+        return com.newtube.mobile.ui.common.FeedLayoutPrefs.computeSpanCount(this);
     }
 
     private static int toMenuItemId(int sectionId) {
@@ -2049,7 +2049,8 @@ public class MobileBrowseActivity extends MobileActivity
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
 
-        updateGridSpanCount(com.newtube.mobile.ui.common.MobileGrid.computeSpanCount(newConfig));
+        updateGridSpanCount(com.newtube.mobile.ui.common.FeedLayoutPrefs.computeSpanCount(
+                newConfig, com.newtube.mobile.ui.common.FeedLayoutPrefs.getStyle(this)));
     }
 
     // NEWTUBE(ui-mode): a recreated Browse (any config change the manifest doesn't absorb, or
@@ -2098,6 +2099,9 @@ public class MobileBrowseActivity extends MobileActivity
     private void updateGridSpanCount(int spanCount) {
         if (mLayoutManager != null && mLayoutManager.getSpanCount() != spanCount) {
             mLayoutManager.setSpanCount(spanCount);
+        }
+        if (mAdapter != null && mContentGrid != null) {
+            mAdapter.syncLayoutStyle(mContentGrid, spanCount);
         }
     }
 
