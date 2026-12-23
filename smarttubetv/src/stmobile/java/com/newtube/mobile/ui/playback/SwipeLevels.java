@@ -153,12 +153,14 @@ final class SwipeLevels {
 
     /**
      * The player became fullscreen and in front ({@code true}), or stopped being so: the swiped
-     * brightness holds only then; otherwise the phone's own level shows.
+     * brightness holds only then, and only with the swipes on (nothing else could change it back);
+     * otherwise the phone's own level shows.
      */
     void setBrightnessActive(boolean active) {
         mBrightnessActive = active;
         float level = rememberedBrightness();
-        applyWindowBrightness(active && level >= 0f ? gammaToLinear(level)
+        boolean swiped = active && level >= 0f && PlayerGesturePrefs.isLevelSwipesOn(mWindow.getContext());
+        applyWindowBrightness(swiped ? gammaToLinear(level)
                 : WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE);
     }
 
