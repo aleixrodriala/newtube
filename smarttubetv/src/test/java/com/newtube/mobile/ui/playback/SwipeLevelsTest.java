@@ -109,6 +109,20 @@ public class SwipeLevelsTest {
     }
 
     @Test
+    public void swipesTurnedOffLeaveThePhonesBrightness() {
+        mLevels.setBrightnessActive(true);
+        mLevels.begin(SwipeLevels.BRIGHTNESS, 1000f);
+        mLevels.move(-2000f); // all the way down
+        mLevels.end();
+        assertEquals(0f, mActivity.getWindow().getAttributes().screenBrightness, 1e-4f);
+
+        PlayerGesturePrefs.setLevelSwipesOn(mActivity, false);
+        mLevels.setBrightnessActive(true); // back in fullscreen from Settings (#209)
+        assertEquals(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE,
+                mActivity.getWindow().getAttributes().screenBrightness, 0f);
+    }
+
+    @Test
     public void thePillLingersAfterTheSwipe() {
         mLevels.begin(SwipeLevels.VOLUME, 1000f);
         mLevels.end();
