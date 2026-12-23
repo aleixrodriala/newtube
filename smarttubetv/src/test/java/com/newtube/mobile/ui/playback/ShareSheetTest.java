@@ -25,7 +25,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.ConscryptMode;
 
-/** NEWTUBE(share-time): the link the Share sheet hands out, from the start or from "Start at". */
+/** NEWTUBE(share-time): the link the Share sheet hands out, from the start or from the current time. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28, manifest = Config.NONE, application = Application.class)
 @ConscryptMode(ConscryptMode.Mode.OFF)
@@ -51,7 +51,8 @@ public class ShareSheetTest {
     @Test
     public void theLinkStartsAtTheBeginningUnlessAsked() {
         SwitchMaterial startAt = show(199);
-        assertEquals("Start at 3:19", startAt.getText().toString());
+        assertEquals("3:19", startAt.getText().toString());
+        assertEquals("Start at 3:19", startAt.getContentDescription().toString());
         assertFalse(startAt.isChecked());
 
         mSheet.findViewById(R.id.share_sheet_copy).performClick();

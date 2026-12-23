@@ -21,9 +21,10 @@ import java.util.Formatter;
 import java.util.Locale;
 
 /**
- * NEWTUBE(share-time, issue #83): the watch page's Share sheet. As in YouTube's, a "Start at 3:19"
- * switch beside the title makes the link open where the video was when Share was tapped; it is off
- * each time the sheet opens. Below it, copy the link or hand it to the phone's own share sheet.
+ * NEWTUBE(share-time, issue #83): the watch page's Share sheet. As in YouTube's, a switch
+ * beside the title, labelled with the time alone ("3:19"), makes the link open where the video was
+ * when Share was tapped; it is off each time the sheet opens. Below it, copy the link or hand it
+ * to the phone's own share sheet.
  *
  * <p>A plain {@link BottomSheetDialog}, built here and shown by the player (showPlayerSheet).</p>
  */
@@ -52,7 +53,8 @@ final class ShareSheet {
         if (startSec > 0) {
             String time = PlayerTimeBar.formatTime(new StringBuilder(), new Formatter(Locale.getDefault()),
                     startSec * 1000L);
-            startAt.setText(activity.getString(R.string.mobile_share_start_at, time));
+            startAt.setText(time);
+            startAt.setContentDescription(activity.getString(R.string.mobile_share_start_at, time));
         } else {
             startAt.setVisibility(View.GONE);
         }

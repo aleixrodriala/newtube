@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Share sheet, opened from the watch page's Share pill: the same title + hairline family as the
-  speed and captions sheets, with YouTube's "Start at 3:19" switch at the end of the title row.
+  speed and captions sheets, with YouTube's start time switch ("3:19") at the end of the title row.
   Filled by ShareSheet.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -42,7 +42,7 @@
             android:minHeight="48dp"
             android:textColor="@color/mobile_color_on_surface"
             android:textSize="14sp"
-            tools:text="Start at 3:19" />
+            tools:text="3:19" />
 
     </LinearLayout>
 
