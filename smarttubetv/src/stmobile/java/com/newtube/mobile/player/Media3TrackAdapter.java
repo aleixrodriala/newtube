@@ -15,6 +15,7 @@ import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.FormatItem;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.TrackSelectorManager;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.TrackSelectorUtil;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.track.MediaTrack;
+import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.track.SubtitleTrack;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.track.TrackFormat;
 
 import java.util.ArrayList;
@@ -361,15 +362,19 @@ class Media3TrackAdapter {
     /**
      * Locates the media3 track a {@link FormatItem} means. Compatible format-id match first
      * (HLS can reuse one id for several variants), then the legacy fallback chain (same rung + codec family
-     * for video, same language for subtitles). Audio itags are NOT unique on multi-language
+     * for video). Audio itags are NOT unique on multi-language
      * videos (every dub carries its own "251"; a persisted "en-us (original)" 251 once pinned a
      * pt-br auto-dub on a Spanish video), so audio ranks by language first:
-     * {@link #findAudioTrack}.
+     * {@link #findAudioTrack}. Subtitle ids name another language on another video, so those go by
+     * language too: {@link #findSubtitleTrack}.
      */
     @Nullable
     private TrackLocation findTrack(int rendererIndex, FormatItem item) {
         if (rendererIndex == TrackSelectorManager.RENDERER_INDEX_AUDIO) {
             return findAudioTrack(item);
+        }
+        if (rendererIndex == TrackSelectorManager.RENDERER_INDEX_SUBTITLE) {
+            return findSubtitleTrack(item);
         }
         String targetId = item.getFormatId();
         TrackLocation partialIdMatch = null;
@@ -410,6 +415,54 @@ class Media3TrackAdapter {
         }
 
         return partialIdMatch != null ? partialIdMatch : fallback;
+    }
+
+    /**
+     * #220: the track a stored caption pick means on the current video. Never by id alone: the MPD
+     * numbers its tracks in order, so the id of "English" is another language's on the next video.
+     * The identical name first (the id only tells apart two tracks of one name, for a pick made on
+     * this very video), then the same language from another source ("English" for a stored
+     * "English*", see {@link SubtitleTrack#trim}), then the loose comparison.
+     */
+    @Nullable
+    private TrackLocation findSubtitleTrack(FormatItem item) {
+        String language = item.getLanguage();
+        String trimmed = SubtitleTrack.trim(language);
+        TrackLocation sameName = null;
+        TrackLocation sameLanguage = null;
+        TrackLocation fallback = null;
+
+        for (Tracks.Group group : mTracks.getGroups()) {
+            if (group.getType() != C.TRACK_TYPE_TEXT) {
+                continue;
+            }
+            for (int i = 0; i < group.length; i++) {
+                if (!group.isTrackSupported(i)) {
+                    continue;
+                }
+                String candidate = Media3FormatConverter.pickLanguage(group.getTrackFormat(i));
+                if (sameVariant(language, candidate)) {
+                    if (TextUtils.equals(item.getFormatId(), group.getTrackFormat(i).id)) {
+                        return new TrackLocation(group, i);
+                    }
+                    if (sameName == null) {
+                        sameName = new TrackLocation(group, i);
+                    }
+                }
+                String candidateTrimmed = SubtitleTrack.trim(candidate);
+                if (sameLanguage == null && sameVariant(trimmed, candidateTrimmed)) {
+                    sameLanguage = new TrackLocation(group, i);
+                }
+                if (fallback == null && languageEquals(trimmed, candidateTrimmed)) {
+                    fallback = new TrackLocation(group, i);
+                }
+            }
+        }
+
+        if (sameName != null) {
+            return sameName;
+        }
+        return sameLanguage != null ? sameLanguage : fallback;
     }
 
     /** #125: reject an id only when the two tracks disagree on known quality attributes. */
@@ -551,8 +604,6 @@ class Media3TrackAdapter {
             case TrackSelectorManager.RENDERER_INDEX_AUDIO:
                 return audioLanguageEquals(item.getLanguage(), Media3FormatConverter.pickLanguage(format))
                         && codecFamilyEquals(codecOf(item), format.codecs);
-            case TrackSelectorManager.RENDERER_INDEX_SUBTITLE:
-                return languageEquals(item.getLanguage(), Media3FormatConverter.pickLanguage(format));
             default:
                 return false;
         }
@@ -571,7 +622,7 @@ class Media3TrackAdapter {
         return Helpers.equals(TrackSelectorUtil.codecNameShort(codecs1), TrackSelectorUtil.codecNameShort(codecs2));
     }
 
-    /** The same audio variant: the identical label ("es (dubbed)"), or both untagged. */
+    /** The same variant: the identical label ("es (dubbed)"), or both untagged. */
     private static boolean sameVariant(@Nullable String language1, @Nullable String language2) {
         if (language1 == null || language2 == null) {
             return language1 == null && language2 == null;
