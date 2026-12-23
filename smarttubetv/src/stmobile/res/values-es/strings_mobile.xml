@@ -83,6 +83,10 @@
     <string name="mobile_watch_dislike">No me gusta</string>
     <string name="mobile_watch_share">Compartir</string>
     <string name="mobile_watch_share_subject">Mira este vídeo</string>
+    <string name="mobile_share_start_at">Empezar en %1$s</string>
+    <string name="mobile_share_copy_link">Copiar enlace</string>
+    <string name="mobile_share_link_copied">Enlace copiado</string>
+    <string name="mobile_share_apps">Compartir en una aplicación</string>
     <string name="mobile_watch_subscribe">Suscribirse</string>
     <string name="mobile_watch_subscribed">Suscrito</string>
     <string name="mobile_watch_related">A continuación</string>

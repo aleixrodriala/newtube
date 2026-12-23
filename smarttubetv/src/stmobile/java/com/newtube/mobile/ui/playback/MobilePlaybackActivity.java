@@ -1034,8 +1034,8 @@ public class MobilePlaybackActivity extends MobileActivity
         mWatchMetaRow.setOnClickListener(v -> toggleDescription());
 
         // Actions row. Like/Dislike/Subscribe go through the presenter's onButtonClicked vocabulary
-        // (R.id.action_*); the controller flips the visual state back via setButtonState. Share fires
-        // a plain ACTION_SEND of the video url (per brief), independent of the presenter.
+        // (R.id.action_*); the controller flips the visual state back via setButtonState. Share opens
+        // its own sheet (ShareSheet), independent of the presenter.
         // NEWTUBE(snackbar): signed out, Like/Dislike/Save explain themselves with a Sign in action
         // (WatchActionFeedback); Subscribe confirms with the channel's name and Undo.
         mWatchLike.setOnClickListener(v -> {
@@ -8307,12 +8307,10 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
 
-        String url = "https://youtu.be/" + video.videoId;
-        Intent intent = new Intent(Intent.ACTION_SEND);
-        intent.setType("text/plain");
-        intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.mobile_watch_share_subject));
-        intent.putExtra(Intent.EXTRA_TEXT, url);
-        startActivity(Intent.createChooser(intent, getString(R.string.mobile_watch_share)));
+        boolean casting = mCastSessionManager != null && mCastSessionManager.isConnected();
+        long positionMs = casting ? mCastSessionManager.getPositionMs() : getPositionMs();
+        showPlayerSheet(ShareSheet.create(this, video.videoId,
+                ShareSheet.startSecond(positionMs, getDurationMs(), video.isLive)));
     }
 
     /** Video id + elapsedRealtime of the last touch-prefetch, to report whether the tap used it. */
