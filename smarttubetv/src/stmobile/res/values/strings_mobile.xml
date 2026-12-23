@@ -76,6 +76,13 @@
     <string name="mobile_watch_description">Description</string>
     <string name="mobile_watch_count_placeholder" translatable="false">&#8211;</string>
     <string name="mobile_watch_share_subject">Watch this video</string>
+    <!-- Share sheet. Read by screen readers for the switch that makes the shared link start at the
+         current time, e.g. "Start at 3:19"; on screen it shows the time alone. -->
+    <string name="mobile_share_start_at">Start at %1$s</string>
+    <string name="mobile_share_copy_link">Copy link</string>
+    <string name="mobile_share_link_copied">Link copied</string>
+    <!-- Opens the phone's own share sheet, with the list of apps. -->
+    <string name="mobile_share_apps">Share with an app</string>
 
     <!-- Comments panel (under the video: CommentsPanel) -->
     <string name="mobile_comments_entry">Comments</string>
