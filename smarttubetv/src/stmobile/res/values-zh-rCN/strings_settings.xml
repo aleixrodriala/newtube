@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone Settings (issue #2): Simplified Chinese copy of values/strings_settings.xml.
+     These two files sit outside the Weblate filemask (values-*/strings_mobile.xml), so
+     they are kept here by hand. See issue #142. -->
+<resources>
+    <!-- Shared -->
+    <string name="mobile_settings_restart_needed">重启 NewTube 以应用此更改</string>
+    <string name="mobile_settings_restart">重启</string>
+    <string name="mobile_settings_off">关闭</string>
+    <string name="mobile_settings_more">更多</string>
+    <string name="mobile_settings_default_value">%1$s（默认）</string>
+    <string name="mobile_settings_clear">清除</string>
+    <string name="mobile_settings_cleared">已清除</string>
+    <string name="mobile_settings_unavailable">此手机不支持</string>
+    <plurals name="mobile_settings_minutes">
+        <item quantity="other">%d 分钟</item>
+    </plurals>
+    <plurals name="mobile_settings_hours">
+        <item quantity="other">%d 小时</item>
+    </plurals>
+    <string name="mobile_settings_hours_minutes">%1$d 小时 %2$d 分钟</string>
+
+    <!-- Top level -->
+    <string name="mobile_settings_account">账号</string>
+    <string name="mobile_settings_account_signed_out">未登录 · 登录后即可查看你的订阅</string>
+    <string name="mobile_settings_account_switch">切换或管理账号</string>
+    <string name="mobile_settings_group_app">应用</string>
+    <string name="mobile_settings_group_video">视频和音频</string>
+    <string name="mobile_settings_group_other">其他</string>
+    <string name="mobile_settings_general">通用</string>
+    <string name="mobile_settings_general_summary">主题、语言、起始页</string>
+    <string name="mobile_settings_general_summary_value">%1$s 主题、语言、起始页</string>
+    <string name="mobile_settings_theme_system_short">跟随系统</string>
+    <string name="mobile_settings_theme_light_short">浅色</string>
+    <string name="mobile_settings_theme_dark_short">深色</string>
+    <string name="mobile_settings_feeds">标签页与内容源</string>
+    <string name="mobile_settings_feeds_summary">标签页、隐藏的视频、视频菜单</string>
+    <string name="mobile_settings_privacy">历史记录和隐私</string>
+    <string name="mobile_settings_privacy_summary">观看记录和搜索记录</string>
+    <string name="mobile_settings_playback">播放</string>
+    <string name="mobile_settings_playback_summary">自动播放、后台播放、速度</string>
+    <string name="mobile_settings_quality">视频质量</string>
+    <string name="mobile_settings_captions">字幕</string>
+    <string name="mobile_settings_captions_summary">样式、大小和位置</string>
+    <string name="mobile_settings_sponsorblock_on">已开启 · 跳过赞助商广告和片头</string>
+    <string name="mobile_settings_dearrow_both">更好的标题和缩略图</string>
+    <string name="mobile_settings_dearrow_titles_only">更好的标题</string>
+    <string name="mobile_settings_dearrow_thumbnails_only">更好的缩略图</string>
+    <string name="mobile_settings_backup">备份和恢复</string>
+    <string name="mobile_settings_backup_summary">将设置保存到文件</string>
+    <string name="mobile_settings_advanced">高级</string>
+    <string name="mobile_settings_advanced_summary">串流、网络和问题修复</string>
+    <string name="mobile_settings_about">关于</string>
+
+    <!-- General -->
+    <string name="mobile_settings_language">语言</string>
+    <string name="mobile_settings_country">位置</string>
+    <string name="mobile_settings_start_screen">起始页</string>
+    <string name="mobile_settings_interface_size">界面大小</string>
+    <string name="mobile_settings_voice_search">直接开始语音搜索</string>
+    <string name="mobile_settings_voice_search_summary">打开搜索时立即开始收音</string>
+    <string name="mobile_settings_24_hour">使用 24 小时制</string>
+    <string name="mobile_settings_24_hour_summary">用于首播和直播的开始时间</string>
+
+    <!-- Tabs and feeds -->
+    <string name="mobile_settings_tabs">标签页</string>
+    <string name="mobile_settings_tabs_summary">选择底栏和“你”中显示的内容</string>
+    <string name="mobile_settings_tabs_bottom_bar">底栏</string>
+    <string name="mobile_settings_tabs_you">你</string>
+    <string name="mobile_settings_tabs_note">你也可以长按标签页或“你”中的任意一行，来移动、重命名或隐藏它。</string>
+    <string name="mobile_settings_hidden">隐藏的视频</string>
+    <string name="mobile_settings_hidden_none">没有隐藏的内容</string>
+    <plurals name="mobile_settings_hidden_count">
+        <item quantity="other">已隐藏 %d 类视频</item>
+    </plurals>
+    <string name="mobile_settings_hidden_watched">已观看的视频</string>
+    <string name="mobile_settings_hidden_watched_home">在首页隐藏已观看的视频</string>
+    <string name="mobile_settings_hidden_watched_subscriptions">在订阅中隐藏已观看的视频</string>
+    <string name="mobile_settings_hidden_watched_later">从稍后观看中移除已观看的视频</string>
+    <string name="mobile_settings_hidden_watched_later_summary">视频看完后会自动从你的稍后观看播放列表中移除</string>
+    <string name="mobile_settings_hidden_watched_note">会使用你的 YouTube 观看记录，因此需要先登录。</string>
+    <string name="mobile_settings_hidden_upcoming">即将开始的首播和直播</string>
+    <string name="mobile_settings_hidden_upcoming_home">在首页隐藏</string>
+    <string name="mobile_settings_hidden_upcoming_subscriptions">在订阅中隐藏</string>
+    <string name="mobile_settings_hidden_upcoming_channels">在频道页隐藏</string>
+    <string name="mobile_settings_hidden_live">直播</string>
+    <string name="mobile_settings_hidden_live_subscriptions">在订阅中隐藏直播</string>
+    <string name="mobile_settings_video_menu">视频菜单</string>
+    <string name="mobile_settings_video_menu_summary">选择 ⋮ 菜单中提供的项目</string>
+    <string name="mobile_settings_video_menu_note">视频上 ⋮ 菜单提供的项目，以及长按标签页弹出的菜单。项目只在适用时显示。</string>
+    <string name="mobile_settings_menu_play">播放中</string>
+    <string name="mobile_settings_menu_queue_add">添加到队列</string>
+    <string name="mobile_settings_menu_save">保存</string>
+    <string name="mobile_settings_menu_recent_playlist">保存到最近使用的播放列表</string>
+    <string name="mobile_settings_menu_save_playlist">保存或移除播放列表</string>
+    <string name="mobile_settings_menu_channel">频道和推荐</string>
+    <string name="mobile_settings_menu_hide_subscriptions">从订阅中隐藏</string>
+    <string name="mobile_settings_menu_share">分享和详细信息</string>
+    <string name="mobile_settings_menu_playlists">播放列表</string>
+    <string name="mobile_settings_menu_tabs">标签页菜单</string>
+    <string name="mobile_settings_menu_move_section">上下移动</string>
+    <string name="mobile_settings_menu_usual_order">恢复默认顺序</string>
+    <string name="mobile_settings_menu_usual_order_summary">将菜单项目恢复到原来的位置</string>
+    <string name="mobile_settings_menu_usual_order_done">已恢复菜单顺序</string>
+    <string name="mobile_settings_thumbnails">缩略图</string>
+    <string name="mobile_settings_thumbnails_default">上传者设置的缩略图</string>
+    <string name="mobile_settings_thumbnails_start">视频开头的一帧</string>
+    <string name="mobile_settings_thumbnails_middle">视频中间的一帧</string>
+    <string name="mobile_settings_thumbnails_end">视频结尾的一帧</string>
+    <string name="mobile_settings_original_titles">原始标题</string>
+    <string name="mobile_settings_original_titles_summary">按标题原本的语言显示，而不是 YouTube 的翻译</string>
+    <string name="mobile_settings_channels_order">“你”中频道的排序</string>
+    <string name="mobile_settings_channels_order_recent">最近观看的在前</string>
+    <string name="mobile_settings_channels_order_name">按名称排序</string>
+    <string name="mobile_settings_channels_order_new">有新视频的在前</string>
+    <string name="mobile_settings_pinned_channels">置顶频道显示</string>
+    <string name="mobile_settings_pinned_channels_all">频道主页</string>
+    <string name="mobile_settings_pinned_channels_uploads">仅显示其视频</string>
+    <string name="mobile_settings_playlists_style">“你”中的播放列表</string>
+    <string name="mobile_settings_playlists_style_grid">每个播放列表单独显示</string>
+    <string name="mobile_settings_playlists_style_rows">连续显示其中的所有视频</string>
+
+    <!-- History and privacy -->
+    <string name="mobile_settings_watch_history">观看记录</string>
+    <string name="mobile_settings_watch_history_auto">跟随我的 YouTube 设置</string>
+    <string name="mobile_settings_watch_history_auto_desc">如果你的 YouTube 账号会保留历史记录，则会被保存</string>
+    <string name="mobile_settings_watch_history_on">始终保存</string>
+    <string name="mobile_settings_watch_history_on_desc">每次打开 NewTube 时都会重新开启你的 YouTube 观看记录</string>
+    <string name="mobile_settings_watch_history_off">不保存</string>
+    <string name="mobile_settings_watch_history_off_desc">NewTube 将不再向 YouTube 上报你的观看内容</string>
+    <string name="mobile_settings_clear_watch_history">清除观看记录</string>
+    <string name="mobile_settings_clear_watch_history_summary">从你的 YouTube 历史记录中删除看过的视频</string>
+    <string name="mobile_settings_clear_watch_history_confirm">清除观看记录？</string>
+    <string name="mobile_settings_clear_watch_history_body">你的 YouTube 观看记录中的所有视频都将被移除。此操作无法撤销。</string>
+    <string name="mobile_settings_search_history_off">不保留搜索记录</string>
+    <string name="mobile_settings_search_history_off_summary">过去的搜索不会被保存，也不会被推荐</string>
+    <string name="mobile_settings_clear_search_history">清除搜索记录</string>
+    <string name="mobile_settings_clear_search_history_summary">删除保存在此手机上的搜索记录</string>
+    <string name="mobile_settings_clear_search_history_confirm">清除搜索记录？</string>
+    <string name="mobile_settings_clear_search_history_body">NewTube 保存在此手机上的搜索记录将被删除。此操作无法撤销。</string>
+
+    <!-- Backup -->
+    <string name="mobile_settings_backup_now">立即备份</string>
+    <string name="mobile_settings_backup_now_summary">将设置保存到 %1$s</string>
+    <string name="mobile_settings_backup_done">备份已保存</string>
+    <string name="mobile_settings_restore">恢复</string>
+    <string name="mobile_settings_restore_summary">从 %1$s 中的备份恢复</string>
+    <string name="mobile_settings_auto_backup">自动备份</string>
+    <string name="mobile_settings_auto_backup_off">从不</string>
+    <string name="mobile_settings_backup_note">备份包含你在 NewTube 中设置的所有内容。属于你的 YouTube 账号的内容，例如订阅和历史记录，仍会保存在账号中。</string>
+
+    <!-- Playback -->
+    <string name="mobile_settings_video_ends">视频结束时</string>
+    <string name="mobile_settings_video_ends_next">播放下一个视频</string>
+    <string name="mobile_settings_video_ends_repeat">重播该视频</string>
+    <string name="mobile_settings_video_ends_shuffle">随机播放播放列表</string>
+    <string name="mobile_settings_video_ends_list">播完播放列表后停止</string>
+    <string name="mobile_settings_video_ends_reverse">倒序播放播放列表</string>
+    <string name="mobile_settings_video_ends_pause">暂停</string>
+    <string name="mobile_settings_video_ends_close">关闭播放器</string>
+    <string name="mobile_settings_background">离开应用时</string>
+    <string name="mobile_settings_background_pip_desc">视频会在小窗口中继续播放</string>
+    <string name="mobile_settings_background_audio_desc">仅声音继续播放</string>
+    <string name="mobile_settings_remember_speed">记住播放速度</string>
+    <string name="mobile_settings_remember_speed_channel">按频道分别记住</string>
+    <string name="mobile_settings_remember_speed_video">按视频分别记住</string>
+    <string name="mobile_settings_remember_speed_all">所有视频使用相同速度</string>
+    <string name="mobile_settings_remember_speed_none">不记住</string>
+    <string name="mobile_settings_remember_speed_none_desc">每次启动 NewTube 时恢复为 1x</string>
+    <string name="mobile_settings_speed_list">“更多速度”中的速度选项</string>
+    <string name="mobile_settings_speed_list_basic">较短的列表</string>
+    <string name="mobile_settings_speed_list_fine">精细档位</string>
+    <string name="mobile_settings_speed_list_finest">每 0.05x 一档</string>
+    <string name="mobile_settings_natural_voice">变速时保持自然音色</string>
+    <string name="mobile_settings_natural_voice_summary">加速或减速时保持人声的正常音调</string>
+    <string name="mobile_settings_sleep_timer">定时停止</string>
+    <string name="mobile_settings_sleep_timer_summary">打开视频 %1$s 后暂停</string>
+    <string name="mobile_settings_audio_focus">有其他声音时暂停</string>
+    <string name="mobile_settings_audio_focus_summary">来电或其他应用发出声音时暂停。对下一个打开的视频生效</string>
+    <string name="mobile_settings_resume">继续播放</string>
+    <string name="mobile_settings_resume_short">继续播放短视频</string>
+    <string name="mobile_settings_resume_short_summary">关闭时，6 分钟以内的视频将从开头播放</string>
+    <string name="mobile_settings_resume_live">继续播放直播</string>
+    <string name="mobile_settings_resume_live_summary">从你上次离开的位置继续播放直播，而不是跳到直播最新位置</string>
+    <string name="mobile_settings_watch_page">视频下方</string>
+    <string name="mobile_settings_hide_related">隐藏接下来播放</string>
+    <string name="mobile_settings_hide_related_summary">不显示播放器下方的相关视频</string>
+    <string name="mobile_settings_dislikes">显示不喜欢数</string>
+    <string name="mobile_settings_dislikes_summary">来自 Return YouTube Dislike，该服务会收到视频 ID</string>
+    <string name="mobile_settings_paid_promotion">提示付费推广</string>
+    <string name="mobile_settings_paid_promotion_summary">视频声明含有付费推广时显示一条简短提示</string>
+
+    <!-- Video quality -->
+    <string name="mobile_settings_quality_intro">视频开始播放时使用的画质。你可以在播放器设置中为单个视频更改。</string>
+    <string name="mobile_settings_default_quality">默认画质</string>
+    <string name="mobile_settings_quality_auto">自动（最高 %1$dp）</string>
+    <string name="mobile_settings_quality_auto_desc">推荐。在你的网络条件下尽可能清晰</string>
+    <string name="mobile_settings_quality_up_to">最高 %1$s</string>
+    <string name="mobile_settings_quality_more_data">消耗更多流量</string>
+    <string name="mobile_settings_quality_less_data">消耗更少流量</string>
+    <string name="mobile_settings_quality_data_saver">节省流量</string>
+    <string name="mobile_settings_audio">音频</string>
+    <string name="mobile_settings_loudness">音量均衡</string>
+    <string name="mobile_settings_loudness_summary">将声音过大的视频调低到 YouTube 的正常音量</string>
+    <string name="mobile_settings_player_volume">播放器音量</string>
+    <string name="mobile_settings_quality_data_saver_note">开启 Android 的流量节省程序后，NewTube 使用移动数据时会减少缓冲。</string>
+
+    <!-- Captions -->
+    <string name="mobile_settings_caption_style">样式</string>
+    <string name="mobile_settings_caption_size">大小</string>
+    <string name="mobile_settings_caption_position">距底部距离</string>
+    <string name="mobile_settings_caption_per_channel">按频道记住字幕设置</string>
+    <string name="mobile_settings_caption_per_channel_summary">开启后，你打开的字幕只在该频道再次生效。关闭后，你上次使用的字幕语言会应用到所有视频</string>
+    <string name="mobile_settings_caption_system">Android 字幕设置</string>
+    <string name="mobile_settings_caption_system_summary">由“跟随系统”样式使用</string>
+    <string name="mobile_settings_captions_note">在播放器中通过 CC 按钮开启字幕或选择字幕语言。</string>
+
+    <!-- SponsorBlock -->
+    <string name="mobile_settings_sponsorblock_summary">跳过视频中由社区标记的片段</string>
+    <string name="mobile_settings_sponsorblock_segments">片段开始时</string>
+    <string name="mobile_settings_segment_skip">跳过</string>
+    <string name="mobile_settings_segment_skip_notify">跳过并提示</string>
+    <string name="mobile_settings_segment_ask">询问我</string>
+    <string name="mobile_settings_segment_nothing">不跳过</string>
+    <string name="mobile_settings_segment_marks">进度条上的标记</string>
+    <string name="mobile_settings_segment_marks_summary">已标记 %2$d 类中的 %1$d 类</string>
+    <string name="mobile_settings_segment_marks_note">进度条上的彩色标记会显示各类片段的位置，即使是不跳过的片段也会显示。</string>
+    <string name="mobile_settings_segment_min">不跳过短于以下时长的片段</string>
+    <string name="mobile_settings_segment_once">每个片段只跳过一次</string>
+    <string name="mobile_settings_segment_once_summary">如果你回到已跳过的片段，它会正常播放</string>
+    <string name="mobile_settings_segment_alt_server_summary">如果片段无法加载，可以试试这个</string>
+    <string name="mobile_settings_segment_alt_server">使用备用服务器</string>
+
+    <!-- DeArrow -->
+    <string name="mobile_settings_dearrow_titles">更好的标题</string>
+    <string name="mobile_settings_dearrow_titles_summary">用社区编写的标题替换标题党标题</string>
+    <string name="mobile_settings_dearrow_thumbnails">更好的缩略图</string>
+    <string name="mobile_settings_dearrow_thumbnails_summary">用社区挑选的画面替换缩略图</string>
+    <string name="mobile_settings_dearrow_note">DeArrow 会收到你在列表中看到的视频的 ID。</string>
+
+    <!-- Advanced -->
+    <string name="mobile_settings_advanced_note">大多数人不需要这些设置。它们会改变 NewTube 的串流和连接方式。</string>
+    <string name="mobile_settings_streaming">串流</string>
+    <string name="mobile_settings_video_format">视频格式</string>
+    <string name="mobile_settings_buffer">缓冲</string>
+    <string name="mobile_settings_buffer_low_desc">约提前 25 秒。占用内存最少</string>
+    <string name="mobile_settings_buffer_med_desc">约提前 50 秒</string>
+    <string name="mobile_settings_buffer_high_desc">最多提前 75 秒</string>
+    <string name="mobile_settings_buffer_highest_desc">最多提前 2 分钟。占用内存最多</string>
+    <string name="mobile_settings_stall_quality">持续缓冲时降低画质</string>
+    <string name="mobile_settings_stall_quality_summary">缓冲约 20 秒后降低一档画质。使用 VPN 时关闭此选项可能有帮助</string>
+    <string name="mobile_settings_high_bitrate">高码率格式</string>
+    <string name="mobile_settings_high_bitrate_summary">视频提供 YouTube 更高码率的 1080p 流时会加以使用。会多一次请求</string>
+    <string name="mobile_settings_sabr">使用 SABR 串流（实验性）</string>
+    <string name="mobile_settings_sabr_summary">YouTube 较新的串流协议，从下一个视频起生效。略微减少流量消耗</string>
+    <string name="mobile_settings_legacy_codecs">单文件流</string>
+    <string name="mobile_settings_legacy_codecs_summary">播放旧的单文件流，通常为 360p，无法切换画质。仅适用于非常慢的手机</string>
+    <string name="mobile_settings_live">直播</string>
+    <string name="mobile_settings_live_edge">从直播最新位置开始</string>
+    <string name="mobile_settings_live_edge_summary">尽可能实时地播放，不保留 15 秒缓冲</string>
+    <string name="mobile_settings_live_hls">通过 HLS 播放直播</string>
+    <string name="mobile_settings_live_hls_summary">在慢速手机上可能更流畅。无法回退，且画质最高为 1080p</string>
+    <string name="mobile_settings_player">播放器</string>
+    <string name="mobile_settings_controls_on_next">在下一个视频上显示控制栏</string>
+    <string name="mobile_settings_controls_on_next_summary">下一个视频开始时显示控制栏</string>
+    <string name="mobile_settings_list_queue">播放你从中开始的列表</string>
+    <string name="mobile_settings_list_queue_summary">从播放列表打开的视频会按你看到的顺序播放其余内容</string>
+    <string name="mobile_settings_queue_mode">队列遵循“视频结束时”的设置</string>
+    <string name="mobile_settings_queue_mode_summary">选择暂停或关闭播放器时，队列也会停止</string>
+    <string name="mobile_settings_chapter_popup">章节弹出提示</string>
+    <string name="mobile_settings_chapter_popup_summary">章节开始时显示其名称。点击可跳到下一章</string>
+    <string name="mobile_settings_network">网络</string>
+    <string name="mobile_settings_proxy">网络代理</string>
+    <string name="mobile_settings_proxy_summary">通过 HTTP 或 SOCKS 代理转发 NewTube 的流量</string>
+    <string name="mobile_settings_dns">查找 YouTube 服务器</string>
+    <string name="mobile_settings_dns_ipv4">优先使用 IPv4</string>
+    <string name="mobile_settings_dns_ipv4_desc">默认选项。可修复 IPv6 有问题的网络</string>
+    <string name="mobile_settings_dns_system">手机自带的 DNS</string>
+    <string name="mobile_settings_dns_google">Google DNS</string>
+    <string name="mobile_settings_conscrypt">Conscrypt</string>
+    <string name="mobile_settings_conscrypt_summary">内置的连接安全库。在 YouTube 被封锁的地区，配合 ByeByeDPI 等应用可能有帮助</string>
+    <string name="mobile_settings_accounts">账号</string>
+    <string name="mobile_settings_multi_profiles">为每个账号使用独立设置</string>
+    <string name="mobile_settings_multi_profiles_summary">每个账号保留各自的设置，初始值来自默认设置</string>
+    <string name="mobile_settings_legacy_feeds">旧版内容源</string>
+    <string name="mobile_settings_legacy_feeds_summary">以 YouTube 电视版应用的方式加载订阅、频道和播放列表。如果它们加载为空，可以试试这个</string>
+
+    <!-- About -->
+    <string name="mobile_settings_version">版本</string>
+    <string name="mobile_settings_update_notify_summary">有新版本时通知你</string>
+</resources>
