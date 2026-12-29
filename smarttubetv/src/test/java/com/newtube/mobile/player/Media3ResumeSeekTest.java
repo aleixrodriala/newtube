@@ -55,6 +55,7 @@ public class Media3ResumeSeekTest {
     private ExoPlayer player;
     private SeekParameters current = PLAYER_DEFAULT;
     private long positionMs;
+    private int playbackState = Player.STATE_BUFFERING;
     private boolean live;
 
     @Before
@@ -82,7 +83,7 @@ public class Media3ResumeSeekTest {
                         case "isCurrentMediaItemLive": return live;
                         case "getCurrentTimeline": return timeline;
                         case "getCurrentPeriodIndex": return 0;
-                        case "getPlaybackState": return Player.STATE_BUFFERING;
+                        case "getPlaybackState": return playbackState;
                         case "getPlayWhenReady": return true;
                         case "getMediaItemCount": return 0;
                         case "addListener":
@@ -91,6 +92,23 @@ public class Media3ResumeSeekTest {
                     }
                 });
         controller.setPlayer(player);
+    }
+
+    @Test
+    public void pausingAtTheNaturalEndPreservesReplayButStillAllowsSeeking() {
+        playbackState = Player.STATE_ENDED;
+        controller.setPositionMs(controller.getDurationMs());
+        assertEquals(Collections.emptyList(), calls);
+
+        controller.setPositionMs(0);
+        assertEquals(Collections.singletonList("seek 0 player-default"), calls);
+    }
+
+    @Test
+    public void seekingToTheEndBeforePlaybackFinishesStillWorks() {
+        playbackState = Player.STATE_READY;
+        controller.setPositionMs(controller.getDurationMs());
+        assertEquals(Collections.singletonList("seek 600000 player-default"), calls);
     }
 
     @Test
