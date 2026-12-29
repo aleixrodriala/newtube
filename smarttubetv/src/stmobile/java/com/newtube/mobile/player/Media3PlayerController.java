@@ -749,6 +749,11 @@ public class Media3PlayerController implements Player.Listener {
         // A pending seek before the timeline is known is accepted; once duration is known,
         // clamp tiny overflows instead of dropping the jump (same fix as the legacy controller).
         long durationMs = getDurationMs();
+        // Pause-at-end requests the duration again. Seeking there can land on an earlier
+        // keyframe and clear the activity's replay state when the player becomes ready.
+        if (durationMs > 0 && positionMs == durationMs && mPlayer.getPlaybackState() == Player.STATE_ENDED) {
+            return;
+        }
         mPlayer.seekTo(durationMs >= 0 ? Math.min(positionMs, durationMs) : positionMs);
     }
 
