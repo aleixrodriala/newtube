@@ -107,6 +107,8 @@ public final class AppUpdates implements AppUpdateCheckerListener {
     private boolean mUserCheck;
     private long mBytes;
     private long mTotal = -1;
+    /** Why the last download failed; null = it didn't. */
+    @Nullable private Exception mDownloadError;
     private boolean mCancelling;
     private boolean mJustUpdated;
     /** elapsedRealtime of the last automatic check this run; 0 = none. */
@@ -286,6 +288,7 @@ public final class AppUpdates implements AppUpdateCheckerListener {
 
         mBytes = 0;
         mTotal = mInfo.downloadSize;
+        mDownloadError = null;
         mCancelling = false;
         setPhase(Phase.DOWNLOADING);
         mChecker.downloadUpdate();
@@ -437,6 +440,11 @@ public final class AppUpdates implements AppUpdateCheckerListener {
 
     public long getDownloadedBytes() {
         return mBytes;
+    }
+
+    @Nullable
+    public Exception getDownloadError() {
+        return mDownloadError;
     }
 
     /** -1 when unknown. */
@@ -620,7 +628,8 @@ public final class AppUpdates implements AppUpdateCheckerListener {
         mCancelling = false;
 
         if (!cancelled) {
-            Log.e(TAG, "update download failed: " + error);
+            Log.e(TAG, "update download failed: " + error, error);
+            mDownloadError = error;
         }
 
         setPhase(cancelled ? Phase.AVAILABLE : Phase.DOWNLOAD_FAILED);

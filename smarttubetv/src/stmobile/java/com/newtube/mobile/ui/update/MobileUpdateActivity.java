@@ -36,6 +36,7 @@ import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.newtube.mobile.ui.common.MobileActivity;
 import com.newtube.mobile.update.AppUpdates;
+import com.newtube.mobile.update.DownloadFailure;
 import com.newtube.mobile.update.UpdateDownloadService;
 
 import java.lang.ref.WeakReference;
@@ -435,7 +436,7 @@ public class MobileUpdateActivity extends MobileActivity implements AppUpdates.L
                 break;
             case DOWNLOAD_FAILED:
                 show(getString(R.string.mobile_update_download_failed_title), getString(R.string.mobile_update_app_version, newVersion),
-                        getString(R.string.mobile_update_download_failed_body, newVersion), info.newReleases);
+                        downloadFailedBody(newVersion), info.newReleases);
                 hideProgress();
                 setButtons(R.string.mobile_update_github, v -> openReleasePage(newVersion), R.string.mobile_update_try_again, v -> {
                     mInstallWhenReady = true;
@@ -449,6 +450,12 @@ public class MobileUpdateActivity extends MobileActivity implements AppUpdates.L
                 setButtons(R.string.mobile_update_later, v -> dismiss(), R.string.mobile_update_install, v -> install());
                 break;
         }
+    }
+
+    private String downloadFailedBody(String newVersion) {
+        String reason = DownloadFailure.describe(this, mUpdates.getDownloadError());
+        String body = getString(R.string.mobile_update_download_failed_body, newVersion);
+        return reason != null ? reason + "\n" + body : body;
     }
 
     private void renderWhatsNew() {

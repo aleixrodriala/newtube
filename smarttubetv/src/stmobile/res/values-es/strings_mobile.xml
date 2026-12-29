@@ -390,6 +390,10 @@
     <string name="mobile_update_cancel">Cancelar</string>
     <string name="mobile_update_download_failed_title">La descarga no ha terminado</string>
     <string name="mobile_update_download_failed_body">Vuelve a intentarlo o descarga NewTube %1$s desde GitHub.</string>
+    <string name="mobile_update_download_failed_connection">Ha fallado la conexión.</string>
+    <string name="mobile_update_download_failed_http">El servidor ha respondido con el error %1$d.</string>
+    <string name="mobile_update_download_failed_space">No hay suficiente espacio libre en el móvil.</string>
+    <string name="mobile_update_download_failed_invalid">El archivo descargado no es válido.</string>
     <string name="mobile_update_install_failed_title">No se ha podido abrir el instalador</string>
     <string name="mobile_update_github">Abrir GitHub</string>
     <string name="mobile_update_try_again">Volver a intentarlo</string>
